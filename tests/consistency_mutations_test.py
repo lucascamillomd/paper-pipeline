@@ -18,6 +18,10 @@ import unittest
 SOURCE = Path(__file__).resolve().parents[1]
 CHECKER = SOURCE / "tests" / "consistency_test.sh"
 SKILL = "skills/research-repo/"
+SCHEMATIC = "skills/nature-schematic/SKILL.md"
+COWRITE = "skills/cowrite-manuscript/SKILL.md"
+WRITING = "skills/cowrite-manuscript/references/writing.md"
+REVISE = "skills/revise-manuscript/SKILL.md"
 
 
 class ConsistencyMutations(unittest.TestCase):
@@ -70,7 +74,10 @@ class ConsistencyMutations(unittest.TestCase):
         # Preserve YAML frontmatter and fenced code; rename headings without retaining titles.
         # Reflow body paragraphs to a substantially different width, without changing words.
         paths = list(self.snapshot.glob("*.md"))
-        for directory in (SKILL, SKILL + "references", "agents", "tests"):
+        # The schematic reviewer briefs are addressed by section name, so their headings stay.
+        skills = [SKILL, SKILL + "references", "skills/nature-schematic", "skills/revise-manuscript"]
+        skills += ["skills/cowrite-manuscript", "skills/cowrite-manuscript/references"]
+        for directory in (*skills, "agents", "tests"):
             paths.extend((self.snapshot / directory).glob("*.md"))
         for path in paths:
             source = path.read_text()
@@ -172,7 +179,7 @@ class ConsistencyMutations(unittest.TestCase):
     def test_schematic_example_viewing_removal(self):
         self.remove_phrase(
             "skills/nature-schematic/SKILL.md",
-            r"View\s+the\s+six\s+\[[^\]]*\]\([^)]*\)\s+before\s+drawing",
+            r"View\s+the\s+five\s+\[[^\]]*\]\([^)]*\)\s+before\s+drawing",
         )
         self.assert_rejected_by("schematic-skill")
 
@@ -227,6 +234,172 @@ class ConsistencyMutations(unittest.TestCase):
             r"If compatibility is unknown, leave the code\s+unchanged and report the boundary\.",
         )
         self.assert_rejected_by("simplifier-supported-use")
+
+
+    def test_figure_unit_order_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"Where panels show the same individual units.*?across panels\.\s",
+        )
+        self.assert_rejected_by("figure-unit-link")
+
+    def test_figure_example_selection_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"Record in the contract how a displayed\s+example.*?another\s+panel\.",
+        )
+        self.assert_rejected_by("figure-unit-link")
+
+    def test_schematic_shape_source_removal(self):
+        self.remove_phrase(SCHEMATIC, r"- each shape whose form conveys.*?you\s+checked\.")
+        self.assert_rejected_by("schematic-shape-source")
+
+    def test_schematic_generic_symbol_removal(self):
+        self.remove_phrase(SCHEMATIC, r"If\s+you cannot verify the feature.*?in the\s+brief\.")
+        self.assert_rejected_by("schematic-shape-source")
+
+    def test_cowrite_trace_removal(self):
+        self.remove_phrase(COWRITE, r"When proposing a\s+numerical\s+central\s+claim.*?could\s+not\s+verify\.")
+        self.assert_rejected_by("cowrite-trace")
+
+    def replace_phrase(self, relative_path, pattern, replacement):
+        path = self.snapshot / relative_path
+        changed, count = re.subn(pattern, replacement, path.read_text(), flags=re.DOTALL)
+        self.assertEqual(count, 1, f"Expected one occurrence of {pattern!r}")
+        path.write_text(changed)
+
+    def test_cowrite_trace_without_the_flag_is_rejected(self):
+        self.replace_phrase(COWRITE, r",\s+and\s+flag\s+anything\s+you\s+could\s+not\s+verify\.", ".")
+        self.assert_rejected_by("cowrite-trace")
+
+    def test_cowrite_trace_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            COWRITE,
+            r"When proposing a\s+numerical\s+central\s+claim.*?could\s+not\s+verify\.",
+            "For a numerical central claim, name the analysis run and cohort behind the estimate "
+            "and its denominator if it has one, and say what you cannot confirm.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_cowrite_claim_removal(self):
+        self.remove_phrase(COWRITE, r"Open the first outline.*?materially\s+limits\s+it\.")
+        self.assert_rejected_by("cowrite-claim")
+
+    def test_cowrite_writing_rules_link_removal(self):
+        self.remove_phrase(COWRITE, r"\[references/writing\.md\]\(references/writing\.md\)")
+        self.assert_rejected_by("writing-rules-use")
+
+    def test_writing_figure_section_removal(self):
+        self.remove_phrase(WRITING, r"- \*\*One figure, one section\.\*\*.*?already shown\.\n")
+        self.assert_rejected_by("writing-rules")
+
+    def test_writing_paragraph_shape_removal(self):
+        self.remove_phrase(WRITING, r"- \*\*Thesis, evidence, conclusion\.\*\*.*?approach tests\.\n")
+        self.assert_rejected_by("writing-rules")
+
+    def test_writing_abbreviation_scope_removal(self):
+        self.remove_phrase(WRITING, r"The abstract and each figure or\s+table\s+legend stand alone:.*?does\s+not\.")
+        self.assert_rejected_by("writing-rules")
+
+    def test_writing_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            WRITING,
+            r"Present each main figure in one Results section",
+            "Give every main figure to one Results section",
+        )
+        self.replace_phrase(WRITING, r"Report every outcome the Methods name", "Report each outcome named in the Methods")
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_cowrite_outcome_sweep_removal(self):
+        self.remove_phrase(COWRITE, r"Flag\s+any\s+Methods\s+outcome\s+without\s+a\s+result\s+or\s+an\s+explanation\.")
+        self.assert_rejected_by("writing-rules-use")
+
+    def test_cowrite_writing_rules_only_for_paragraphs_is_rejected(self):
+        self.replace_phrase(COWRITE, r"in outlines and paragraph\s+suggestions", "in paragraph suggestions")
+        self.assert_rejected_by("writing-rules-use")
+
+    def test_revise_new_analysis_reply_removal(self):
+        self.remove_phrase(REVISE, r"- For a new analysis, check its result before drafting the reply\.\n")
+        self.assert_rejected_by("revise-skill")
+
+    def test_writing_legend_rule_reversed_is_rejected(self):
+        self.replace_phrase(WRITING, r"uses\s+again,\s+and\s+introduce\s+none\s+that\s+it\s+does\s+not", "never uses, and introduce none that it does")
+        self.assert_rejected_by("writing-rules")
+
+    def test_revise_comparison_without_the_clean_pdf_is_rejected(self):
+        self.replace_phrase(REVISE, r"`main-as-submitted\.pdf`,\s+`main\.pdf`\s+and\s+`main-marked\.pdf`", "`main-as-submitted.pdf` and `main-marked.pdf`")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_changed_files_may_not_go_to_the_journal(self):
+        self.replace_phrase(REVISE, r"- The `\*-as-submitted\.pdf` files and `changed-files\.txt` are", "- The `*-as-submitted.pdf` files are")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_internal_files_removal(self):
+        self.remove_phrase(REVISE, r"- The `\*-as-submitted\.pdf` files.*?journal\.\n")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_comparison_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            REVISE,
+            r"Compare\s+`main-as-submitted\.pdf`.*?the bibliography\.",
+            "Compare the as-submitted, clean and marked PDFs at every scientific change and "
+            "report to the user whatever the marked copy leaves out.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_writing_outcomes_removal(self):
+        self.remove_phrase(WRITING, r"- \*\*Outcomes\.\*\*.*?and why\.\n")
+        self.assert_rejected_by("writing-rules")
+
+    def test_writing_callouts_removal(self):
+        self.remove_phrase(WRITING, r"- \*\*Callouts\.\*\*.*?in the\s+text\.\n")
+        self.assert_rejected_by("writing-rules")
+
+    def test_revise_submission_confirmation_removal(self):
+        self.remove_phrase(REVISE, r"have the user confirm which version was\s+submitted")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_stop_and_wait_removal(self):
+        self.remove_phrase(REVISE, r"Stay on the comment until the user accepts it or\s+moves\s+on\.")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_turn_taking_paraphrase_is_accepted(self):
+        path = self.snapshot / REVISE
+        source = path.read_text()
+        self.assertIn("Take one comment per turn", source)
+        path.write_text(source.replace("Take one comment per turn", "Handle a single comment each turn"))
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_revise_changed_files_check_removal(self):
+        self.remove_phrase(REVISE, r"- Read `changed-files\.txt`.*?of\s+the\s+manuscript\.\n")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_full_path_limit_removal(self):
+        self.remove_phrase(REVISE, r"A file that the\s+manuscript\s+reads by its full path.*?also for\s+`main-as-submitted\.pdf`\.")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_three_pdf_comparison_removal(self):
+        self.remove_phrase(REVISE, r"Compare\s+`main-as-submitted\.pdf`.*?the bibliography\.")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_all_comments_in_one_turn_is_rejected(self):
+        path = self.snapshot / REVISE
+        source = path.read_text()
+        self.assertIn("Take one comment per turn", source)
+        path.write_text(source.replace("Take one comment per turn", "Resolve every comment in one turn"))
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_quote_from_manuscript_removal(self):
+        self.remove_phrase(REVISE, r"copy any quoted passage from the\s+current\s+manuscript")
+        self.assert_rejected_by("revise-skill")
+
+    def test_revise_requote_after_edits_removal(self):
+        self.remove_phrase(REVISE, r"After all edits, check each reviewer comment.*?current\s+manuscript\.")
+        self.assert_rejected_by("revise-skill")
 
 
 if __name__ == "__main__":

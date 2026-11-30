@@ -20,6 +20,7 @@ package's unrelated capabilities.
 | `nature-shared`                             | reference files `nature-figure` loads           | <https://github.com/Yuan1z0825/nature-skills>           |
 | `research-repo-standard:nature-schematic`   | publication schematic panels                    | this plugin                                             |
 | `research-repo-standard:cowrite-manuscript` | manuscript writing                              | this plugin                                             |
+| `research-repo-standard:revise-manuscript`  | manuscript revision                             | this plugin                                             |
 | the manuscript skills below                 | the manuscript steps `cowrite-manuscript` names | <https://github.com/Yuan1z0825/nature-skills>           |
 
 Use the current host's native skill listing or resolver. The result must show the exact skill name

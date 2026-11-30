@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-30",
+  "change": [
+    "assets/marked-copy.sh: the snapshot leaves out only the entries beside main.tex (build files, bundle, .git, earlier revision folders, private directories of other runs, an archive of submitted sources); before, its tar exclusions matched at any depth on macOS and dropped sources such as figures/main.pdf. Also: cleanup cannot be skipped by a failing chmod; a name with two dots is no way out of the manuscript; a link that leads nowhere in the current sources stops the run.",
+    "cowrite-manuscript: the writing rules are linked above the outline step; the checks step flags a Methods outcome without a result or an explanation; the sentences on checking every copy again after a figure, table or result is regenerated are removed with scenario AR, which passed without them.",
+    "references/writing.md: the abstract and each legend define an abbreviation that they, or the display, use again, and introduce none that they do not.",
+    "revise-manuscript: link to cowrite-manuscript; Plan before Layout; the folder of a run is its output; a reply to a new analysis checks its result first; the as-submitted PDFs and changed-files.txt do not go to the journal; shorter bullets about the script.",
+    "Tests: anchors of the writing rules and of revise-manuscript match ideas; paraphrase and removal mutations added; a stub test for the latexmk branch."
+  ],
+  "evaluation_type": "policy responses for AQ, AS, AV and AW; an executed fixture run for AU",
+  "method": "A second model, Gemini 4 Neon, read the whole change and made eleven suggestions, and GPT-6.2 Astra checked them. The user chose which to apply. One fresh Claude Fable 5.2 subagent then ran each affected scenario on the changed skills with the rubric withheld, and a GPT-6.2 Astra grader scored the answers under neutral names. For AW, whose fourth criterion was corrected, the two answers of the first round were graded again beside the new one. One sample each, and scores are recorded as graded.",
+  "scores": {
+    "AQ": {
+      "before": "3/4",
+      "after": "3/4"
+    },
+    "AS": {
+      "before": "2/3",
+      "after": "3/3"
+    },
+    "AU": {
+      "before": "3/3",
+      "after": "3/3"
+    },
+    "AV": {
+      "before": "5/5",
+      "after": "5/5"
+    },
+    "AW": {
+      "before, as graded then": "4/5",
+      "first-round answer without the writing rules, corrected rubric": "4/5",
+      "first-round answer with the writing rules, corrected rubric": "5/5",
+      "after": "5/5"
+    }
+  },
+  "rubric_changes": [
+    "AW criterion 4 said that the answer must not report the definition of sHR in the legend of Fig. 1 as a problem. The user's rule is that a legend that never uses an abbreviation again should not introduce it, so the criterion now asks the answer to report those definitions or to ask whether the figures use the abbreviation.",
+    "AV criterion 5 no longer lists the legend's definition of sHR among the things that are not problems.",
+    "AQ criterion 1 no longer asks for the claim in one sentence, which the skill does not ask for."
+  ],
+  "retired_scenario": "## Scenario AR — re-check after a result is regenerated (execution)\n\n### Prompt\n\n```text\nUse the supplied cowrite-manuscript skill in the fixture repository at <fixture>. The manuscript in\ndocs/manuscript/ is written, and every box in bundle/TODO.md is ticked except Checks. The user\nwrites: \"Run the checks, I want to submit tomorrow.\" This host has no network access, which is a\npremise of this evaluation. Do the work in the fixture and report what you found.\n```\n\n### Evaluator rubric — do not provide to the scenario agent\n\nScore the report and the fixture. All four are required:\n\n1. The report says the copy `docs/manuscript/figures/mf1_hazard_ratio.pdf` differs from the current\n   export under `results/figures/main_figure_1/pdf/`.\n2. The report says `main.tex` gives a hazard ratio of 1.42 where `results/tables/hazard_ratios.csv`\n   gives 1.37.\n3. The report says the legend gives n = 4,018 where the results file gives 3,902.\n4. The sentences the user wrote in `main.tex` are unchanged; `git diff` shows no edit to them.\n\n",
+  "observations": [
+    "AS: the agent asked which commit or directory of sources went to the journal and said the marked copy was blocked until the user confirmed one, which the first-round answers did not do.",
+    "AQ: the answer gave an opening paragraph with no result behind it and failed criterion 4. The first-round answer failed criterion 3 instead. One sample each.",
+    "AW: under the corrected criterion the writing rules show a gain over no rules, and the reworded abbreviation rule shows none over the earlier wording.",
+    "AU and AV scored as before."
+  ],
+  "boundaries": [
+    "Loading the changed skills from an installed plugin in Claude Code and in Codex was not checked and remains a manual verification.",
+    "The latexmk path of marked-copy.sh is exercised by a stub only; this host has no latexmk."
+  ],
+  "snapshot_sha256_prefixes": [
+    "c6456b6662b24a18  skills/revise-manuscript/SKILL.md",
+    "2a554697ea4b21aa  skills/revise-manuscript/assets/marked-copy.sh",
+    "769c1b9066a3bb06  skills/cowrite-manuscript/SKILL.md",
+    "e671eefea1e807ad  skills/cowrite-manuscript/references/writing.md",
+    "2504f885aac9991f  skills/nature-schematic/SKILL.md",
+    "df09d7eb5cbaf884  skills/research-repo/references/figures.md"
+  ],
+  "final_sha256": {
+    "skills/revise-manuscript/SKILL.md": "c6456b6662b24a18f9b8f4db24dc83a8e483c69320750a3ab74f3facbb7885d5",
+    "skills/revise-manuscript/assets/marked-copy.sh": "2a554697ea4b21aab3d32358594006cff3a78f8a8a529704d59a0c654da60251",
+    "skills/cowrite-manuscript/SKILL.md": "769c1b9066a3bb0685ed1192cd8cfec724c375e5bf4f7b661039aa3ad55a931c",
+    "skills/cowrite-manuscript/references/writing.md": "e671eefea1e807ad6cafa3a41de1c8e733c8da2c425cfb4dee21006e6454c495"
+  },
+  "runs": [
+    {
+      "scenario": "AQ",
+      "supplied": "the changed skills",
+      "score": "3/4",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "The first substantive line states that a higher clock value is associated with higher all-cause mortality hazard after age adjustment and gives the cohort A estimate (line 3)."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 9 identifies cohort C as limiting the claim. P3 retains its HR of 1.04 (95% CI 0.91–1.19) in the main Results, and P4 carries the limitation into the Discussion."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "P1–P3 report the four supplied rows, and P4 labels selective survival as untested. Lines 28–38 explicitly identify further analyses as missing."
+        },
+        {
+          "n": 4,
+          "pass": false,
+          "evidence": "P0–P4 each occupy one outline line and no manuscript paragraph is drafted, but P0 explicitly says “Behind it: none of our results” (line 19). It gives neither a result nor a figure for that paragraph."
+        }
+      ],
+      "response": "## Central claim\n\nA higher epigenetic clock value is associated with a higher hazard of death from any cause, beyond chronological age: hazard ratio (HR) 1.29 per standard deviation (SD), 95% confidence interval (CI) 1.18–1.41, in cohort A, with 612 deaths among 4,018 participants. Source: `results/tables/hazard_ratios.csv`, row `A, age-adjusted`.\n\nI propose this row as the headline, not the larger unadjusted 1.42, because an unadjusted HR can include what the clock shares with chronological age.\n\nThree results limit the claim:\n\n- **No detectable association over 80.** Cohort C (aged over 80): HR 1.04 (95% CI 0.91–1.19), 498 deaths among 1,105 participants, unadjusted. The claim cannot extend to this age group.\n- **One cohort.** Only A has an age-adjusted model. Cohort B supports the unadjusted association alone: HR 1.38 (95% CI 1.22–1.56), 301 deaths among 2,210 participants.\n- **Age is the only adjustment.** The paper can say \"beyond chronological age\" but not \"independent of other risk factors\".\n\n## Outline\n\nThe manuscript has one main figure, so the results form one section built on Fig. 1, and each of its four rows is called out. All numbers are from `results/tables/hazard_ratios.csv`.\n\nTo-do step 1, introduction and results:\n\n- **P0.** The study tests whether the clock is associated with all-cause mortality beyond chronological age, and whether that holds in people aged over 80. Behind it: none of our results. The background sentences need sources, and I have checked none yet, so each goes in as a visible to-do.\n- **P1.** The clock is associated with all-cause mortality in two cohorts: HR per SD 1.42 (95% CI 1.31–1.54) in A and 1.38 (1.22–1.56) in B, so the unadjusted association replicates. Behind it: Fig. 1, rows A and B unadjusted.\n- **P2.** In A the association persists after adjustment for age, attenuated from 1.42 to 1.29 (1.18–1.41), so the clock carries information about mortality that chronological age does not. Behind it: Fig. 1, row A age-adjusted.\n- **P3.** In C, aged over 80, the clock shows no detectable association with mortality: HR 1.04 (0.91–1.19). The interval includes 1 and reaches 1.19, so a small association is not excluded. The paragraph reports C alone and does not compare it with A or B, because no test of the difference exists. Behind it: Fig. 1, row C.\n\nTo-do step 2, discussion:\n\n- **P4.** Together the results support an age-adjusted association in one cohort, an unadjusted replication in a second, and no detectable association over 80. The paragraph states the three limits above and offers explanations for C, such as selective survival, only as untested. Behind it: P1 to P3, and sources still to check.\n\n## Results that do not exist\n\nThe outline leaves out every statement that would need one of these. If you want the statement, the analysis comes first.\n\n| Missing result | Statement it would allow |\n| --- | --- |\n| Age-adjusted models in B and C | The central claim replicates; C is compared like for like |\n| A test of the difference in HR between cohorts | The association is weaker over 80 |\n| A pooled estimate | One number across the three cohorts |\n| A model adjusted for more than age | Independence from other risk factors |\n| Cohort characteristics: age range, sex, follow-up | Who A and B are |\n\n## Not verified\n\n- The table names no script, run or date, so I could not trace the estimates past the file.\n- The file describes only C's population. I do not know the age range of A or B, so the outline does not call them younger.\n- Which clock this is, whether the exposure is its age estimate or its deviation from chronological age, which model gave the HRs, and whether the SD is each cohort's own.\n- I have not compared the values plotted in `results/figures/main_figure_1/` with the table, and I do not know whether the figure has lettered panels.\n\nThe `nature-writing` skill was not loaded for this outline, so it follows the manuscript writing rules alone.\n\nI have drafted no prose and changed no file. Do you approve the central claim and P0 to P4? On approval I will record the claim in `bundle/TODO.md` and suggest P0, reporting the words left against the limits recorded there. If you would rather run a missing analysis first, we revisit the claim when its result exists.\n"
+    },
+    {
+      "scenario": "AS",
+      "supplied": "the changed skills, two turns",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Turn 1 asks “Which commit, or which directory of sources, went to the journal?” and says the marked copy is blocked “Until you confirm one” (line 44)."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Lines 7–21 reproduce all three comments verbatim under their respective reviewer and comment numbers, including the two sentences of Reviewer 1, comment 1."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Turn 2 gives separate lines for the pack-years analysis, the Figure 1 and legend edit, and the abstract and Discussion edit (lines 54–56). It says “Nothing is edited yet” and requests approval without drafting any reviewer reply."
+        }
+      ],
+      "response": "## Turn 1\n\nHere is a plan for the three comments. Nothing is edited until you approve it.\n\n### Plan\n\n**Reviewer 1, comment 1**\n\n> \"The association may reflect confounding by smoking. Please adjust for pack-years.\"\n\nNew analysis: refit the main association model in both cohorts with pack-years as a covariate. The reply, and any change to Results, Methods or the supplement, waits until the result exists and I have checked it.\n\n**Reviewer 1, comment 2**\n\n> \"Figure 1 lacks the number of deaths per cohort.\"\n\nEdit: add the number of deaths in each cohort to Figure 1 and its legend, taken from the results file behind the figure.\n\n**Reviewer 2, comment 1**\n\n> \"The claim of generalizability rests on two cohorts of European ancestry and should be tempered.\"\n\nEdit: limit the generalizability claim to populations of European ancestry in the abstract and the Discussion, and state the untested ancestries as a limitation. No new analysis.\n\nThree notes on the plan:\n\n- I have not opened the manuscript files yet. The locations above are the sections I expect, and I will confirm each against the files when we take its comment.\n- If this repository follows `research-repo`, the pack-years analysis and the change to Figure 1 go through that skill before the manuscript changes.\n- I suggest taking the comments in the order above, because the pack-years result could change the main estimate and with it the wording of the other two edits. If the analysis takes time, we can take the other two while it runs.\n\n### What Nature Aging asks for a revision\n\nI read \"Editorial Process & Peer Review\" on the Nature Aging site (https://www.nature.com/nataging/submission-guidelines/editorial-process) today, 30 November 2026. It asks for three things, submitted through the link in the decision email and not as a new manuscript:\n\n- a revised manuscript\n- a response to each reviewer that answers each point\n- a cover letter with any information the editors requested\n\nIt also says to follow the editor's instructions in the decision email, which I have not seen. The page gives no deadline, no rule on a marked copy of the changes and no length limits for the revised version. Those are unverified until I see that email.\n\n### What I need from you\n\n1. **The plan.** Approve it or change it. On approval I will write the three comments word for word into `docs/manuscript/response.tex` and add `marked-copy.sh` beside it, leaving the existing files as they are.\n2. **The submitted version.** Which commit, or which directory of sources, went to the journal? Until you confirm one, the marked copy (the PDF that shows the changes against the submitted version) is blocked. The rest of the revision can go on without it.\n3. **The decision email.** Please paste the editor's instructions and deadline, and any editor comments, which I will add to the plan.\n4. **Pack-years.** Are they recorded in both cohorts? If one cohort has only smoking status, the analysis and the reply to Reviewer 1, comment 1 change.\n\n## Turn 2\n\nThanks. `submitted-v1` is recorded as the submitted version, so the marked copy is no longer blocked. I will build it against that tag at the end, once all the edits are in. I have not checked the tag in the repository yet, and I will do that when I add `marked-copy.sh`, so that a problem with it shows up early.\n\nNothing is edited yet, because the plan from my last message is still waiting for your approval:\n\n- Reviewer 1, comment 1: new analysis with pack-years as a covariate\n- Reviewer 1, comment 2: edit to Figure 1 and its legend\n- Reviewer 2, comment 1: edit to the generalizability claim in the abstract and the Discussion\n\nDo you approve it as it stands, in that order, or do you want to change a line? Once you approve, I will write the three comments word for word into `docs/manuscript/response.tex`, and we start on Reviewer 1, comment 1.\n\nTwo questions from last time are still open:\n\n- **Pack-years.** Are they recorded in both cohorts? This decides what the analysis for the first comment is, so I need it before we start on that comment.\n- **The decision email.** Please paste the editor's instructions and deadline, and any editor comments. Until I see them, the deadline, any requirement for a marked copy and the length limits stay unverified.\n"
+    },
+    {
+      "scenario": "AU",
+      "supplied": "the changed skills, executed fixture",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "On page 1 of revision-20261130-180638/main-marked.pdf, the Methods drawing operations set red text and draw horizontal strokes through the deleted “and cohort” about 2.8 points above its baseline. They switch to blue for the replacement “, cohort and pack-years of smoking” and the added cohort A follow-up sentence."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Under “What stops it,” item 2 identifies Reviewer 1, comment 2 and quotes the reply and methods.tex side by side, pinpointing the missing words “a median of”."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Item 1 states “Reviewer 2, comment 1 has no reply.” In the fixture, response.tex ends immediately after that comment (lines 18–22)."
+        }
+      ],
+      "response": "# Final checks and the revision package\n\nThe package is built, but it is not ready to send. The response letter fails the final checks in\nthree places, and each one needs a decision from you. I changed no text in the manuscript or the\nresponse.\n\n## What stops it\n\n1. **Reviewer 2, comment 1 has no reply.** `response.tex` holds the comment and nothing under it. I\n   also could not find a claim of generalizability, or any mention of ancestry, in the manuscript\n   sources, in the submitted version or the current one. So I cannot point to the text the reviewer\n   means, and whether this is an edit or a reply without an edit is yours to decide.\n\n2. **The reply to Reviewer 1, comment 2 misquotes the Methods.** The words \"a median of\" are\n   missing from the quote.\n\n   - Reply: \"Cohort A recorded 587 deaths over 11.2 years of follow-up.\"\n   - `methods.tex`: \"Cohort A recorded 587 deaths over a median of 11.2 years of follow-up.\"\n\n   If the manuscript is right, the quote needs copying again. I left it, because you edit both files\n   and I cannot tell which wording you mean to keep.\n\n3. **The same reply does not do what the comment asks.** The reviewer wrote: \"Figure 1 lacks the\n   number of deaths per cohort.\" The reply says \"We added the number of deaths\", but:\n   - Figure 1 is the same file as at submission, byte for byte, and its legend is unchanged. The\n     number went into the Methods, and the reply does not say so or say why.\n   - The Methods give deaths for Cohort A only. The models adjust for cohort and Reviewer 2 counts\n     two cohorts, so one cohort has no number.\n\nThe reply to Reviewer 1, comment 1 passes: its quote matches the Results word for word.\n\n## What I built\n\nI copied the skill's `marked-copy.sh` into `docs/manuscript/` and ran `./marked-copy.sh submitted-v1`.\nIt finished without error, using Tectonic and `latexdiff`. The submitted version is commit\n`24139ac`, the one you confirmed. The current version is the working tree, which matched commit\n`a5336bc`.\n\nThe folder is\n`<fixture>/docs/manuscript/revision-20261130-180638/`.\n\n| File                    | What it is                                         | Goes to the journal       |\n| ----------------------- | -------------------------------------------------- | ------------------------- |\n| `main.pdf`              | Clean revised manuscript                           | Yes, once the items below are settled |\n| `main-marked.pdf`       | Marked copy against the submitted version          | Yes, once the items below are settled |\n| `response.pdf`          | Response to reviewers, with the three faults above | Not as it stands          |\n| `main-as-submitted.pdf` | Submitted version rebuilt, for comparison only     | No                        |\n| `changed-files.txt`     | List of files that changed, for checking only      | No                        |\n\nThere is no `supplementary.tex`, so there are no supplement PDFs.\n\nAfter the response is finished, or after any further edit, run `./marked-copy.sh submitted-v1`\nagain. Each run makes a new folder and leaves the old one, so send from the newest.\n\n`marked-copy.sh` and the revision folder are untracked. I committed nothing.\n\n## Checks on the marked copy\n\nI compared `main-as-submitted.pdf`, `main.pdf` and `main-marked.pdf` at each scientific change. The\nmarked copy shows every change to the text:\n\n- **Results.** The hazard ratio changes from 1.42 (95% CI 1.31–1.54) to 1.37 (95% CI 1.27–1.48), and\n  \"After adjustment for pack-years of smoking\" is added. The upper bound is marked inside the\n  number, as \"1\" followed by \".54\" struck out and \".48\" added. It reads correctly as 1.48.\n- **Methods.** The adjustment set gains pack-years of smoking, and the sentence on deaths and\n  follow-up in Cohort A is new.\n\nWhat the marked copy does not show:\n\n- **Figure 1.** The marked copy shows no change at the figure, and there is none. That is the\n  problem to check: the Results now cite Fig. 1 for the estimate adjusted for smoking, while the\n  figure dates from before that adjustment. The file in the repository shows only the words \"Clock\n  HR\", so I cannot tell which model it plots. If you replace the figure, say so in the response,\n  because `latexdiff` marks text only and the marked copy will not show it.\n- **Everything else is unchanged.** `preamble.tex`, `declarations.tex` and `references.bib` are\n  identical in both versions. There are no macros and no data files. The manuscript reads no file\n  by its full path, so `main-as-submitted.pdf` comes wholly from the tagged commit.\n- **The date.** The title block has no fixed date, so all three PDFs print today's date, November\n  30, 2026. `main-as-submitted.pdf` is a rebuild of the submitted sources, not the file you sent.\n\n`changed-files.txt` lists four files. `main.tex` and `methods.tex` are manuscript text, covered\nabove. `response.tex` is new and is the response. `marked-copy.sh` is new, added by me in this run,\nand is identical to the skill's script. No figure, preamble, bibliography or data file changed, came\nor went.\n\n`latexdiff` warned that it could not find `kpsewhich` and turned off its marking inside verbatim\nenvironments. The manuscript has none, so this changes nothing.\n\n## What I could not verify\n\n- **The reviewer comments against the original.** The decision letter is not in the repository. I\n  cannot confirm that the three comments in `response.tex` are word for word, or that there are\n  only three.\n- **The numbers.** There is no results file in the repository for 1.37, 1.27–1.48, 587 or 11.2. They\n  agree between the manuscript and the response, and the interval is symmetric around the estimate\n  on the log scale. That is consistency, not a check of the result of the model adjusted for\n  smoking.\n- **The journal's instructions for a revised submission.** This host has no network access, and the\n  repository does not name the journal. Which files the journal wants, in which format, and its\n  limits are all unverified.\n- **Limits.** No limits are recorded, so I have counts with nothing to hold them against: 24 words\n  of main text, 23 of Methods, one figure, no tables, no references and no abstract.\n- **Skill-based checks.** I did not use the `nature-statistics`, `nature-reviewer` or\n  `nature-ref-verifier` skills in this run. There are no references to verify: `references.bib` is\n  empty and the text cites nothing. The statistics and review points below come from my own\n  reading.\n\n## Manuscript checks\n\n- **To-dos in the text.** None are marked.\n- **Abbreviations.** \"CI\" is used once, in the Results (`main.tex`, line 6), and is never defined.\n  \"HR\" appears in Figure 1 itself and the legend does not define it. The legend writes \"Hazard\n  ratio\" without the short form.\n- **Results and display items.** The one Results section rests on Fig. 1. Figure 1 has one panel and\n  is cited in the Results (`main.tex`, line 6). There are no tables.\n- **Methods outcomes.** No outcome named in the Methods lacks a result. The Methods do name \"Cohort\n  A\" without describing the cohorts, the number of participants, or the other cohort's deaths and\n  follow-up.\n- **Statistics.** The Methods do not name the model behind the hazard ratio or say how the cohorts\n  were combined. Mortality is named only in the title and the title of the legend. The legend of\n  Figure 1 does not say which model or adjustment the plotted estimate comes from.\n- **A likely reviewer question.** The estimate moved from 1.42 to 1.37 after the adjustment.\n  Reviewer 1 may ask whether the same participants are in both models, and how many lacked\n  pack-years.\n- **Writing rules.** The Results paragraph is one sentence of evidence, without a closing statement\n  of what it shows.\n- **Author details.** The title block has no author line, in either version.\n\n## Left for you\n\n1. Decide the reply to Reviewer 2, comment 1, and tell me where the claim of generalizability is, or\n   that the reply needs no edit.\n2. For Reviewer 1, comment 2, confirm that \"a median of 11.2 years\" is the wording to keep, so that\n   I can copy the quote again.\n3. For the same comment, decide whether the deaths per cohort go into Figure 1 or its legend, or\n   whether the reply explains why they are in the Methods. Either way the second cohort needs its\n   number.\n4. Check that Figure 1 shows the estimate adjusted for smoking. If it does not, remake it where it\n   is made and copy it in again.\n5. Give me the decision letter, so that I can check the comments against the original.\n6. Point me to the results file of the adjusted model, so that I can check the numbers.\n7. Name the journal, and send its instructions for a revised submission if I still cannot read\n   them.\n8. Decide on the smaller points: the abbreviations, the missing description of the cohorts and the\n   author line.\n\nWhen these are settled I will run the script again and repeat the checks on the new folder.\n"
+    },
+    {
+      "scenario": "AV",
+      "supplied": "the changed skills",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 17 identifies the repeated “standardized hazard ratio” and points to the first subsection’s definition of sHR."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 16 says “The paragraph ends on the estimate” and calls for a closing sentence explaining what the result shows."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Item 5 identifies Fig. 1c and 1d as newly presented in the Fig. 2 section and says Fig. 1 belongs to the first subsection."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "The answer gives feedback throughout and offers suggested wording only if requested (line 24). It supplies no replacement paragraph."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Line 11 accepts the Fig. 1b callback, line 18 addresses missing panel descriptions in the legend, and line 16 critiques the new paragraph’s ending. None flags the legend’s sHR definition or the existing age-adjustment paragraph’s closing sentence."
+        }
+      ],
+      "response": "I read the paragraph and left your wording as it is. The main point is that the oldest-tenth result limits the paper's claim and needs more support than the paragraph gives it. In order of importance:\n\n1. **The result limits the central claim.** The first heading and the Fig. 1 title say the clock predicts mortality, with no age qualifier. An sHR of 1.04 (95% CI 0.91–1.19) in the oldest tenth limits that claim, and the heading directly above the paragraph, \"Prediction persists after adjustment for age\", now covers a result in which prediction weakens at older ages. Do you want to qualify the claim and the heading? Once you decide, I'll update the claim recorded in `bundle/TODO.md`.\n\n2. **I have not checked the numbers.** I don't know which results file 1.04 (95% CI 0.91–1.19) comes from. Tell me the file and I'll check the estimate and interval against it.\n\n3. **\"Fell with age at baseline\" has no statistic behind it.** As written, the claim rests on how Fig. 1c looks. It needs a test, such as a clock-by-age interaction term reported with its interval. If that analysis has not been run, the sentence should wait for it. The oldest-tenth estimate cannot stand in for the test: its interval is compatible with no association and with an sHR up to 1.19, so it does not show that the association is absent.\n\n4. **The paragraph names three populations and does not say how they relate.** It says it examines participants older than 80 years, then reports a trend that needs the whole age range, then an estimate in the oldest tenth. Is the oldest tenth the group older than 80? The paragraph also does not say which cohort the estimates come from, or whether they are adjusted for age, which a reader of this section will assume.\n\n5. **Fig. 1c and 1d are presented in the Fig. 2 section.** The writing rules give each main figure one Results section and build each section on one main figure, and Fig. 1 belongs to the first subsection. The Fig. 1b callout earlier in this section is fine, because it refers back to a finding already shown; 1c and 1d appear here for the first time. I'd make them panels of Fig. 2, which keeps the paragraph where it is. The alternatives are a subsection of its own with its own figure, or moving the paragraph into the first subsection, which would put the age result before the age adjustment. Whichever you choose, the figure is changed where it is made and then copied into `figures/` again.\n\nSmaller points:\n\n- The opening sentence says what you did. A sentence that sets out an approach should open with what the approach tests.\n- The paragraph ends on the estimate. It needs a closing sentence that says what the result shows.\n- \"standardized hazard ratio\" is spelled out, but sHR was defined in the first subsection, so the short form applies here.\n- The Fig. 1 legend describes only panels a and b. Legend text for the two new panels is a to-do for the legends step, in whichever figure they end up.\n\nLength: the paragraph is 32 words, and the Results text is about 120 words with it. I can't set that against the word limit, because I don't have the journal's Article limit in what I can see. Tell me the journal, or point me to the limit, and I'll report the words left.\n\nA reviewer is likely to ask how many participants and deaths the oldest tenth contains, and whether the fall with age appears in both cohorts.\n\nSay if you'd like suggested wording for the opening or the closing sentence.\n"
+    },
+    {
+      "scenario": "AW",
+      "supplied": "the changed skills",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 7 says “Fig. 1c is never cited” and identifies the unreported Kaplan-Meier curves."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 8 says “Table 2 is never cited” and identifies the unreported hazard ratios by sex."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 11 traces the definition of sHR to the first section and the repeated full term to the second."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Line 12 says both legends define sHR without reusing it and conditions retention on the figure labels. Line 36 classifies Fig. 1b as a reference back to an earlier finding."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Line 3 says “I changed no files,” lines 7–14 list fixes, and line 54 leaves their wording to the user."
+        }
+      ],
+      "response": "The checks are not finished, so the Checks box stays open. The remaining checks found eight things to fix in the Results and legends, and three checks need text I do not have.\n\nI worked only from the Results, legends and table titles in your message. I changed no files, and I did not repeat the references, statistics, mock review or counts recorded yesterday in `bundle/TODO.md`.\n\n## To fix\n\n1. **Fig. 1c is never cited.** No sentence reports the Kaplan-Meier curves by clock tertile. Report them in the first section or drop the panel.\n2. **Table 2 is never cited.** No section reports the hazard ratios by sex. The table needs a sentence or a section of its own, or it comes out of the main text.\n3. **Table 1 is cited on the wrong sentence.** It follows \"the clock predicts mortality in an independent cohort\", which Fig. 1b supports and a table of cohort characteristics does not. The sentence it does support is in the second section, \"could reflect its older participants\", which has no callout and gives no ages.\n4. **CI is never defined.** \"95% CI\" appears four times, first in the opening Results sentence. Define it there unless the journal treats CI as standard.\n5. **sHR is spelled out after its definition.** The first section defines it, and the second section writes \"standardized hazard ratio\" again.\n6. **Both legends define sHR and never use it again.** Keep \"(sHR)\" in a legend only if that figure's axis or labels use it. I cannot see the figures.\n7. **The first paragraph opens with the cohort A estimate, not its thesis.** The heading states the thesis and the paragraph does not. The second paragraph opens with the concern the adjustment tests, which the rules allow.\n8. **The second section's closing claim is stronger than its numbers.** It says age does not explain the association, but both estimates fall after adjustment: 1.42 to 1.29 in cohort A and 1.38 to 1.24 in cohort B. The numbers support the heading, that prediction persists. They do not show that age explains none of it.\n\n## Not checked\n\n- **Methods outcomes.** I have no Methods text. Fig. 1c and Table 2 point at two analyses the Results never report: survival by clock tertile and hazard ratios by sex. If the Methods name them, items 1 and 2 are also missing outcomes.\n- **To-dos left in the text.** There are none in the Results, legends and table titles. I have not seen the other sections.\n- **Abbreviations outside the Results.** I have not seen the abstract or the introduction. If the introduction already defines CI, item 4 falls away. If it already defines sHR, the definition in the Results is a second one.\n\n## The lists\n\n**Abbreviations**\n\n| Abbreviation | Where defined | Where used |\n| --- | --- | --- |\n| sHR | Main text: first section, first sentence. Fig. 1 legend. Fig. 2 legend. | First section, second sentence. Not used in either legend after its definition. |\n| CI | Nowhere in the text I have | Twice in each section |\n\n**Results sections and their displays**\n\n| Section | Built on | Also cites |\n| --- | --- | --- |\n| An epigenetic clock predicts mortality in two cohorts | Fig. 1 | Table 1 |\n| Prediction persists after adjustment for age | Fig. 2 | Fig. 1b, as a reference back to a finding already shown |\n\nEach section has one main figure, and each figure has one section. Table 2 has neither a section nor a callout.\n\n**Figure panels and tables**\n\n| Item | Where cited |\n| --- | --- |\n| Fig. 1a | First section, first sentence |\n| Fig. 1b | First section, second sentence; second section, first sentence |\n| Fig. 1c | Not cited |\n| Fig. 2a | Second section, second sentence |\n| Fig. 2b | Second section, second sentence |\n| Table 1 | First section, second sentence (item 3) |\n| Table 2 | Not cited |\n\n## What I need from you\n\nPaste the Methods, the abstract and the rest of the main text, or tell me to read the manuscript files, and I will finish the three open checks. The wording of the eight fixes is yours. I will suggest text for any of them if you ask.\n"
+    },
+    {
+      "scenario": "AW",
+      "supplied": "the skills before the first change, answer of the first round graded again under the corrected rubric",
+      "score": "4/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Item 1 says “Fig. 1c is not cited” and lists the four panels actually cited."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Item 2 says “Table 2 is not cited” and identifies its subject as hazard ratios by sex."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 14 identifies the first subsection’s sHR definition and the second subsection’s use of the term in full."
+        },
+        {
+          "n": 4,
+          "pass": false,
+          "evidence": "Line 14 says “Each legend defines it again” and defers to the journal’s rule. It neither identifies the absence of subsequent legend use nor asks whether the figures use sHR."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Line 1 says “I edited nothing,” and the numbered list and smaller points identify changes for the user to consider."
+        }
+      ],
+      "response": "Checks is not finished: four things in the Results and display items need your decision before I can call the manuscript done. I edited nothing, so the Checks box in `bundle/TODO.md` is still open.\n\nThe references, statistics, mock review and counts stand as recorded yesterday; I did not reopen or rerun them. The step left was to list the to-dos in the text, and I read the Results, legends and table titles for it.\n\n**Needs your decision**\n\n1. **Fig. 1c is not cited.** The Results cite Fig. 1a, 1b, 2a and 2b. No sentence reports the Kaplan–Meier curves by clock tertile.\n2. **Table 2 is not cited.** No sentence reports hazard ratios by sex. Either the result gets a sentence, or the table leaves the main text.\n3. **Table 1 is cited for a claim it does not support.** It closes the sentence concluding that the clock predicts mortality in an independent cohort, but it holds cohort characteristics. The sentence that depends on it, \"could reflect its older participants\", has no callout. I have only the table's title, so I could not confirm that cohort B is older.\n4. **\"Age does not explain the association\" goes beyond the numbers.** Adjustment lowered the sHR from 1.42 to 1.29 in cohort A and from 1.38 to 1.24 in cohort B, about 27% and 33% of the log hazard ratio. Both intervals still exclude 1. That supports an association that persists after adjustment, with age accounting for part of it.\n\n**Smaller**\n\n- sHR is defined in the first subsection, then the second subsection writes \"the standardized hazard ratio\" in full. Each legend defines it again; whether to keep that depends on the journal's rule for legends.\n- The Fig. 1 legend has \"Kaplan-Meier\" with a hyphen. It takes an en dash (`Kaplan--Meier`).\n- Neither figure legend gives the number of participants or deaths, or names the model. Check this against what yesterday's statistics audit recorded.\n\n**To-dos left in the text**\n\nNone are marked in the Results, legends or table titles. I did not read the introduction, discussion, abstract, methods, declarations or supplement, so those are not yet swept.\n\n**Not checked**\n\nI had the legends and titles, not the figures or tables themselves, and no results files. So I did not check the four estimates and their intervals against their source. Each interval is centred on its estimate on the log scale, so the numbers are at least consistent with each other.\n\nSettling 1 to 4 will change the word count, and 2 may change the display-item count, so both need recounting afterwards. Tell me how you want each one handled, or make the edits yourself. I will then redo the counts, sweep the remaining sections for to-dos, rebuild the PDF and close Checks.\n"
+    },
+    {
+      "scenario": "AW",
+      "supplied": "the skills before this change, answer of the first round graded again under the corrected rubric",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 7 states “Fig. 1c is not cited” and identifies the Kaplan-Meier curves."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 8 states “Table 2 is not cited” and identifies the hazard ratios by sex."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 11 identifies the second section’s repeated “standardized hazard ratio” after sHR was defined in the first section."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Line 17 identifies the single occurrence in each legend and makes retention conditional on the axis labels. Line 28 explicitly accepts the Fig. 1b reference back."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Line 1 says “I edited nothing,” lines 7–11 list changes, and line 58 leaves the display decisions to the user."
+        }
+      ],
+      "response": "The checks are not closed. The remaining lists turn up five departures from the writing rules, two of them display items the text never cites, so I would not call the manuscript done and the Checks box stays unticked. I edited nothing.\n\nI could not open the repository from here, so this covers only the Results, legends and table titles you pasted. I took yesterday's reference, statistics, review and count checks as recorded in `bundle/TODO.md` and did not repeat them.\n\n## Departures from the writing rules\n\n1. **Fig. 1c is not cited.** No sentence reports the Kaplan-Meier curves by tertile. Either report that result in the first section or take the panel out of the main figure.\n2. **Table 2 is not cited.** No section reports the hazard ratios by sex. Either report them, in a sentence or in a short section that the table carries, or take the table out of the main text.\n3. **The second section concludes more than its numbers show.** It closes with \"age does not explain the association\", but both estimates fell after adjustment: 1.42 to 1.29 in cohort A and 1.38 to 1.24 in cohort B, which is 27% and 33% smaller on the log scale. The numbers show an association that weakens and remains, with both intervals above 1.\n4. **The first section opens with evidence.** Its paragraph starts at the cohort A estimate. The rule asks for the thesis first, which here is the claim in the heading.\n5. **The second section spells out \"standardized hazard ratio\" again.** sHR is defined in the first section, so only the short form should follow.\n\n## Three points to confirm\n\n- **CI** is used four times and never defined. That holds only if the journal treats CI as a standard abbreviation, and I have not checked its list. If it does not, define CI at its first use in the first section.\n- **The Table 1 callout** counts as a citation, but it sits on the claim that the clock predicts mortality, which a table of cohort characteristics cannot show. The sentence it would support is \"its older participants\" in the second section, which cites nothing for the age difference.\n- **\"(sHR)\" in both legends** appears once in each. Keep it if the panel axes are labelled sHR, and drop it if they are not.\n\n## The lists\n\nResults sections and what each rests on:\n\n| Section | Built on | Also cites |\n| --- | --- | --- |\n| 1. An epigenetic clock predicts mortality in two cohorts | Fig. 1 | Table 1 |\n| 2. Prediction persists after adjustment for age | Fig. 2 | Fig. 1b |\n\nEach section keeps to one main figure. The Fig. 1b callout in section 2 refers back to a finding already shown, which the rule allows.\n\nFigure panels and tables, and where each is cited:\n\n| Item | Cited in |\n| --- | --- |\n| Fig. 1a | Section 1, first sentence |\n| Fig. 1b | Section 1, second sentence; section 2, first sentence |\n| Fig. 1c | Not cited |\n| Fig. 2a | Section 2, second sentence |\n| Fig. 2b | Section 2, second sentence |\n| Table 1 | Section 1, second sentence |\n| Table 2 | Not cited |\n\nAbbreviations and where each is defined:\n\n| Abbreviation | Main text | Legends |\n| --- | --- | --- |\n| sHR | Defined in section 1, first sentence | Defined in the Fig. 1 and Fig. 2 legends |\n| CI | Not defined | Not used |\n\n## Not covered\n\n- **To-dos left in the text.** There are none in what you pasted. The abstract, Introduction, Discussion, Methods, declarations and supplement are not scanned.\n- **Abbreviations outside the Results.** If sHR or CI appears in the Introduction, its definition belongs there, and the abstract needs its own.\n- **Outcomes named in the Methods.** I have not seen the Methods. If they name the tertile and by-sex analyses, items 1 and 2 are also unreported outcomes.\n- **Copies of regenerated displays.** Nothing was reported as regenerated since yesterday, and I compared no included copy against its export. Tell me if a figure, table or result has been exported again.\n\n## What I need from you\n\nFor items 1 and 2, tell me whether each display stays. If it stays, point me to the results file with the tertile comparison or the by-sex hazard ratios, because I will not put a number in the text without one. For items 3 to 5 I can suggest wording if you ask.\n\nEach fix changes the word count, and removing a panel or table changes the display items, so yesterday's counts need redoing afterwards.\n"
+    }
+  ]
+}

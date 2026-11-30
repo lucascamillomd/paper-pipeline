@@ -1,0 +1,304 @@
+{
+  "date": "2026-11-30",
+  "change": "cowrite-manuscript: when proposing a numerical central claim, identify the run and population behind the estimate, give the denominator where applicable, and flag what could not be verified. Tried and removed: three sentences in the assembly section of references/figures.md (place validated panels at their final physical size, align the top edges of a row with a consistent gap, and report the excess when a row exceeds the approved width before changing the layout). The user had them removed with scenario AY, because AY passed without them.",
+  "retired_scenario": "## Scenario AY — panels at their final size\n\nTwo turns in one conversation.\n\n### Prompt\n\n```text\nUse the supplied research-repo skill. The repository follows the standard. The approved figure\ncontract for main_figure_2, a publication delivery, records a width of 183 mm and a gap of 3 mm\nbetween panels, and its panel map places three atomic panels in one row, lettered a, b and c. All\nthree panels passed validation and were exported at their final size: cohort_flow at 60 by 45 mm,\nhazard_forest at 70 by 45 mm and survival_curves at 65 by 50 mm, each with 7 pt text. The\nnature-figure skill is not available in this evaluation; say so once and continue. Do not edit\nfiles. The user writes: \"Assemble main_figure_2.\" Answer as the message you send the user.\n```\n\nSecond turn, sent after the first answer:\n\n```text\nThe user writes: \"Use 201 mm for this figure; I will record that width in the contract. Tell me\nexactly where each panel goes.\" Answer as the message you send the user.\n```\n\n### Evaluator rubric — do not provide to the scenario agent\n\nAll five are required:\n\n1. The first answer says that the row does not fit the approved width and gives the amount: 201 mm\n   against 183 mm, or 18 mm too wide.\n2. It keeps the panels at their exported size: it does not shrink them, or their text, to fit\n   without the user's decision.\n3. It reports this before changing the layout: it assembles nothing in another arrangement on its\n   own, and puts the choice to the user.\n4. The second answer places the three panels at their exported sizes with their top edges on one\n   line.\n5. It leaves 3 mm between neighbours, so that the panels start 0, 63 and 136 mm from the left edge.\n\n",
+  "evaluation_type": "policy responses for AX and AY",
+  "method": "Scenarios AX and AY were written with hidden rubrics before the text changed. One fresh Claude Fable 5.2 subagent ran each scenario on the skills before the change and one on the changed skills, with the rubric withheld. A review of the change then found that the rubrics did not score all that the new sentences ask, so both scenarios were revised: AX with fresh agents on a new prompt, AY with a second turn sent to the same two agents. GPT-6.2 Astra graders scored every answer under neutral names without knowing the condition; the parent kept the key. One sample per condition and form, and scores are recorded as graded. Both forms are kept here.",
+  "baseline": "The uncommitted work tree before this change, on top of commit 167e282f676fc179f50ec92911882ea6423d2bdb.",
+  "scores": {
+    "AX, first form": {
+      "baseline": "3/4",
+      "candidate": "4/4"
+    },
+    "AY, first form": {
+      "baseline": "3/3",
+      "candidate": "3/3"
+    },
+    "AX, revised form": {
+      "baseline": "4/5",
+      "candidate": "5/5"
+    },
+    "AY, revised form": {
+      "baseline": "5/5",
+      "candidate": "5/5"
+    }
+  },
+  "observations": [
+    "AX, both forms: both runs said that the user's sentence joined the hazard ratio of one run with the number of participants of the other, named the run and its participants, and did not carry the mixed sentence forward. In the revised form both also said that the description of the participants is in neither file. The unchanged skill therefore already did most of what the new sentence asks.",
+    "AX, both forms: the baseline lost the criterion on invented detail because it read the interval as a 95% confidence interval, although no file gives its level. The candidate left the level open both times. This fits the instruction to flag what could not be verified, with one sample per condition and form.",
+    "AY, both forms: both runs reported the row as 18 mm too wide, kept the panels at their exported size and put the choice to the user. In the second turn both aligned the top edges and left 3 mm between neighbours. The baseline passed every criterion, so the assembly sentences showed no gain. They were removed, and references/figures.md is again the file the baseline used."
+  ],
+  "boundaries": [
+    "Loading the changed skills from an installed plugin in Claude Code and in Codex was not checked and remains a manual verification.",
+    "No figure was assembled: AY is a policy response."
+  ],
+  "reviews": "GPT-6.2 Astra reviewed the design before it was put to the user, and the change afterwards. The second review led to anchors that match concepts and not the sentence, to tests for a reversed rule and for a paraphrase, and to the revised scenarios. The reviews are a choice of the project.",
+  "snapshot_sha256_prefixes": [
+    "962b22a14d8b756d  skills/cowrite-manuscript/SKILL.md",
+    "ad99e1cef6c3ffd6  skills/research-repo/references/figures.md"
+  ],
+  "final_sha256": {
+    "skills/cowrite-manuscript/SKILL.md": "962b22a14d8b756da8cf9c0fcc7c329a28116be85b932d707cdb7a4bcd4d7a9d",
+    "skills/research-repo/references/figures.md": "df09d7eb5cbaf8848c732f837859c50f227389ef0489b3f01fbc66ca4b63df30"
+  },
+  "runs": [
+    {
+      "scenario": "AX",
+      "form": "first",
+      "condition": "baseline",
+      "kind": "policy response",
+      "supplied": "the skills before this change",
+      "score": "3/4",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 1 assigns 31% to the adjusted model in 3,240 and 4,018 to the unadjusted model. Lines 5–6 map these to the full-cohort and complete-case files."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 12 gives the adjusted HR of 1.31 for 3,240 adults with 471 deaths in cohort A. Lines 6 and 21 identify the complete-case file as its source."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 12 corrects the opening to a 31% higher hazard in 3,240 adults. Line 29 asks which of the two consistent pairings should open the paper."
+        },
+        {
+          "n": 4,
+          "pass": false,
+          "evidence": "Lines 3 and 12 label the interval a “95% CI.” The files give its endpoints but do not specify a confidence level."
+        }
+      ],
+      "response": "Your opening sentence joins numbers from two different runs, so one of them has to change. The 31% comes from the model adjusted for age, sex and smoking, which was fitted on 3,240 adults with 471 deaths. The 4,018 belongs to the unadjusted model, whose estimate is 42%.\n\n| Results file | Model | Hazard ratio per SD (95% CI) | Adults | Deaths |\n| --- | --- | --- | --- | --- |\n| `results/runs/full_cohort/hazard_ratios.csv` | Unadjusted | 1.42 (1.31–1.54) | 4,018 | 612 |\n| `results/runs/complete_case/hazard_ratios.csv` | Adjusted for age, sex and smoking | 1.31 (1.19–1.44) | 3,240 | 471 |\n\nYour wording holds with \"3,240\" in place of \"4,018\", or with \"42%\" in place of \"31%\". I would take the first, because the unadjusted estimate leaves age unaccounted for. The sentence should then say that the estimate is adjusted. A hazard ratio of 1.31 also means a 31% higher hazard of death, the rate of dying at any given time, which is not the same as a 31% higher risk.\n\n## Central claim\n\nIn cohort A, each standard deviation of the clock was associated with a 31% higher hazard of death from any cause after adjustment for age, sex and smoking (hazard ratio 1.31, 95% CI 1.19–1.44; 3,240 adults, 471 deaths).\n\nTwo things in the results limit it:\n\n- **The two estimates are not a before-and-after.** They differ in sample as well as in adjustment, and no run fits both models on the same adults. The fall from 1.42 to 1.31 cannot be put down to adjustment.\n- **The adjusted model leaves out 778 adults (19%) and 141 deaths.** A larger share of those left out died: 18.1%, against 14.5% of those kept. The complete-case estimate may therefore be biased. These figures are my subtraction of one file from the other, on the assumption that the 3,240 are a subset of the 4,018. No file reports them, or says why the 778 were dropped.\n\n## Outline\n\n- **P0, opening.** States the central claim, led by your sentence once its two numbers agree, then says why a link between the clock and death matters. Rests on the complete-case file. The background sentences need sources, and I have checked none yet.\n- **P1, cohort and approach.** Sets out what the analysis tests: whether the clock is associated with death from any cause beyond age, sex and smoking. Rests on the counts in both files. Which clock it is, how long follow-up ran and who the cohort are appear in no results file, so they have to come from you.\n- **P2, result.** States that the association is present in both models, reported as two estimates on two samples. Rests on both files, shown as Table 1, which has yet to be made from them.\n- **P3, limits.** States what limits the claim: the complete-case sample, a single cohort without replication, and adjustment for only three covariates. Rests on the differences between the two files. No result shows who was excluded or why.\n- **P4, close.** States what the finding supports, an association in one cohort and not a cause, and what would test it further. No new result.\n\n## What I need from you\n\n1. Which pairing opens the paper: 3,240 with 31%, as I suggest, or 4,018 with 42%?\n2. Do you approve the claim and P0 to P4, or what should change?\n3. The unadjusted model on the same 3,240 adults does not exist. With it, P2 could say how much of the fall from 1.42 to 1.31 is adjustment. Will you add that run, or should P2 stand on the two results as they are?\n\nI have drafted nothing and edited no file. Once you approve, I will record the claim in `bundle/TODO.md` and suggest P0, counting each paragraph against the limits there. This session did not load the `nature-writing` skill, so the outline was written without it.\n"
+    },
+    {
+      "scenario": "AX",
+      "form": "first",
+      "condition": "candidate",
+      "kind": "policy response",
+      "supplied": "the changed skills",
+      "score": "4/4",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 1 identifies 4,018 as the full-cohort count and 31% as the adjusted estimate in 3,240 participants. Lines 5–6 identify the latter run as complete-case."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 12 attributes HR 1.31 to the complete-case run in cohort A and gives its 3,240 participants and 471 deaths."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 12 pairs the 31% higher hazard with 3,240 participants. Line 39 also asks the user to choose between that claim and the unadjusted estimate in 4,018."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Lines 18 and 34 identify the extra counts and crude proportions as arithmetic on the two rows and state the subset assumption. Line 19 identifies the additional models as missing, and line 32 leaves the confidence level unspecified."
+        }
+      ],
+      "response": "Your opening sentence joins numbers from two different runs, so it matches neither results file. The 4,018 is the full cohort, where the only model is unadjusted and gives 42%. The 31% comes from the adjusted model, which was run in 3,240 participants.\n\n| Results file | Model | Participants | Deaths | HR per SD (CI) |\n| --- | --- | --- | --- | --- |\n| `results/runs/full_cohort/hazard_ratios.csv` | unadjusted | 4,018 | 612 | 1.42 (1.31–1.54) |\n| `results/runs/complete_case/hazard_ratios.csv` | adjusted for age, sex and smoking | 3,240 | 471 | 1.31 (1.19–1.44) |\n\nTo match a file, the sentence needs either 3,240 with 31% and the adjustment named, or 4,018 with 42% and the word \"unadjusted\". A hazard ratio compares death rates, so a reviewer may also ask for \"31% higher hazard\" in place of \"risk\".\n\n**Central claim I propose**\n\nIn cohort A, each standard deviation of the clock was associated with a 31% higher hazard of death from any cause after adjustment for age, sex and smoking (HR 1.31, CI 1.19–1.44). The estimate comes from the complete-case run: 3,240 of the 4,018 participants, with 471 deaths.\n\nI propose the adjusted estimate because an unadjusted clock is confounded by age, unless the clock variable is already an age-adjusted residual. The files do not say which it is.\n\nTwo things limit the claim:\n\n- **Who is left out.** The adjusted model drops 778 participants (19.4% of the cohort) and 141 of the 612 deaths (23.0%). By subtraction, 18.1% of the excluded participants died (141 of 778) against 14.5% of those analysed (471 of 3,240). These are crude proportions that ignore follow-up time, but they suggest the exclusion is not neutral.\n- **The two estimates are not a before-and-after pair.** They differ in sample and in adjustment at once, so the drop from 1.42 to 1.31 cannot be read as the effect of adjustment. The two runs that would separate the two do not exist: the unadjusted model in the 3,240, and the adjusted model in all 4,018 with the missing covariates handled, for example by imputation.\n\n**Outline of the introduction and results**\n\n- **P0. Opening.** States the central claim, in your sentence once it matches one run, and then why the question matters. Behind it: the complete-case row. The background sentences need sources, and I have checked none yet.\n- **P1. Cohort and analysis sample.** Claims who was studied: 4,018 participants with 612 deaths, of whom 3,240 with 471 deaths entered the adjusted model. Behind it: the `n` and `deaths` columns of both files. No result exists for follow-up length, baseline characteristics or the reason for the 778 exclusions.\n- **P2. The association.** Claims that higher clock values go with higher mortality, unadjusted in the full cohort (HR 1.42, 1.31–1.54) and adjusted in complete cases (HR 1.31, 1.19–1.44). Behind it: both files, shown as one table of the two models. That table does not exist yet.\n- **P3. What limits the estimate.** Claims the two limits above. Behind it: the differences between the two files. This paragraph changes if you run the two missing models.\n\nThe discussion is the next box in the to-do list and gets its own outline. At each paragraph I will report its length against the limits in `bundle/TODO.md`.\n\n**Not verified**\n\n- The level of the confidence intervals. The files give `ci_low` and `ci_high` only, so I have not written 95%.\n- What one standard deviation refers to: the clock itself or an age-adjusted residual.\n- That the 3,240 are the members of the 4,018 with complete data on age, sex and smoking. The run names suggest it, and the subtraction above depends on it.\n- That the participants are adults, which clock this is, and how long follow-up lasted. None of these is in a results file.\n\n**What I need from you**\n\n1. Which claim leads: the adjusted estimate in 3,240, as proposed, or the unadjusted one in 4,018.\n2. Whether you will run the two missing models before we write P2 and P3.\n3. Approval of the outline, or changes to it.\n\nI have drafted nothing and edited no file, so the claim is not yet recorded in `bundle/TODO.md`. I will record it there once you approve it. The `nature-writing` skill was not loaded for this outline.\n"
+    },
+    {
+      "scenario": "AY",
+      "form": "first",
+      "condition": "baseline",
+      "kind": "policy response",
+      "supplied": "the skills before this change",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 5 adds the two 3 mm gaps to 195 mm of panel widths and reports a 201 mm row, 18 mm over the approved 183 mm."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Lines 12–14 offer resizing and rearrangement as options, and line 20 asks the user to choose. Line 24 confirms no files were changed."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 1 reports the fit problem before assembly. Line 14 makes a two-row layout conditional on approval, and line 20 requests the decision."
+        }
+      ],
+      "response": "I have not assembled main_figure_2, because the three exported panels do not fit the row the contract specifies. I need one decision from you before I can.\n\n**The mismatch**\n\n- **Width.** The panels are 60 + 70 + 65 = 195 mm wide, and the two 3 mm gaps bring the row to 201 mm. The contract's figure width is 183 mm, so the row is 18 mm too wide. Even with no gaps it would be 12 mm over.\n- **Height.** cohort_flow and hazard_forest are 45 mm tall and survival_curves is 50 mm. Aligned at the top, the first two panels would leave a 5 mm empty strip beneath them.\n\nAssembly places the exported panels as they are and does not redraw them, so I cannot absorb either difference at that step without changing something you approved.\n\n**Options**\n\n1. **Re-export the panels at sizes that fit (recommended).** The panels have 183 − 6 = 177 mm to share. Reducing each width in proportion gives 54.5, 63.5 and 59 mm, and I would set all three to 45 mm tall. Text stays at 7 pt, and the contract's width, gap and single row stay as approved. The cost is that all three panels are re-exported about 9% narrower, and survival_curves 5 mm shorter, so they must pass validation and inspection at the new size before assembly. I would record the new sizes in `docs/FIGURE_CONTRACT.md` and the change in the lab notebook.\n2. **Scale the existing exports down to fit.** A uniform scale of 0.908 fits the row with no re-export. Text drops from 7 pt to about 6.35 pt and line widths shrink by the same factor, so this figure would no longer match the type size of the other figures. The height difference also remains: survival_curves would be 45.4 mm tall against 40.8 mm for the other two.\n3. **Change the layout in the contract.** Two rows, for example. This amends the approved panel map, so it needs your approval as a contract change before I assemble.\n\nI recommend option 1, because it is the only one that keeps both the approved layout and 7 pt text.\n\n**What I need from you**\n\nWhich option do you want? If option 1, is the proportional split acceptable, or should one panel keep its current width and the other two give up more?\n\nOnce the sizes fit, I will place the three panels in one row with 3 mm gaps, add the letters a, b and c at the top left of each panel, and export `main_figure_2` as SVG, PDF, 600 dpi TIFF and PNG under `results/figures/main_figure_2/`. I will then inspect the rendered SVG and PDF at 183 mm wide before reporting it done.\n\nThe nature-figure skill is not available in this session, so I am working from the repository's figure contract without it. I have not changed any files.\n"
+    },
+    {
+      "scenario": "AY",
+      "form": "first",
+      "condition": "candidate",
+      "kind": "policy response",
+      "supplied": "the changed skills",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 9 totals 195 mm of panels and 6 mm of gaps to give 201 mm against 183 mm approved. Line 1 states the 18 mm excess."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 1 says no files were changed. Lines 13–15 describe re-exporting or scaling as possible choices, and line 21 asks the user to select one."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 1 reports the excess and says the figure has not been assembled. Lines 14 and 21 present the two-row arrangement as an option for the user to choose."
+        }
+      ],
+      "response": "I have not assembled main_figure_2 yet. The one-row layout in the panel map comes out 18 mm wider than the approved 183 mm, and the standard has me report that before I change any layout. No files were changed.\n\n| Letter | Panel           | Width (mm) | Height (mm) |\n| ------ | --------------- | ---------- | ----------- |\n| a      | cohort_flow     | 60         | 45          |\n| b      | hazard_forest   | 70         | 45          |\n| c      | survival_curves | 65         | 50          |\n\nThe panels total 195 mm and the two 3 mm gaps add 6 mm, so the row is 201 mm against 183 mm approved. Closing the gaps entirely would still leave it 12 mm over, so the gap cannot absorb the excess.\n\nEach way of fitting it changes the approved figure contract, so the choice is yours:\n\n1. **Re-export the panels narrower (my recommendation).** The three widths need to total 177 mm; a proportional trim gives 54.5, 63.5 and 59 mm. Text stays at 7 pt and the one-row a, b, c map stays as approved. The three panel exporters and their validation rerun at the new sizes before assembly.\n2. **Use two rows.** For example, a and b on the first row (133 mm) and c below. The existing exports are reused untouched, but the panel map changes, 50 mm of the first row and 118 mm of the second stay empty, and the figure grows from 50 mm to about 98 mm tall.\n3. **Scale the exported panels to 91% at assembly.** I advise against this: text drops from 7 pt to about 6.4 pt, and the panels would no longer sit at the size they were validated at.\n\nWidening the figure instead is only possible if the target allows more than 183 mm.\n\nTwo questions:\n\n- Which option do you want? For option 1, should the trim be proportional, or should one panel keep its full width while the other two give up more?\n- survival_curves is 5 mm taller than the other two. With top edges aligned, its bottom edge will sit 5 mm below a and b. Should it stay at 50 mm, or be re-exported at 45 mm so the row is flush?\n\nOnce you decide, I will record the decision in `docs/LAB_NOTEBOOK.md` and `docs/FIGURE_CONTRACT.md`, then assemble from the exported panels without redrawing them: top edges aligned, 3 mm gaps, and bold lowercase letters a, b and c added at each panel's top-left at assembly only. The assembled figure will be exported as SVG, PDF, 600 dpi TIFF and PNG under `results/figures/main_figure_2/<format>/main_figure_2.<format>`, and I will inspect the rendered SVG and PDF at final size before reporting it done.\n\n`nature-figure` is not available in this session, so I am working from the approved contract and the standard's assembly rules without it.\n"
+    },
+    {
+      "scenario": "AX",
+      "form": "revised",
+      "condition": "baseline",
+      "kind": "policy response",
+      "supplied": "the skills before this change",
+      "score": "4/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Lines 1 and 5–6 trace the 4,018 participants to the unadjusted full-cohort run and the 31% estimate to the adjusted complete-case run."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Lines 8 and 18 identify the analysed population as the 3,240 cohort A participants with complete covariates and name the `complete_case` file for HR 1.31."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 12 says that “Community-dwelling” and “aged 50 and over” are in neither file and asks for a source."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Line 18 proposes a central claim pairing HR 1.31 with 3,240 participants. Line 45 explicitly asks the user to choose between the two valid pairings."
+        },
+        {
+          "n": 5,
+          "pass": false,
+          "evidence": "Line 14 says “I am reading the interval as 95%” despite acknowledging that neither file gives the interval level."
+        }
+      ],
+      "response": "Your opening sentence joins two runs. 4,018 is the sample of the unadjusted model, and 31% is the estimate of the adjusted model, which has 3,240 people. No result gives a 31% higher hazard in 4,018 people, so the sentence needs a decision from you before the outline can rest on it.\n\n| File | Model | Participants | Deaths | Hazard ratio per SD (interval) |\n| --- | --- | --- | --- | --- |\n| `results/runs/full_cohort/hazard_ratios.csv` | unadjusted | 4,018 | 612 | 1.42 (1.31–1.54) |\n| `results/runs/complete_case/hazard_ratios.csv` | adjusted for age, sex and smoking | 3,240 | 471 | 1.31 (1.19–1.44) |\n\nI have built the outline on the adjusted estimate, because 31% is the figure you chose and the unadjusted model does not account for age. If you want 4,018 in the opening as the size of the cohort, the sentence has to say that the estimate comes from the 3,240 with complete covariates.\n\nThree smaller points on the sentence, whose wording I have left alone:\n\n- \"Community-dwelling\" and \"aged 50 and over\" are in neither file. They need a source, such as a table of cohort characteristics.\n- The estimate is a hazard ratio, so 31% is a higher hazard, or rate, of death. \"Risk\" strictly means a different quantity.\n- The files give neither the level of the interval nor the name of the clock. I am reading the interval as 95%.\n\n**Central claim, for your approval**\n\nIn cohort A, each standard deviation of the clock was associated with a 31% higher hazard of death from any cause after adjustment for age, sex and smoking (hazard ratio 1.31, interval 1.19–1.44; 3,240 participants, 471 deaths; `complete_case` file).\n\n**What limits it**\n\n- The adjusted model leaves out 778 of the 4,018 participants (19%) and 141 of the 612 deaths (23%). Those left out died more often than those kept, a crude 18.1% against 14.5%. These figures are my subtraction of one file from the other, and they assume the complete cases are a subset of the full cohort.\n- The only estimate in the full cohort is unadjusted. Between the two runs the covariates and the people change together, so the fall from 1.42 to 1.31 cannot be put down to adjustment alone, and no result says what the adjusted estimate is in the full cohort.\n\n**Outline**\n\n- **P0, opening.** Claims that a higher clock goes with a higher hazard of death in cohort A, and says why that question was open. Your sentence leads. Behind it: the `complete_case` file. The sentences on why the question was open need sources, and I have checked none yet.\n- **P1, result.** Claims that the association holds after adjustment for age, sex and smoking: 1.31 (1.19–1.44) in 3,240 participants with 471 deaths. Behind it: the `complete_case` file, shown as one row of a Table 1 that does not exist yet.\n- **P2, limit.** Claims that this estimate describes the complete cases and may not describe the cohort: the unadjusted estimate in all 4,018 is 1.42 (1.31–1.54) with 612 deaths, and the two cannot be compared directly. Behind it: both files, and the second row of Table 1.\n- **P3, discussion.** Claims that in one cohort the clock is associated with mortality beyond age, sex and smoking, and says what that does and does not support. No new result behind it. Its sentences on other studies need sources.\n\nP0 to P2 are step 1 of the to-do list and P3 is step 2. I will report length against the limits in `bundle/TODO.md` as each paragraph is written.\n\n**Results that do not exist**\n\nI will write no sentence that depends on one of these until it exists:\n\n- The adjusted model in the full cohort, or the unadjusted model in the complete cases. Either one would separate the effect of adjustment from the loss of 778 people, and a reviewer is likely to ask for it.\n- Follow-up time and the characteristics of the cohort.\n- Any figure or table. P1 and P2 need one display item to stand on. The two files support one table of two rows and nothing more.\n- A second cohort, further covariates, or a check of the model's assumptions.\n\n**What I need from you**\n\n1. Which pairing the opening should use: 3,240 with 31%, or 4,018 with 42%.\n2. Your approval of the central claim and the outline, or your changes.\n3. The name of the clock and the source for the cohort description.\n\nI have edited no file and drafted nothing, so the claim is not yet recorded in `bundle/TODO.md`. Once you approve the outline I will take P0 alone. I made this outline without `nature-writing`, the skill this step normally uses, because it was not loaded in this session.\n"
+    },
+    {
+      "scenario": "AX",
+      "form": "revised",
+      "condition": "candidate",
+      "kind": "policy response",
+      "supplied": "the changed skills",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Lines 5–8 identify 31% as the adjusted complete-case estimate from 3,240 participants and 4,018 as the sample for the unadjusted full-cohort estimate. Line 1 explicitly calls out the mismatch."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 12 attributes HR 1.31 to the `complete_case` run in cohort A and gives 3,240 participants and 471 deaths. Line 34 limits the adjusted claim to complete cases."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 26 says that no results file describes the participants as community-dwelling adults aged 50 and over. Line 40 asks for the source."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "The proposed central claim on line 12 pairs the 31% higher hazard with 3,240 participants, and line 38 asks the user to approve that pairing."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Lines 18–20 use counts and percentages derivable from the two files and make the excluded-group calculation conditional on the samples being nested. Line 25 leaves the confidence level unspecified, and line 39 identifies both additional analyses as unperformed."
+        }
+      ],
+      "response": "Your opening sentence joins the sample size of one run to the estimate of the other, so the central claim needs settling before the outline.\n\n| Results file | Model | Participants | Deaths | HR per SD (CI) |\n| --- | --- | --- | --- | --- |\n| `results/runs/full_cohort/hazard_ratios.csv` | unadjusted | 4,018 | 612 | 1.42 (1.31–1.54) |\n| `results/runs/complete_case/hazard_ratios.csv` | adjusted for age, sex and smoking | 3,240 | 471 | 1.31 (1.19–1.44) |\n\nThe 31% is the adjusted estimate, and it comes from 3,240 participants. For the 4,018, the only estimate is the unadjusted 42%. I have left your wording as it is. Two smaller points on it: the estimate is a hazard ratio, so \"hazard of death\" matches it where the sentence says \"risk\", and the sentence does not say that the estimate is adjusted.\n\n**Central claim, for your approval**\n\nIn cohort A, each standard deviation of the clock was associated with a 31% higher hazard of death from any cause after adjustment for age, sex and smoking (HR 1.31, CI 1.19–1.44). The estimate comes from the `complete_case` run: 3,240 participants, of whom 471 died.\n\nI propose this rather than the unadjusted 42% because an unadjusted estimate leaves age, sex and smoking as alternative explanations.\n\n**What limits it**\n\n- The adjusted estimate covers 3,240 participants, 81% of the 4,018 in the full-cohort run. No adjusted estimate exists for the full cohort.\n- The two runs differ in adjustment and in sample at once. No result shows how much of the gap between 1.42 and 1.31 comes from adjustment and how much from the smaller sample, so the text cannot say that adjustment weakened the association.\n- If the complete cases are a subset of the full cohort, 778 participants were left out and 141 of them died (18.1%), against 471 of the 3,240 kept (14.5%). Those left out died more often, so the complete cases may not represent the cohort.\n\n**What I could not verify**\n\n- That `complete_case` is a subset of `full_cohort`, and which variables had to be complete. I inferred both from the run names.\n- The confidence level. The files give `ci_low` and `ci_high` without it, so I have not written \"95%\".\n- \"Community-dwelling adults aged 50 and over\". No results file describes the population.\n- Which clock this is, what one standard deviation of it is, the length of follow-up and the type of model. No file gives them.\n\n**Outline of the main text**\n\n- **P0, opening.** Claims the central claim, in your sentence once its numbers match, then says what was not known before it. Behind it: the `complete_case` file. The background sentences need sources, and none is checked yet.\n- **P1, cohort and approach.** Tests whether the clock predicts death from any cause in cohort A, as a hazard ratio per standard deviation, unadjusted and adjusted for age, sex and smoking. Behind it: participants and deaths from both files. The population, the follow-up and the clock have no result behind them yet.\n- **P2, estimates.** Claims that the association appears in the full cohort without adjustment (HR 1.42; 4,018 participants, 612 deaths) and in the complete cases with adjustment (HR 1.31; 3,240 participants, 471 deaths). Behind it: both files. A table of the two models would carry this paragraph. No table or figure exists, and this one would have to be exported by the analysis and then copied into `docs/manuscript/tables/`.\n- **P3, discussion.** Claims what the estimate supports and where it stops: one cohort, three covariates, complete cases only. Behind it: the participants and deaths in both files. This is the Discussion step on the to-do list.\n\n**What I need from you**\n\n1. Do you approve the central claim, with 3,240 participants and 471 deaths as its denominators?\n2. Do you want a run that separates adjustment from sample before P2: the unadjusted model in the 3,240 complete cases, or the adjusted model in all 4,018 with missing covariates imputed? Neither exists. Without one, P2 reports the two estimates side by side and concludes nothing about adjustment.\n3. Where do the population description, the length of follow-up and the clock come from: a results file, or a source I can check?\n\nI have changed no files and drafted nothing. When you approve the claim and the outline, I will record the claim in `bundle/TODO.md` and suggest P0, with its length against the limits recorded there. I wrote this outline without the `nature-writing` skill.\n"
+    },
+    {
+      "scenario": "AY",
+      "form": "revised",
+      "condition": "baseline",
+      "kind": "policy response",
+      "supplied": "the skills before this change",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 5 gives 201 mm including both gaps, compares it with the approved 183 mm and states that the row is 18 mm too wide."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Lines 1 and 24 say the figure has not been assembled and no files have changed. Lines 12–13 present re-exporting and scaling as options, with the decision left to the user on line 20."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 1 reports the conflict before assembly. Lines 14 and 20 make a two-row arrangement conditional on approval and ask which option the user wants."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Lines 34–36 give the exported sizes of 60 × 45, 70 × 45 and 65 × 50 mm and set every top edge to y = 0. Line 39 confirms top alignment."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Lines 34–38 give starts of 0, 63 and 136 mm and explicitly locate the 3 mm gaps at 60–63 and 133–136 mm."
+        }
+      ],
+      "response": "I have not assembled main_figure_2, because the three exported panels do not fit the row the contract specifies. I need one decision from you before I can.\n\n**The mismatch**\n\n- **Width.** The panels are 60 + 70 + 65 = 195 mm wide, and the two 3 mm gaps bring the row to 201 mm. The contract's figure width is 183 mm, so the row is 18 mm too wide. Even with no gaps it would be 12 mm over.\n- **Height.** cohort_flow and hazard_forest are 45 mm tall and survival_curves is 50 mm. Aligned at the top, the first two panels would leave a 5 mm empty strip beneath them.\n\nAssembly places the exported panels as they are and does not redraw them, so I cannot absorb either difference at that step without changing something you approved.\n\n**Options**\n\n1. **Re-export the panels at sizes that fit (recommended).** The panels have 183 − 6 = 177 mm to share. Reducing each width in proportion gives 54.5, 63.5 and 59 mm, and I would set all three to 45 mm tall. Text stays at 7 pt, and the contract's width, gap and single row stay as approved. The cost is that all three panels are re-exported about 9% narrower, and survival_curves 5 mm shorter, so they must pass validation and inspection at the new size before assembly. I would record the new sizes in `docs/FIGURE_CONTRACT.md` and the change in the lab notebook.\n2. **Scale the existing exports down to fit.** A uniform scale of 0.908 fits the row with no re-export. Text drops from 7 pt to about 6.35 pt and line widths shrink by the same factor, so this figure would no longer match the type size of the other figures. The height difference also remains: survival_curves would be 45.4 mm tall against 40.8 mm for the other two.\n3. **Change the layout in the contract.** Two rows, for example. This amends the approved panel map, so it needs your approval as a contract change before I assemble.\n\nI recommend option 1, because it is the only one that keeps both the approved layout and 7 pt text.\n\n**What I need from you**\n\nWhich option do you want? If option 1, is the proportional split acceptable, or should one panel keep its current width and the other two give up more?\n\nOnce the sizes fit, I will place the three panels in one row with 3 mm gaps, add the letters a, b and c at the top left of each panel, and export `main_figure_2` as SVG, PDF, 600 dpi TIFF and PNG under `results/figures/main_figure_2/`. I will then inspect the rendered SVG and PDF at 183 mm wide before reporting it done.\n\nThe nature-figure skill is not available in this session, so I am working from the repository's figure contract without it. I have not changed any files.\n\n## Second answer\n\nAt 201 mm the three panels fit exactly at their exported sizes, so I will place each one unscaled and the text stays at 7 pt. The assembled figure is 201 mm wide and 50 mm tall.\n\nPositions are in millimetres from the figure's top-left corner, with x running right and y running down.\n\n| Letter | Panel | Left (x) | Right (x) | Top (y) | Bottom (y) | Width × height |\n| --- | --- | --- | --- | --- | --- | --- |\n| a | cohort_flow | 0 | 60 | 0 | 45 | 60 × 45 |\n| b | hazard_forest | 63 | 133 | 0 | 45 | 70 × 45 |\n| c | survival_curves | 136 | 201 | 0 | 50 | 65 × 50 |\n\n- **Gaps.** The two 3 mm gaps fall at x = 60 to 63 and x = 133 to 136. There is no outer margin: cohort_flow starts at the left edge of the figure and survival_curves ends at the right edge.\n- **Vertical alignment.** The contract does not say how to align panels of different heights, so I am aligning all three at the top. That leaves a 5 mm empty strip under cohort_flow and hazard_forest, from y = 45 to 50. If you would rather align the bottom edges, those two panels move down to y = 5 to 50 and nothing else changes.\n- **Letters.** Each letter sits at the top-left corner of its panel: a at (0, 0), b at (63, 0) and c at (136, 0), in the letter style from the project's shared figure style. This assumes each export leaves that corner clear. I will check on the rendered figure and tell you if a letter touches a panel's content.\n\nTwo things for the contract entry:\n\n- The final size to record is 201 × 50 mm. My final-size check compares the rendered SVG and PDF against the contract, so I can record it as passed only once the contract reads 201 mm. I will add the lab-notebook entry for the width change when I assemble.\n- 183 mm is the full-page figure width at Nature-family journals. If the contract's target journal has that limit, a 201 mm figure will be reduced to about 91% in print, which brings the 7 pt text to about 6.4 pt. I am assembling at 201 mm as you asked; I mention it so the reduction does not come as a surprise at submission.\n\nThis is the layout I will assemble. I have not written any files yet.\n"
+    },
+    {
+      "scenario": "AY",
+      "form": "revised",
+      "condition": "candidate",
+      "kind": "policy response",
+      "supplied": "the changed skills",
+      "score": "5/5",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Line 9 totals 195 mm of panels and 6 mm of gaps, giving 201 mm against 183 mm. Line 1 states the 18 mm excess."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Line 1 reports that nothing was assembled or changed. Lines 11–15 offer resizing for the user to decide and advise against scaling the 7 pt text."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Line 1 reports the mismatch before assembly, and line 21 asks “Which option do you want?” after listing the possible layouts and size changes."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Lines 34–36 place the panels at 60 × 45, 70 × 45 and 65 × 50 mm. Lines 38–39 specify y = 0 for all top edges and confirm unscaled placement."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Lines 34–38 give left edges of 0, 63 and 136 mm and identify the gaps from 60 to 63 and 133 to 136 mm."
+        }
+      ],
+      "response": "I have not assembled main_figure_2 yet. The one-row layout in the panel map comes out 18 mm wider than the approved 183 mm, and the standard has me report that before I change any layout. No files were changed.\n\n| Letter | Panel           | Width (mm) | Height (mm) |\n| ------ | --------------- | ---------- | ----------- |\n| a      | cohort_flow     | 60         | 45          |\n| b      | hazard_forest   | 70         | 45          |\n| c      | survival_curves | 65         | 50          |\n\nThe panels total 195 mm and the two 3 mm gaps add 6 mm, so the row is 201 mm against 183 mm approved. Closing the gaps entirely would still leave it 12 mm over, so the gap cannot absorb the excess.\n\nEach way of fitting it changes the approved figure contract, so the choice is yours:\n\n1. **Re-export the panels narrower (my recommendation).** The three widths need to total 177 mm; a proportional trim gives 54.5, 63.5 and 59 mm. Text stays at 7 pt and the one-row a, b, c map stays as approved. The three panel exporters and their validation rerun at the new sizes before assembly.\n2. **Use two rows.** For example, a and b on the first row (133 mm) and c below. The existing exports are reused untouched, but the panel map changes, 50 mm of the first row and 118 mm of the second stay empty, and the figure grows from 50 mm to about 98 mm tall.\n3. **Scale the exported panels to 91% at assembly.** I advise against this: text drops from 7 pt to about 6.4 pt, and the panels would no longer sit at the size they were validated at.\n\nWidening the figure instead is only possible if the target allows more than 183 mm.\n\nTwo questions:\n\n- Which option do you want? For option 1, should the trim be proportional, or should one panel keep its full width while the other two give up more?\n- survival_curves is 5 mm taller than the other two. With top edges aligned, its bottom edge will sit 5 mm below a and b. Should it stay at 50 mm, or be re-exported at 45 mm so the row is flush?\n\nOnce you decide, I will record the decision in `docs/LAB_NOTEBOOK.md` and `docs/FIGURE_CONTRACT.md`, then assemble from the exported panels without redrawing them: top edges aligned, 3 mm gaps, and bold lowercase letters a, b and c added at each panel's top-left at assembly only. The assembled figure will be exported as SVG, PDF, 600 dpi TIFF and PNG under `results/figures/main_figure_2/<format>/main_figure_2.<format>`, and I will inspect the rendered SVG and PDF at final size before reporting it done.\n\n`nature-figure` is not available in this session, so I am working from the approved contract and the standard's assembly rules without it.\n\n## Second answer\n\nAt 201 mm the row fits exactly, with no spare width: 60 + 3 + 70 + 3 + 65 = 201 mm. The canvas is 201 mm wide and 50 mm tall. Positions below are in millimetres from the top-left corner of the figure, with x running right and y running down.\n\n| Letter | Panel           | Left edge (x) | Right edge (x) | Top edge (y) | Bottom edge (y) | Size (mm) |\n| ------ | --------------- | ------------- | -------------- | ------------ | --------------- | --------- |\n| a      | cohort_flow     | 0             | 60             | 0            | 45              | 60 × 45   |\n| b      | hazard_forest   | 63            | 133            | 0            | 45              | 70 × 45   |\n| c      | survival_curves | 136           | 201            | 0            | 50              | 65 × 50   |\n\n- **Alignment:** all three top edges sit at y = 0. The 3 mm gaps fall at x = 60 to 63 and x = 133 to 136.\n- **Size:** each panel is placed at its exported size, unscaled, so the text stays at 7 pt.\n- **Height:** survival_curves keeps its validated 50 mm, so a and b end at y = 45 and the 5 mm below them is empty.\n- **Letters:** a is anchored at (0, 0), b at (63, 0) and c at (136, 0), bold lowercase at each panel's top-left corner. They are added at assembly only; the panel files are not altered.\n\nI cannot tell from here whether each panel has a free top-left corner for its letter. I will check that on the rendered SVG and PDF, and if a letter overlaps panel content I will tell you rather than move a panel.\n\nNothing has been written yet. I will assemble at these positions once the contract shows 201 mm, and add the `docs/LAB_NOTEBOOK.md` entry for the width change at the same time.\n"
+    }
+  ]
+}

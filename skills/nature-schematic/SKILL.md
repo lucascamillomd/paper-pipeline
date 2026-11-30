@@ -25,6 +25,8 @@ Before drawing, write `brief.md` from the source:
   cGAMP (section 2, paragraph 1)"
 - what the source leaves open and the drawing must not decide, such as where on a route a step
   happens
+- each shape whose form conveys a scientific detail, with the source and the feature you checked. If
+  you cannot verify the feature, draw a labelled generic symbol and note that in the brief.
 - the width, 89 mm for one column or 183 mm for two. The height follows the chosen option, up to 247
   mm.
 
@@ -33,7 +35,7 @@ suggest a table. If the user is unavailable, make their choices and record why i
 
 ## Drawing
 
-View the six [bundled examples](assets/examples/) before drawing, with any examples or assets the
+View the five [bundled examples](assets/examples/) before drawing, with any examples or assets the
 user supplies. Where the two differ, follow the user's. Take style from the style record and the
 examples, never their artwork.
 

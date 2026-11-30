@@ -29,9 +29,13 @@ It also bundles `cowrite-manuscript`, which writes a LaTeX manuscript with you o
 time in `docs/manuscript/`. It asks for the journal and article type, keeps a to-do list, and leaves
 legends for last.
 
+It also bundles `revise-manuscript`, which turns reviewer comments into edits and a point-by-point
+response one comment at a time, and builds a marked copy against the submitted version.
+
 Both hosts list the skill as `research-repo-standard:research-repo`, the schematic skill as
-`research-repo-standard:nature-schematic`, and the manuscript skill as
-`research-repo-standard:cowrite-manuscript`. `skills/research-repo/references/prerequisites.md` owns
+`research-repo-standard:nature-schematic`, the manuscript skill as
+`research-repo-standard:cowrite-manuscript`, and the revision skill as
+`research-repo-standard:revise-manuscript`. `skills/research-repo/references/prerequisites.md` owns
 provenance, authorized recovery, host profile installation, and the real host-native smoke test. The
 skill never creates or modifies target `AGENTS.md`, `CLAUDE.md`, or `CODEX.md` files.
 `references/bootstrap.md` in the same directory owns the target README checklist, including
@@ -110,12 +114,14 @@ The TOML is a copy, so plugin updates do not change it. When an update changes
 .claude-plugin/                        plugin and marketplace manifests both hosts read
 skills/research-repo/                  SKILL.md entry point and references/ procedures
 skills/nature-schematic/               schematic skill, style record, reviewer briefs, and examples
-skills/cowrite-manuscript/             manuscript co-writing skill and its build script
+skills/cowrite-manuscript/             manuscript co-writing skill, writing rules, and build script
+skills/revise-manuscript/              manuscript revision skill and its marked-copy script
 agents/research-code-simplifier.md     canonical host-neutral simplifier profile
 AGENTS.md                              source-repository maintenance instructions
 Makefile                               source help, format, and test interface
 tests/consistency_test.sh              documentation and ownership contracts
 tests/plugin_manifest_test.py          plugin layout and manifest checks
+tests/marked_copy_test.py              marked-copy script run with stub tools
 tests/skill_pressure_scenarios.md      blind pressure scenarios and scoring rubrics
 ```
 

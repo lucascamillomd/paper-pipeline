@@ -6,8 +6,10 @@ PRETTIER = npx --yes prettier@3.9.6
 SKILL_DIR = skills/research-repo
 SCHEMATIC_DIR = skills/nature-schematic
 COWRITE_DIR = skills/cowrite-manuscript
+REVISE_DIR = skills/revise-manuscript
 MARKDOWN = AGENTS.md README.md $(SKILL_DIR)/SKILL.md $(SKILL_DIR)/references/*.md \
-	$(SCHEMATIC_DIR)/SKILL.md $(SCHEMATIC_DIR)/references/*.md $(COWRITE_DIR)/SKILL.md agents/*.md \
+	$(SCHEMATIC_DIR)/SKILL.md $(SCHEMATIC_DIR)/references/*.md $(COWRITE_DIR)/SKILL.md \
+	$(COWRITE_DIR)/references/*.md $(REVISE_DIR)/SKILL.md agents/*.md \
 	tests/*.md
 
 help: ## Show this help
@@ -24,4 +26,5 @@ test: ## Run documentation-contract tests
 	$(PYTHON) tests/consistency_mutations_test.py
 	$(PYTHON) tests/simplifier_examples_test.py
 	$(PYTHON) tests/plugin_manifest_test.py
+	$(PYTHON) tests/marked_copy_test.py
 	$(PYTHON) -B tests/behavioral_fixture_test.py

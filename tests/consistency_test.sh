@@ -10,6 +10,7 @@ fail() { printf 'FAIL: %s\n' "$1"; FAILS=$((FAILS + 1)); }
 SKILL_DIR=skills/research-repo
 SCHEMATIC=skills/nature-schematic
 COWRITE=skills/cowrite-manuscript
+REVISE=skills/revise-manuscript
 src() {
   case "$1" in
     SKILL.md | references/*) printf '%s/%s\n' "$SKILL_DIR" "$1" ;;
@@ -38,7 +39,9 @@ forbid() {
 owned() {
   local id="$1" owner="$2" pattern="$3" file duplicates=0
   for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md agents/*.md \
-    "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md; do
+    "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
+    "$COWRITE"/references/*.md "$REVISE"/SKILL.md; do
+    [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
   done
@@ -313,6 +316,10 @@ require figure-exemplars references/figures.md 'after invoking `nature-figure`, 
   'assets/figure-exemplars/' 'infer their visual style' 'as additional guidance' \
   'cannot view images, mention.*continue without the exemplars'
 owned figure-exemplar-owner references/figures.md 'infer their visual style'
+require figure-unit-link references/figures.md 'same individual units.{0,80}(order|identifier)' \
+  'example.{0,45}(select|chos).{0,45}plotted data' \
+  'identify (it|that example).{0,60}(unit|panel)'
+owned figure-unit-link-owner references/figures.md 'example.{0,45}(select|chos).{0,45}plotted data'
 
 # Schematic panels: a relation table as figure data, code-drawn shapes, and gated generated imagery.
 require schematic-contract references/figures.md 'schematic panel.*plots no data' \
@@ -331,6 +338,37 @@ require cowrite-skill "$COWRITE"/SKILL.md 'name: cowrite-manuscript' 'descriptio
   'never draft ahead' 'legends.{0,80}last|last.{0,80}legends' 'results file' 'leave (their|the user.s) wording' \
   'nature-writing' 'nature-polishing' 'nature-statistics' 'nature-citation' 'nature-ref-verifier' \
   'nature-data' 'nature-reviewer' 'references/prerequisites\.md'
+require cowrite-claim "$COWRITE"/SKILL.md 'first outline.{0,60}central claim' \
+  'result that materially limits' 'approved claim.{0,40}TODO\.md'
+owned cowrite-claim-owner "$COWRITE"/SKILL.md 'result that materially limits'
+require cowrite-trace "$COWRITE"/SKILL.md \
+  '(numerical|quantitative) central claim.{0,80}run.{0,30}(population|cohort)' 'denominator' \
+  '(flag|report|state|say).{0,40}(could not|cannot|unable to) (verify|trace|confirm)'
+owned cowrite-trace-owner "$COWRITE"/SKILL.md 'run.{0,30}(population|cohort) behind the estimate'
+require writing-rules "$COWRITE"/references/writing.md \
+  '(each|every) main figure.{0,40}one results section' '(refer|point)s? back' 'open.{0,40}thesis' \
+  'close.{0,60}(shows|implies|implication|conclusion)' 'first use.{0,60}short form' \
+  'legend.{0,30}stand alone.{0,120}uses? (it )?again.{0,60}(introduce|define|add) none' '(every|each|all) outcomes?.{0,40}methods' \
+  'every panel.{0,60}(every|each) table.{0,40}at least once'
+require writing-rules-use "$COWRITE"/SKILL.md 'references/writing\.md\)?.{0,12}outlines?' \
+  'departure from the writing rules' 'each abbreviation.{0,60}defined' 'results section.{0,30}figure' \
+  'panel and table.{0,40}cited' 'methods outcome.{0,40}(without|lacking|with no) a? ?result'
+owned writing-rules-owner "$COWRITE"/references/writing.md '(each|every) main figure.{0,40}one results section'
+require revise-skill "$REVISE"/SKILL.md 'name: revise-manuscript' 'description:' \
+  'user confirm.{0,40}(submitted|submission)' 'marked copy.{0,40}blocked' \
+  '(word for word|verbatim|exactly as written)' \
+  'response\.tex' '(one|a single|each) comment (per|each) turn.{0,30}approved order' \
+  'until the user accepts' 'reply without an edit' 'copy.{0,30}quoted passage.{0,30}current manuscript' \
+  'new analysis.{0,40}(check|verify).{0,30}result.{0,40}before.{0,30}reply' \
+  'after all edits.{0,120}quoted passage against' 'marked-copy\.sh' \
+  'changed-files\.txt.{0,200}by hand' 'after the plan is approved' \
+  'full path.{0,60}as it is now' \
+  'compare.{0,40}as-submitted.{0,40}(main\.pdf|clean).{0,40}marked.{0,80}scientific change.{0,160}(tell|report|show).{0,10}the user' \
+  'as-submitted.{0,60}changed-files.{0,80}(do|does) not go to the journal' \
+  'cannot build the marked copy.{0,80}not built'
+owned revise-quote-owner "$REVISE"/SKILL.md 'quot.{0,60}current manuscript'
+require revise-capability references/prerequisites.md 'research-repo-standard:revise-manuscript'
+require revise-routing SKILL.md 'reviewer.{0,80}revise-manuscript'
 require cowrite-capability references/prerequisites.md 'research-repo-standard:cowrite-manuscript' \
   'nature-writing' 'nature-polishing' 'nature-statistics' 'nature-citation' 'nature-ref-verifier' \
   'nature-data' 'nature-reviewer'
@@ -340,8 +378,11 @@ require schematic-skill "$SCHEMATIC"/SKILL.md 'name: nature-schematic' 'descript
   'no image-generation model' 'drawn in code' 'before drawing, write `brief\.md`' \
   'place in the source' 'three options' 'three pickers' 'five rounds' 'a critic gets' 'a judge gets' \
   'blocker.{0,40}delivery a draft' 'text.*still text' 'references/figures\.md.*owns' \
-  'view the six .{0,60}examples.{0,60} before drawing' 'assets/examples/' \
+  'view the five .{0,60}examples.{0,60} before drawing' 'assets/examples/' \
   'give the examples to every reviewer' 'never their artwork'
+require schematic-shape-source "$SCHEMATIC"/SKILL.md 'shape.{0,40}conveys a scientific detail' \
+  'source and the feature' 'cannot verify.{0,60}generic symbol'
+owned schematic-shape-source-owner "$SCHEMATIC"/SKILL.md 'conveys a scientific detail'
 require schematic-reviewers "$SCHEMATIC"/references/reviewer.md 'picker' 'critic' 'judge' \
   'before reading the brief' 'blocker needs evidence' 'settled' 'style record.{0,60}examples'
 require schematic-style "$SCHEMATIC"/references/style.md 'no smaller than 5 pt' 'flat bar'

@@ -1,9 +1,9 @@
 # Style record
 
-Measured from the six schematics in [../assets/examples/](../assets/examples/), published in Nature
-in 2025 and 2026. Their print widths are assumed: 183 mm for five and about 120 mm for
-`process-nanogel.png`. Type and line sizes hold at either column width. Note task-specific changes
-in the figure brief, not here.
+Measured from six schematics published in Nature in 2025 and 2026, five of which are in
+[../assets/examples/](../assets/examples/). Their print widths are assumed: 183 mm, and about 120 mm
+for `process-nanogel.png`. Type and line sizes hold at either column width. Note task-specific
+changes in the figure brief, not here.
 
 ## Colour
 

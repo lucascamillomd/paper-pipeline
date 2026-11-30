@@ -57,6 +57,11 @@ grid, schematic-led composite, image plate plus quantification, or asymmetric mi
 The panel map identifies atomic panels by asset name and may record provisional manuscript letters
 separately.
 
+Where panels show the same individual units, keep them in one order or give them a common
+identifier, so a reader can follow a unit across panels. Record in the contract how a displayed
+example was selected from the plotted data, and identify that example wherever its unit appears in
+another panel.
+
 ## Implementation and figure data
 
 Python is the default plotting backend. Preserve an approved alternative or the user's explicit

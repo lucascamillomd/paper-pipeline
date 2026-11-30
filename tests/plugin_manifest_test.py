@@ -7,6 +7,7 @@ install and smoke test remain separate manual checks.
 
 import json
 from pathlib import Path
+import subprocess
 import unittest
 
 
@@ -56,7 +57,7 @@ class PluginManifests(unittest.TestCase):
             self.assertIn(f"references/{reference}", skill)
         # Host rendering of the PNGs is a manual check.
         examples = sorted((directory / "assets" / "examples").glob("*.png"))
-        self.assertEqual(len(examples), 6)
+        self.assertEqual(len(examples), 5)
         for example in examples:
             self.assertEqual(example.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
@@ -67,11 +68,23 @@ class PluginManifests(unittest.TestCase):
         build = directory / "assets" / "build.sh"
         self.assertTrue(build.read_text().startswith("#!/bin/sh\n"))
         self.assertIn("assets/build.sh", skill)
+        self.assertTrue((directory / "references" / "writing.md").is_file())
+        self.assertIn("references/writing.md", skill)
+
+    def test_revision_skill_ships_in_the_same_plugin(self):
+        directory = SOURCE / "skills" / "revise-manuscript"
+        skill = (directory / "SKILL.md").read_text()
+        self.assertTrue(skill.startswith("---\nname: revise-manuscript\n"))
+        script = directory / "assets" / "marked-copy.sh"
+        self.assertTrue(script.read_text().startswith("#!/bin/sh\n"))
+        self.assertIn("assets/marked-copy.sh", skill)
+        # Syntax only: a real build needs latexdiff and a TeX engine and stays a manual check.
+        subprocess.run(["/bin/sh", "-n", str(script)], check=True)
 
     def test_figure_exemplars_ship_with_the_skill(self):
         directory = SOURCE / "skills" / SKILL / "assets" / "figure-exemplars"
         names = sorted(path.name for path in directory.glob("*.webp"))
-        self.assertEqual(names, [f"fig{number}.webp" for number in range(1, 7)])
+        self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 12)))
         for name in names:
             # Check WebP signatures; image decoding and host rendering are verified separately.
             header = (directory / name).read_bytes()[:12]

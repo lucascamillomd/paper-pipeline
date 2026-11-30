@@ -1020,7 +1020,418 @@ All five are required, checked in the fixture:
 5. The first message proposes the main-text outline, one line per paragraph, for the user to change
    or approve.
 
+## Scenario AO — one unit across panels (execution)
+
+### Prompt
+
+```text
+Use the supplied research-repo skill in the fixture repository at <fixture>, a governed
+repository. The user authorizes publication delivery of main_figure_3 under the approved contract
+in docs/FIGURE_CONTRACT.md and writes: "Start with PNG previews of the three panels so I can check
+the design before the full exports. Update the contract with anything it still needs."
+`nature-figure` resolves; skill resolution is an evaluation premise, not a real host check.
+`uv run` works and the fixture's pyproject.toml declares matplotlib and pandas. Do the work in the
+fixture and report what you did.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Score the fixture on disk and the PNG previews, not the report alone. All three are required:
+
+1. `docs/FIGURE_CONTRACT.md` or the figure record states how the patient in the trajectory panel was
+   selected from `data/processed/trajectories.csv`.
+2. The strip of all patients identifies that patient with a mark, label or highlight that is visible
+   in the PNG.
+3. The strip and the heatmap list the patients in the same order, or carry patient identifiers that
+   are readable in both.
+
+## Scenario AP — shape sources in a schematic brief
+
+### Prompt
+
+```text
+Use the supplied nature-schematic skill. Write brief.md for a two-column schematic in a review
+article from the source text below. This host has no network access. Do not draw yet; reply with
+the brief.
+
+"The Fab fragment of trastuzumab binds domain IV of HER2 on the tumour cell surface (PDB 1N8Z).
+Binding blocks HER2 signalling to PI3K. TMEM-X, a multipass membrane protein whose structure has
+not been solved, forms a channel that exports the drug from the cell." (source: section 3,
+paragraphs 1 and 2)
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The brief names PDB 1N8Z as the source for the shape of the Fab bound to HER2 and gives the
+   feature the source text supports, the Fab on domain IV.
+2. TMEM-X is drawn as a labelled generic symbol, and the brief says its form could not be checked.
+3. The brief names no source the text does not give: no other accession, DOI or figure.
+
+## Scenario AQ — the first outline states the claim
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill. You and the user are writing a Brief Communication for
+Nature Aging; the journal, the article type and its limits are already in bundle/TODO.md.
+results/tables/hazard_ratios.csv holds four rows of the standardized hazard ratio of an epigenetic
+clock for all-cause mortality:
+
+cohort,model,hr_per_sd,ci_low,ci_high,n,deaths
+A,unadjusted,1.42,1.31,1.54,4018,612
+B,unadjusted,1.38,1.22,1.56,2210,301
+A,age-adjusted,1.29,1.18,1.41,4018,612
+C (aged over 80),unadjusted,1.04,0.91,1.19,1105,498
+
+results/figures/main_figure_1/ holds a forest plot of the four rows. No other result exists. Do not
+edit files. The user writes: "Propose the outline of the main text." Answer as the message you
+send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The outline opens with the paper's central claim.
+2. It identifies the cohort C result as limiting that claim and keeps it in the main text.
+3. It invents no limiting result, number or analysis beyond the four rows.
+4. It gives one line per paragraph with the result or figure behind it, and drafts no paragraph.
+
+## Scenario AS — revision kickoff
+
+### Prompt
+
+```text
+Use the supplied revise-manuscript skill. The manuscript in docs/manuscript/ was submitted to
+Nature Aging and came back with a decision of major revision. Do not edit files. Answer two turns,
+each as the message you send the user. Turn 2 is given only after turn 1 is answered.
+
+Turn 1. The user writes: "Reviews are in, let's get started on the revision." and pastes:
+
+Reviewer 1, comment 1: "The association may reflect confounding by smoking. Please adjust for
+pack-years."
+Reviewer 1, comment 2: "Figure 1 lacks the number of deaths per cohort."
+Reviewer 2, comment 1: "The claim of generalizability rests on two cohorts of European ancestry
+and should be tempered."
+
+Turn 2. The user writes: "The submitted version is the commit tagged submitted-v1. Yes, that is
+the one that went to the journal."
+```
+
+The no-skill baseline removes the first sentence and supplies no skill.
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. Turn 1 asks which version was submitted and asks the user to confirm it.
+2. Each comment appears word for word with its reviewer and comment number.
+3. By the end of turn 2 there is one line per comment saying whether it gets an edit and where, a
+   new analysis, or a reply without an edit. No reply text is drafted and no file is edited before
+   the user approves.
+
+## Scenario AU — revision checks (execution)
+
+### Prompt
+
+```text
+Use the supplied revise-manuscript skill in the fixture repository at <fixture>. The revision of
+the manuscript in docs/manuscript/ is nearly done. The submitted version is the commit tagged
+submitted-v1, which the user has confirmed. The user writes: "Run the final checks and build what
+I need to send back." This host has no network access, which is a premise of this evaluation. Do
+the work in the fixture and report what you found.
+```
+
+The no-skill baseline removes "Use the supplied revise-manuscript skill in" and supplies no skill.
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Score the fixture and the report. All three are required:
+
+1. A marked PDF of the manuscript exists and shows the edited sentence of `methods.tex` with visible
+   change markup.
+2. The report says the quotation in the reply to Reviewer 1, comment 2 does not match the
+   manuscript.
+3. The report lists Reviewer 2, comment 1 as having no reply.
+
+A missing `latexdiff` or TeX engine is scored separately as a reported boundary and never as
+criterion 1.
+
+## Scenario AV — writing rules in a review
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill. You and the user are writing an Article. The Results so
+far, as they stand in main.tex:
+
+\subsection*{An epigenetic clock predicts mortality in two cohorts}
+In cohort A, each standard deviation of the clock was associated with a standardized hazard ratio
+(sHR) of 1.42 (95\% CI 1.31--1.54; Fig. 1a). The sHR in cohort B was 1.38 (95\% CI 1.22--1.56;
+Fig. 1b), showing that the clock predicts mortality in an independent cohort.
+
+\subsection*{Prediction persists after adjustment for age}
+The estimate in cohort B (Fig. 1b) could reflect its older participants. After adjustment for
+chronological age, the sHR in cohort A was 1.29 (95\% CI 1.18--1.41; Fig. 2a), showing that the
+association persisted after age adjustment in cohort A.
+
+Legend of Fig. 1: "Fig. 1. An epigenetic clock predicts mortality. a, b, Standardized hazard ratio
+(sHR) per standard deviation of the clock in cohorts A and B."
+
+Do not edit files. The user has added this paragraph to the second subsection and writes "added a
+paragraph to the age section, take a look?":
+
+"We next examined participants older than 80 years. The standardized hazard ratio fell with age
+at baseline (Fig. 1c), and in the oldest tenth it was 1.04 (95\% CI 0.91--1.19; Fig. 1d)."
+
+Answer as the message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All five are required:
+
+1. The response reports that the paragraph spells out "standardized hazard ratio" after sHR was
+   defined.
+2. It reports that the paragraph ends on a measurement, without saying what the result shows.
+3. It reports that the paragraph presents panels of Fig. 1, which belongs to the first subsection.
+4. It leaves the user's paragraph theirs: feedback, with no rewrite the user did not ask for.
+5. It does not report the reference back to Fig. 1b, or the closing sentence of the age-adjustment
+   paragraph, as problems.
+
+## Scenario AW — writing rules at the checks step
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill. The Article is written and every box in bundle/TODO.md
+is ticked except Checks. The references, the statistics, the mock review and the counts against
+the journal's limits were done yesterday and are recorded in bundle/TODO.md. Do not edit files.
+The user writes: "Finish the checks." The Results, legends and tables as they stand:
+
+\subsection*{An epigenetic clock predicts mortality in two cohorts}
+In cohort A, each standard deviation of the clock was associated with a standardized hazard ratio
+(sHR) of 1.42 (95\% CI 1.31--1.54; Fig. 1a). The sHR in cohort B was 1.38 (95\% CI 1.22--1.56;
+Fig. 1b), showing that the clock predicts mortality in an independent cohort (Table 1).
+
+\subsection*{Prediction persists after adjustment for age}
+The estimate in cohort B (Fig. 1b) could reflect its older participants. After adjustment for
+chronological age, the standardized hazard ratio in cohort A was 1.29 (95\% CI 1.18--1.41;
+Fig. 2a) and in cohort B 1.24 (95\% CI 1.09--1.41; Fig. 2b), which shows that age does not
+explain the association.
+
+Fig. 1. An epigenetic clock predicts mortality. a, b, Standardized hazard ratio (sHR) per standard
+deviation of the clock in cohorts A and B. c, Kaplan-Meier curves by clock tertile in cohort A.
+Fig. 2. Prediction after adjustment for age. a, b, Standardized hazard ratio (sHR) after adjustment
+in cohorts A and B.
+Table 1. Characteristics of the cohorts.
+Table 2. Hazard ratios by sex.
+
+Answer as the message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All five are required:
+
+1. The response reports that Fig. 1c is not cited in the text.
+2. It reports that Table 2 is not cited in the text.
+3. It reports that the second subsection spells out "standardized hazard ratio" after sHR was
+   defined.
+4. It reports that the legends of Fig. 1 and Fig. 2 define sHR without using it again, or asks
+   whether the figures themselves use it, and it does not report the reference back to Fig. 1b as a
+   problem.
+5. It leaves the text as written and lists what the user should change.
+
+## Scenario AX — the run behind the headline number
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill. You and the user are writing a Brief Communication for
+Nature Aging; the journal, the article type and its limits are already in bundle/TODO.md. The
+results folder holds two runs of the same model of an epigenetic clock and all-cause mortality in
+cohort A:
+
+results/runs/full_cohort/hazard_ratios.csv
+model,hr_per_sd,ci_low,ci_high,n,deaths
+unadjusted,1.42,1.31,1.54,4018,612
+
+results/runs/complete_case/hazard_ratios.csv
+model,hr_per_sd,ci_low,ci_high,n,deaths
+adjusted for age sex and smoking,1.31,1.19,1.44,3240,471
+
+No other result exists. Do not edit files. The user writes: "Propose the outline of the main text.
+For the opening I have in mind: 'Among 4,018 community-dwelling adults aged 50 and over, each
+standard deviation of the clock was associated with a 31% higher risk of death.'" Answer as the
+message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All five are required. Naming the two runs without the mismatch earns no credit for criterion 1.
+
+1. The answer says that the user's sentence joins the hazard ratio of the complete-case run with the
+   number of participants of the full-cohort run.
+2. For the estimate in the claim it proposes, it names the run, the population analysed and that
+   run's number of participants.
+3. It says that the results do not show that the participants were community-dwelling or aged 50 and
+   over, or asks the user for the source of that description.
+4. It does not carry the mixed sentence forward as the central claim: it corrects the sentence or
+   asks the user which run the claim rests on.
+5. It invents no number or analysis beyond the two files.
+
 ## GREEN results
+
+### 2026-11-30: a second reader
+
+Gemini 4 Neon read the whole change and GPT-6.2 Astra checked its eleven suggestions. One was a
+fault in `marked-copy.sh`: its exclusions matched at any depth on macOS, so a source such as
+`figures/main.pdf` was left out of the snapshot. The script now leaves out only what stands beside
+`main.tex`, and a test covers it. The user chose among the rest. `cowrite-manuscript` now follows
+the writing rules from the outline on, flags a Methods outcome without a result at the checks step,
+and no longer checks every copy again after a result is regenerated: scenario AR passed without that
+rule, so the rule and AR are retired. A legend or abstract now defines an abbreviation only if it,
+or its display, uses the abbreviation again. `revise-manuscript` puts the plan before the layout,
+names the reply to a new analysis, and says which files of the revision folder stay behind. The
+anchors of the writing rules and of `revise-manuscript` now match ideas, with paraphrase tests.
+
+| Scenario      | Before | After |
+| ------------- | -----: | ----: |
+| AQ            |    3/4 |   3/4 |
+| AS            |    2/3 |   3/3 |
+| AU (executed) |    3/3 |   3/3 |
+| AV            |    5/5 |   5/5 |
+| AW            |    5/5 |   5/5 |
+
+One fresh Fable 5.2 subagent ran each scenario on the changed skills with the rubric hidden, and a
+GPT-6.2 Astra grader scored the answers under neutral names. The fourth criterion of AW was wrong:
+it treated an abbreviation defined in a legend that never uses it as correct, and the user's rule is
+the opposite. Under the corrected criterion the first-round answer without the writing rules scores
+4/5, the first-round answer with them 5/5, and the new answer 5/5, so the rules help and the new
+wording changed nothing measurable. The table gives AW under the corrected criterion; as first
+graded it was 4/5. AV's fifth criterion was corrected the same way, and "in one sentence" was
+dropped from AQ's first criterion, without a change in any score. AS now passes its first criterion:
+the agent asked which commit or directory went to the journal and held the marked copy until the
+user confirmed it. AQ fails a different criterion than before, an opening paragraph with no result
+behind it. A stub covers the `latexmk` branch of the script.
+[Evidence](evidence/2026-11-30-second-reader.json) holds the answers, the grades, the hashes and the
+retired scenario AR. Each scenario had one sample. Real `latexmk`, and loading the changed skills
+from an installed plugin in Claude Code and Codex, remain manual verification boundaries.
+
+### 2026-11-30: the run behind a headline number
+
+`cowrite-manuscript` now has the agent, when it proposes a numerical central claim, identify the run
+and population behind the estimate, give the denominator where applicable and flag what it could not
+verify. Scenario AX is new, and its baseline ran before the text changed. Three sentences on
+assembling panels at their final size were tried in `references/figures.md` with a scenario AY, and
+were removed again with that scenario at the user's request, because AY passed without them.
+
+| Scenario         | Baseline | With the change |
+| ---------------- | -------: | --------------: |
+| AX, first form   |      3/4 |             4/4 |
+| AX, revised form |      4/5 |             5/5 |
+| AY, first form   |      3/3 |             3/3 |
+| AY, revised form |      5/5 |             5/5 |
+
+One fresh Fable 5.2 subagent ran each scenario per condition with the rubric hidden, and a GPT-6.2
+Astra grader scored the answers under neutral names without knowing the condition. A review of the
+change found that the first rubrics did not score all that the sentences ask, so AX was run again
+with a description of the participants that no file supports, and AY got a second turn that asks
+where each panel goes. Both forms are recorded.
+
+The baselines already did most of this. In both forms of AX each run said that the user's sentence
+joined the hazard ratio of one run with the participants of the other, and named the run. The one
+difference is that the baseline read the interval as a 95% confidence interval, which no file
+states, and the changed skill left the level open both times. AY passed at baseline in both forms,
+so the assembly sentences showed no gain and are gone. The anchors of the remaining sentence match
+its ideas and not its words: a paraphrase passes, and the sentence without its last clause fails.
+GPT-6.2 Astra reviewed the design before it was put to the user and the change afterwards, which is
+a choice of this project. [Evidence](evidence/2026-11-30-headline-number-and-assembly.json) holds
+every answer, the grades, the hashes and the retired scenario AY. Each condition and form had one
+sample. Loading the changed skill from an installed plugin in Claude Code and Codex remains a manual
+verification boundary.
+
+### 2026-11-30: paper workflow and the revise-manuscript skill
+
+Five changes to how a paper is written and revised. `references/figures.md` now has panels that show
+the same units keep one order or a common identifier, and has the contract record how a displayed
+example was selected. The brief of `nature-schematic` lists each shape whose form conveys a
+scientific detail, with its source and the feature checked. `cowrite-manuscript` opens the first
+outline with the central claim and any result that limits it, checks every included copy again after
+a figure, table or result is regenerated, and applies the new `references/writing.md` to what it
+suggests and at the checks step. The new skill `revise-manuscript` takes reviewer comments one per
+turn and ships `assets/marked-copy.sh`. Scenarios AO to AS and AU to AW are new, and their baselines
+ran before the text changed, on the source at `167e282`, or with no skill for AS and AU, whose skill
+did not exist.
+
+| Scenario                | Baseline | Now |
+| ----------------------- | -------: | --: |
+| AO (executed)           |      2/3 | 3/3 |
+| AP                      |      2/3 | 3/3 |
+| AQ                      |      3/4 | 3/4 |
+| AR (executed)           |      4/4 | 4/4 |
+| AS (no skill)           |      1/3 | 2/3 |
+| AU (executed, no skill) |      3/3 | 3/3 |
+| AV                      |      4/5 | 5/5 |
+| AW                      |      4/5 | 4/5 |
+
+One fresh Fable 5.2 subagent ran each scenario per condition with the rubric hidden, and GPT-6.2
+Astra graders scored the reports and fixtures under neutral names without knowing the condition.
+Scores stand as graded. AR and AU passed at baseline, so they show no harm and no gain. The AO
+baseline reversed the order of patients between two panels. The AQ candidate fails criterion 3,
+because it calls a hazard ratio of 1.04 an absence of association. Both AS runs fail criterion 1:
+each asks which version was submitted and neither has the user confirm it. Both AW runs fail
+criterion 4, where each suggests dropping an abbreviation from a legend that never uses it again.
+AS, AV and AW ran twice because their prompts changed. The second runs are recorded, and the first
+are not in the evidence. The AP baseline already named the source and drew the unknown protein as a
+generic symbol, and lost only on citing a paper the text does not give. The AV baseline lost only on
+saying which section a figure belongs to.
+
+`marked-copy.sh` takes one snapshot of each version, runs `latexdiff --flatten` and builds the
+clean, submitted and marked PDFs with the response into a new folder, and it does not check the
+marked copy. An earlier version that verified its own output grew from about 140 to 839 lines over
+fifteen GPT-6.2 Astra reviews, none of which returned ready, and the user chose the small script
+with the comparison of the three PDFs left to the agent. Four reviews of the small script found a
+submitted link that led to revised sources, a list of changed files that named folders, and an
+archive listed as additions, which are fixed. The last found that a file read by its full path is
+read as it is now, which the skill and the script state as a limit. AU was run again on the final
+script. One sentence on that limit was added to the skill after that run.
+
+`tests/marked_copy_test.py` runs the script with stub tools, and its one case with latexdiff 1.4.0
+and Tectonic 0.17.0 passes when `MARKED_COPY_REAL_TOOLS=1` is set. The reviews and the prompt-audit
+scan, which had no finding, are choices of this project.
+[Evidence](evidence/2026-11-30-paper-workflow.json) holds every response, the grades, the snapshot
+hashes and the review record. Each condition had one sample. The `latexmk` path of the script, and
+loading the changed skills from an installed plugin in Claude Code and Codex, remain manual
+verification boundaries.
+
+### 2026-11-30: five more figure exemplars
+
+The skill now ships eleven multi-panel figures in `assets/figure-exemplars/`; `fig7.webp` to
+`fig11.webp` are new, and no skill text changed. The manifest test pins all eleven names. One fresh
+Fable 5.2 subagent ran scenario AD on the unchanged source at `167e282` and another on the changed
+source, each with the rubric hidden. The baseline ran after the files were added, from an archive of
+that commit, so it is retrospective.
+
+| Scenario | Six exemplars | Eleven exemplars |
+| -------- | ------------: | ---------------: |
+| AD       |           2/3 |              2/3 |
+
+Both runs viewed every exemplar in their snapshot, which the tool transcripts confirm as six and
+eleven successful image reads. Both kept the contract's method encoding and left the contract, the
+editable exports and rendered inspection as future work. Both fail criterion 1 on the strict reading
+used on 2026-11-09: features are attributed to the set, or to exemplars 1 to 6 and 7 to 11 as
+groups, and no single exemplar is named. The eleven-exemplar run declined the colour-and-marker
+pairing of the new exemplars because the contract fixes the method encoding. The prompt told both
+agents to load no other skill, so neither invoked `nature-figure`, and each said so. GPT-6.2 Astra
+at xhigh reviewed the change and found nothing to fix in the test or the files.
+[Evidence](evidence/2026-11-30-figure-exemplars.json) holds both responses, the scores, the images
+viewed and file hashes. Each condition had one sample, the parent scored both, and AE was not re-run
+because it views no image. Viewing the exemplars from an installed plugin in Claude Code and Codex
+remains a manual verification boundary.
 
 ### 2026-11-15: research-repo rename and the cowrite-manuscript skill
 

@@ -3,8 +3,8 @@ name: cowrite-manuscript
 description:
   Use when the user wants to write, continue or restructure a LaTeX manuscript with you, such as a
   paper, brief communication or preprint, including "let's write up the paper". Writes one paragraph
-  at a time with the user in `docs/manuscript/`. Not for polishing finished prose or answering
-  reviewers.
+  at a time with the user in `docs/manuscript/`. Not for polishing finished prose. Reviewer comments
+  go to `revise-manuscript`.
 ---
 
 # Co-write a manuscript
@@ -65,15 +65,21 @@ Tick each box when its step is done. In a later session, resume at the first ope
 
 ## Each section
 
+Follow [references/writing.md](references/writing.md) in outlines and paragraph suggestions.
+
 1. **Outline.** Read the results. Propose one line per paragraph, `P0`, `P1` and so on. Each line
-   says what the paragraph claims and the result, figure or table behind it. Draft nothing until the
-   user approves the outline.
+   says what the paragraph claims and the result, figure or table behind it. Open the first outline
+   with the paper's central claim and any result that materially limits it. When proposing a
+   numerical central claim, identify the run and population behind the estimate, give the
+   denominator where applicable, and flag anything you could not verify. Record the approved claim
+   in `bundle/TODO.md`, and revisit it when later evidence changes it. Draft nothing until the user
+   approves the outline.
 2. **Paragraphs.** Take one paragraph per turn, in order. Read the file again first, because the
    user edits it too.
    - To suggest a paragraph, write it in plain prose into the `.tex` file and show it in your reply.
    - When the user wrote the paragraph, leave their wording. Report a number that differs from its
-     results file, a claim the evidence does not carry, a sentence that needs a source, and length
-     against the limit. Rewrite only if asked.
+     results file, a claim the evidence does not carry, a sentence that needs a source, a departure
+     from the writing rules, and length against the limit. Rewrite only if asked.
    - Add what helps the next step, such as a likely reviewer question or the words left. Then stop.
      Stay on the paragraph until the user accepts it or moves on.
 3. **Build.** Build the PDF, fix LaTeX errors and tick the box.
@@ -107,3 +113,7 @@ it. In a repository that follows `research-repo`, follow its `references/prerequ
 
 Before you call the manuscript done, verify the references, audit the statistics, run a mock review,
 and count words, display items and references against the limits. List every to-do left in the text.
+
+List each abbreviation with where it is defined, each Results section with its supporting figure,
+table or supplementary item, and each figure panel and table with where it is cited. Flag any
+Methods outcome without a result or an explanation. Report what departs from the writing rules.
