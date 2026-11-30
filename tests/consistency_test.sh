@@ -320,6 +320,16 @@ require figure-unit-link references/figures.md 'same individual units.{0,80}(ord
   'example.{0,45}(select|chos).{0,45}plotted data' \
   'identify (it|that example).{0,60}(unit|panel)'
 owned figure-unit-link-owner references/figures.md 'example.{0,45}(select|chos).{0,45}plotted data'
+require figure-composition references/figures.md \
+  'main figure.{0,40}(more than one|several|multiple) panels? (includes|has|holds|needs|must (include|have)) at least one schematic' \
+  'siz(e|ed|ing).{0,30}panels?.{0,20}(to|by) (its|their) content|panels?.{0,30}siz(e|ed).{0,20}(to|by) (its|their) content' \
+  '(let|allow) a panel (to )?span.{0,20}rows or columns|panel may span.{0,20}rows or columns' \
+  'sentences?.{0,80}(explain|describ).{0,40}encodings?' \
+  'sentences?.{0,120}(what is labell?ed|which.{0,30}labell?ed|label selection)' \
+  '(no|never) sentence.{0,160}legend|sentences?.{0,160}legend only'
+forbid figure-composition-span-allowed references/figures.md \
+  '(never|not|do not) (let|allow) a panel (to )?span'
+owned figure-composition-owner references/figures.md 'at least one schematic panel'
 
 # Schematic panels: a relation table as figure data, code-drawn shapes, and gated generated imagery.
 require schematic-contract references/figures.md 'schematic panel.*plots no data' \

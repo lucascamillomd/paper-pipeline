@@ -282,6 +282,53 @@ class ConsistencyMutations(unittest.TestCase):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_figure_schematic_per_main_figure_removal(self):
+        self.remove_phrase(SKILL + "references/figures.md", r"A main figure with more than one panel includes at\s+least\s+one\s+schematic\s+panel\.")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_spanning_panels_removal(self):
+        self.remove_phrase(SKILL + "references/figures.md", r"Size\s+each\s+panel\s+to\s+its\s+content.*?needs\s+the\s+room\.")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_no_explaining_sentence_removal(self):
+        self.remove_phrase(SKILL + "references/figures.md", r"Write no sentence on a panel.*?figure\s+legend\.")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_schematic_made_optional_is_rejected(self):
+        self.replace_phrase(SKILL + "references/figures.md", r"includes(\s+at\s+least\s+one\s+schematic\s+panel)", r"may include\1")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_sizing_by_content_removal(self):
+        self.replace_phrase(SKILL + "references/figures.md", r"Size\s+each\s+panel\s+to\s+its\s+content,\s+and\s+let", "Let")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_span_removal(self):
+        self.replace_phrase(SKILL + "references/figures.md", r",\s+and\s+let\s+a\s+panel\s+span.*?needs\s+the\s+room\.", ".")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_span_forbidden_is_rejected(self):
+        self.replace_phrase(SKILL + "references/figures.md", r"and\s+let\s+a\s+panel\s+span", "and never let a panel span")
+        self.assert_rejected_by("figure-composition-span-allowed")
+
+    def test_figure_labelling_sentence_removal(self):
+        self.replace_phrase(SKILL + "references/figures.md", r"\s+or\s+says\s+what\s+is\s+labelled;", ";")
+        self.assert_rejected_by("figure-composition")
+
+    def test_figure_composition_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"A main figure with more than one panel includes at\s+least\s+one\s+schematic\s+panel\..*?needs\s+the\s+room\.",
+            "Every main figure of several panels has at least one schematic panel. Panels are sized by "
+            "their content, and a panel may span rows or columns when its content calls for it.",
+        )
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"Write no sentence on a panel.*?figure\s+legend\.",
+            "Put sentences explaining panel encodings or label selection in the figure legend only.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_cowrite_claim_removal(self):
         self.remove_phrase(COWRITE, r"Open the first outline.*?materially\s+limits\s+it\.")
         self.assert_rejected_by("cowrite-claim")

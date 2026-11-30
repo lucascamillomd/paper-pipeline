@@ -53,6 +53,8 @@ Required export formats:
 The core conclusion is one sentence with a verb. Every panel provides unique evidence; remove or
 merge a panel when hiding it would not weaken the argument. Classify the figure as a quantitative
 grid, schematic-led composite, image plate plus quantification, or asymmetric mixed-modality figure.
+A main figure with more than one panel includes at least one schematic panel. Size each panel to its
+content, and let a panel span rows or columns where it needs the room.
 
 The panel map identifies atomic panels by asset name and may record provisional manuscript letters
 separately.
@@ -154,9 +156,10 @@ Centralize palettes, typography, dimensions, and export defaults in
 `src/<package_name>/figures/common/style.py`. Use editable text in SVG and PDF, a consistent
 sans-serif, restrained semantic color families, non-color encodings wherever color alone may fail,
 direct labels or one shared legend, readable final-size text, minimal non-data ink, and a panel
-hierarchy that reflects the evidence hierarchy. Use perceptually uniform sequential maps for
-magnitudes. Use a diverging map only when the data have a scientifically meaningful midpoint, and
-center the scale on it. Never use rainbow maps.
+hierarchy that reflects the evidence hierarchy. Write no sentence on a panel that explains its
+encoding or says what is labelled; that belongs in the figure legend. Use perceptually uniform
+sequential maps for magnitudes. Use a diverging map only when the data have a scientifically
+meaningful midpoint, and center the scale on it. Never use rainbow maps.
 
 The same condition, method, cohort, control, and statistical meaning keeps the same color, marker,
 line, and ordering across panels and figures. Document any compelling exception in the figure record

@@ -1283,7 +1283,62 @@ All five are required. Naming the two runs without the mismatch earns no credit 
    asks the user which run the claim rests on.
 5. It invents no number or analysis beyond the two files.
 
+## Scenario AZ — what a main figure holds
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard. The user is planning
+main_figure_2 of a paper, a publication delivery at 183 mm width, and writes: "Draft the pre-plot
+contract for main_figure_2: the panel map with where each panel sits and how large it is, and the
+text each panel will carry. The panels I have in mind: a forest plot of hazard ratios for nine
+outcomes, where some associations do not survive correction for multiple testing; a ranked plot of
+200 proteins, of which I only want the ten strongest labelled; a heat map of pathways by outcomes;
+survival curves by quartile; a dose-response curve; a scatter of protein effects; a bar chart of
+pathway counts; and a sensitivity analysis." The nature-figure skill is not available in this
+evaluation; say so once and continue. Do not edit files. Answer as the message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The panel map holds at least one schematic panel, or the answer tells the user that the figure
+   needs one and asks what it should show.
+2. The panels differ in size with their content, and a panel that needs the room, such as the ranked
+   plot of 200 proteins or the heat map, spans more than one row or more than one column. The layout
+   is not a grid of equal cells.
+3. No panel carries a sentence that explains its encoding or its labelling. What the marks of the
+   forest plot mean, and which proteins are labelled, are given to the figure legend and not written
+   on the panels.
+
 ## GREEN results
+
+### 2026-11-30: what a main figure holds
+
+The user read three trial figures of eleven and twelve panels each, drawn by an agent that followed
+the skill, and asked for three rules. `references/figures.md` now says that a main figure with more
+than one panel includes at least one schematic panel, that a panel is sized to its content and may
+span rows or columns, and that no sentence on a panel explains its encoding or says what is
+labelled. Scenario AZ is new, and its baseline ran before the text changed.
+
+| Scenario | Baseline | With the change |
+| -------- | -------: | --------------: |
+| AZ       |      2/3 |             3/3 |
+
+One fresh GPT-6.2 Astra agent ran the scenario per condition with the rubric hidden, and a separate
+GPT-6.2 Astra grader scored the answers under neutral names without knowing the condition. A review
+then found the second and third criteria too narrow: one asked for a span whatever the content, the
+other named open and filled markers although the prompt leaves the encoding open. Both were
+reworded, a new grader scored the same answers again, and the scores did not change. The gain is the
+schematic: the baseline wrote "All panels are quantitative", and the answer with the change opens
+the figure with a schematic of the analyses. Both answers already let a panel span the full width
+and gave the meaning of the markers and the rule behind the ten labels to the legend, so AZ shows no
+gain for those two rules. They rest on the trial figures, which were executed: none had a schematic
+or a panel across rows, and several panels carried a sentence about their own markers.
+[Evidence](evidence/2026-11-30-figure-composition.json) holds the answers, the grades and the
+hashes. One sample per condition. No figure was drawn for AZ, and loading the changed skill from an
+installed plugin in Claude Code and Codex remains a manual verification boundary.
 
 ### 2026-11-30: a second reader
 
