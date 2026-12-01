@@ -120,6 +120,54 @@ revision skill helps prepare `response.tex` and a marked copy against the submit
 </details>
 
 <details>
+<summary><strong>Browse the guidelines</strong> · Reference guides, visual examples and templates</summary>
+
+Each skill bundles its own reference guides and visual examples. Open any file directly:
+
+**`research-repo`**
+
+- [Bootstrap](skills/research-repo/references/bootstrap.md) — project scaffold, Python/`uv`,
+  Snakemake, Make, CI, logging and generated README
+- [Governance](skills/research-repo/references/governance.md) — adoption assessments, lab notebook
+  records, authorization, output replacement and code review
+- [Prerequisites](skills/research-repo/references/prerequisites.md) — companion skills, host profile
+  setup, legacy-artifact checks and smoke tests
+- [Configuration](skills/research-repo/references/configuration.md) — concern-split YAML, strict
+  schemas, override guards and provenance manifests
+- [Data](skills/research-repo/references/data.md) — dataset registry, validation boundaries and
+  machine-readable data dictionaries
+- [Analysis](skills/research-repo/references/analysis.md) — confirmatory plans, inference reporting,
+  leakage prevention and independent scientific critique
+- [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication contracts,
+  source data, schematics, editable exports and QA
+- [Figure exemplars](skills/research-repo/assets/figure-exemplars/) — 11 bundled multi-panel
+  reference figures
+
+**`nature-schematic`**
+
+- [Style record](skills/nature-schematic/references/style.md) — palette, typography, line weights
+  and connectors
+- [Reviewer briefs](skills/nature-schematic/references/reviewer.md) — picker, critic and judge
+  review prompts
+- [Schematic examples](skills/nature-schematic/assets/examples/) — 5 bundled published Nature
+  schematics
+
+**`cowrite-manuscript` and `revise-manuscript`**
+
+- [Writing rules](skills/cowrite-manuscript/references/writing.md) — section structure, paragraph
+  flow, abbreviations, outcomes and callouts
+- [`build.sh`](skills/cowrite-manuscript/assets/build.sh) and
+  [`marked-copy.sh`](skills/revise-manuscript/assets/marked-copy.sh) — LaTeX build and `latexdiff`
+  marked-copy helpers copied into `docs/manuscript/`
+
+**Code simplifier**
+
+- [`research-code-simplifier.md`](agents/research-code-simplifier.md) — canonical host-neutral
+  simplifier profile
+
+</details>
+
+<details>
 <summary><strong>Host integration and prerequisites</strong> · Companion skills and the code simplifier</summary>
 
 Some tasks call for companion skills, such as statistical review or citation checking. The
