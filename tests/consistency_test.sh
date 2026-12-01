@@ -56,7 +56,24 @@ links_ok=1
 while IFS= read -r path; do
   if [[ ! -f "$ROOT/$(src "$path")" ]]; then fail "missing-resource: $path"; links_ok=0; fi
 done < <(grep -Eho 'references/[a-z-]+\.md|agents/research-code-simplifier\.md' \
-  "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md README.md | sort -u)
+  "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md | sort -u)
+for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md \
+  "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
+  "$COWRITE"/references/*.md "$REVISE"/SKILL.md agents/*.md; do
+  [[ -f "$file" ]] || continue
+  dir="$(dirname "$file")"
+  while IFS= read -r target; do
+    [[ -z "$target" ]] && continue
+    case "$target" in http://* | https://* | mailto:* | \#* | *\<* ) continue ;; esac
+    clean="${target%%#*}"
+    [[ -z "$clean" ]] && continue
+    if [[ "$clean" == /* || ! -e "$ROOT/$dir/$clean" ]]; then
+      fail "missing-link-target: $file -> $target"
+      links_ok=0
+    fi
+  done < <(awk '/^```/ { fence = !fence; next } !fence { print }' "$file" | \
+    grep -Eo '\]\([^()[:space:]]+\)' | sed 's/^\](\(.*\))$/\1/' | sort -u)
+done
 while IFS= read -r path; do
   if [[ ! -f "$ROOT/$path" ]]; then fail "missing-blob-target: $path"; links_ok=0; fi
 done < <(grep -Eho 'research-repo-standard/blob/main/[A-Za-z0-9/._-]+' \
@@ -178,7 +195,7 @@ require readme-integration README.md 'research-repo-standard' 'references/prereq
   '/plugin install research-repo-standard@research-repo-standard' 'Enable auto-update' \
   'codex plugin marketplace add lucascamillomd/research-repo-standard' \
   'research-repo-standard:research-code-simplifier' '\.codex/agents/research-code-simplifier\.toml' \
-  'legacy' 'explicit authorization' 'Makefile'
+  'legacy' 'explicit authorization'
 forbid host-neutral-profile agents/research-code-simplifier.md \
   'model:|\.claude/agents|Claude Code|Anthropic|Codex|OpenAI'
 require simplifier-supported-use agents/research-code-simplifier.md \

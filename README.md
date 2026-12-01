@@ -1,92 +1,186 @@
 # research-repo-standard
 
-A Claude Code and Codex plugin for reproducible research repositories, schematics, and manuscripts.
+Could a colleague reproduce Figure 1 from your repository? Open the project in **Claude Code** or
+**Codex** and ask for a read-only assessment. The `research-repo` skill traces the evidence in your
+files and identifies gaps you can address before sharing the study.
 
-`research-repo-standard` bundles four skills and a host-neutral code simplifier profile. It helps
-researchers set up or assess a research repository, draw editable vector schematics in code,
-co-write a manuscript one paragraph at a time, and manage peer-review revisions with a marked copy.
+The plugin also helps you start a new study, draw an editable schematic, write a LaTeX paper and
+respond to reviewers. Start with the task at hand.
 
-## Skills
+## Install in your CLI
 
-Both hosts expose these skills under the `research-repo-standard:` prefix.
+<details>
+<summary><strong>Claude Code</strong> · Install and enable updates</summary>
 
-| Skill                | Purpose                                                                                      |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| `research-repo`      | Bootstrap reproducible research repositories, assess adoption, and maintain contracts.       |
-| `nature-schematic`   | Draw scientific schematics as editable vector art in code (no image-generation model).       |
-| `cowrite-manuscript` | Co-write a LaTeX manuscript one paragraph at a time in `docs/manuscript/`.                   |
-| `revise-manuscript`  | Work through reviewer comments one at a time, draft `response.tex`, and build a marked copy. |
-
-The five style examples of `nature-schematic` are published Nature schematics and remain their
-publishers' copyright.
-
-## Install
-
-### Claude Code
-
-In a Claude Code session, add the marketplace and install the plugin:
+Run these commands **inside Claude Code**, one at a time.
 
 ```text
 /plugin marketplace add lucascamillomd/research-repo-standard
 /plugin install research-repo-standard@research-repo-standard
 ```
 
-To turn on auto-update, run `/plugin`, open **Marketplaces**, select `research-repo-standard`, and
-choose **Enable auto-update**, then run `/reload-plugins` or start a new session. The plugin
-provides the `research-repo-standard:research-code-simplifier` agent directly, so governed
-repositories need no local copy. To update by hand, run
-`/plugin marketplace update research-repo-standard`.
+Run `/reload-plugins` or start a new session. Type `/research-repo-standard:` to see the plugin's
+skills.
 
-### Codex
+For automatic updates, open `/plugin`, choose **Marketplaces**, select **research-repo-standard**
+and choose **Enable auto-update**. To update manually, run
+`/plugin marketplace update research-repo-standard` and reload the plugins.
 
-From a shell, add the marketplace and install the plugin, then start a new session:
+</details>
+
+<details>
+<summary><strong>Codex</strong> · Install and update the plugin</summary>
+
+Run these commands **in your shell**, then start `codex` from the study directory.
 
 ```bash
 codex plugin marketplace add lucascamillomd/research-repo-standard
 codex plugin add research-repo-standard@research-repo-standard
 ```
 
-Codex refreshes Git marketplaces on startup;
-`codex plugin marketplace upgrade research-repo-standard` updates at once. Codex plugins cannot
-supply agents, so the host agent derives `<target-repo>/.codex/agents/research-code-simplifier.toml`
-from `agents/research-code-simplifier.md` for each governed repository, and derives it again when
-that profile changes.
+Type `$research-repo-standard:` in the Codex prompt to filter the skill picker, or open `/skills`
+and choose **List skills**. Codex refreshes Git marketplaces on startup. To refresh this one
+immediately, run `codex plugin marketplace upgrade research-repo-standard` in your shell.
 
-For either host, `skills/research-repo/references/prerequisites.md` owns host integration,
-legacy-artifact detection (leaving existing files unchanged without explicit authorization), and the
-host smoke test.
+</details>
 
-## Use
+## Try it on your study
 
-- **Set up or assess a repository:** "Bootstrap a reproducible research repository for this study"
-  or "Assess this repository against `research-repo-standard`."
-- **Draw a schematic:** "Draw a two-column schematic of the signaling pathway in Section 2."
-- **Write or revise a manuscript:** "Let's write up the paper." Once reviews arrive: "The reviews
-  are in; help me with the response letter."
+In either CLI, describe what you want in ordinary language. For an existing repository, try this
+first.
 
-## Develop
+> Assess this repository against research-repo-standard. Trace Figure 1 back to its inputs and tell
+> me which steps another researcher could reproduce. Leave the files as they are.
 
-`Makefile` provides the source-repository targets (`make help`, `make format`, `make format-check`,
-and `make test`). Tests need Make, Bash 3.2+, and Python 3.9+ (standard library); formatting uses
-Prettier 3.9.6 via `npx`. Source maintenance rules live in `AGENTS.md`.
+<details>
+<summary><strong>Watch the 12-second demo</strong> · Select a skill by name in either CLI</summary>
 
-```bash
-make format
-make test
-git diff --check
-```
+![Terminal captures showing skill selection and prompt entry in Claude Code, then Codex](docs/assets/skill-selection.gif)
 
-Deterministic contract, manifest, and script tests live in `tests/`; blind pressure scenarios and
-recorded evaluations live in `tests/skill_pressure_scenarios.md` and `tests/evidence/`.
-`python3 tests/behavioral_fixture.py --help` describes the fixtures of the executed scenarios.
+The loop shows the skill picker and the prompt ready to send in each CLI. The stills below include
+copyable examples.
+
+</details>
+
+<details>
+<summary><strong>Claude Code example</strong> · Assess a repository with a slash command</summary>
+
+In the Claude Code prompt, type the command, press **Tab** to complete the highlighted skill, then
+add your question.
 
 ```text
-.claude-plugin/                     plugin and marketplace manifests
-skills/research-repo/               core skill, references, and figure exemplars
-skills/nature-schematic/            schematic skill, style/reviewer references, and examples
-skills/cowrite-manuscript/          manuscript co-writing skill, writing rules, and build.sh
-skills/revise-manuscript/           manuscript revision skill and marked-copy.sh
-agents/research-code-simplifier.md  canonical host-neutral simplifier profile
-Makefile                            source formatting and test targets
-tests/                              contract tests, pressure scenarios, and evidence
+/research-repo-standard:research-repo Assess this repo. Can a colleague reproduce Figure 1?
 ```
+
+![Claude Code with the research-repo slash command and a question about reproducing Figure 1](docs/assets/claude-code.png)
+
+</details>
+
+<details>
+<summary><strong>Codex example</strong> · Turn the Methods into a schematic</summary>
+
+In the Codex prompt, type `$research-repo-standard:nature-schematic`. Press **Enter** in the picker
+to insert the skill, then describe the figure.
+
+```text
+$research-repo-standard:nature-schematic Draw the cohort selection workflow from the Methods.
+```
+
+![Codex with the nature-schematic skill selected and a request for a cohort selection diagram](docs/assets/codex.png)
+
+</details>
+
+## Choose a skill
+
+| When you want to…                                                         | Use                                                        |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Start a study repository or assess an existing one                        | [`research-repo`](skills/research-repo/SKILL.md)           |
+| Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
+| Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |
+| Address reviewer comments and prepare a response letter and marked copy   | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)   |
+
+<details>
+<summary><strong>Example prompts</strong> · From study design to peer review</summary>
+
+**Set up a study.** “Bootstrap a reproducible repository for our longitudinal cohort study. We have
+annual visits and a baseline questionnaire. What do we need to decide before scaffolding the
+analysis?”
+
+**Draw a schematic.** “Use the Methods to draw our recruitment and follow-up workflow. Show where
+participants enter the imaging substudy. Keep the labels editable.”
+
+**Write the paper.** “Let's write up our cohort study as a Nature Aging Article. Read Figures 1–3
+and the underlying results, then propose an outline for the Results section.” The manuscript lives
+in `docs/manuscript/`.
+
+**Work through the reviews.** “The reviews are in. Use the submitted commit and the comments in
+reviews.txt to plan the response. Start with Reviewer 1's question about loss to follow-up.” The
+revision skill helps prepare `response.tex` and a marked copy against the submitted version.
+
+</details>
+
+<details>
+<summary><strong>Browse the guidelines</strong> · Reference guides, visual examples and templates</summary>
+
+Each skill bundles its own reference guides and visual examples. Open any file directly:
+
+**`research-repo`**
+
+- [Bootstrap](skills/research-repo/references/bootstrap.md) — project scaffold, Python/`uv`,
+  Snakemake, Make, CI, logging and generated README
+- [Governance](skills/research-repo/references/governance.md) — adoption assessments, lab notebook
+  records, authorization, output replacement and code review
+- [Prerequisites](skills/research-repo/references/prerequisites.md) — companion skills, host profile
+  setup, legacy-artifact checks and smoke tests
+- [Configuration](skills/research-repo/references/configuration.md) — concern-split YAML, strict
+  schemas, override guards and provenance manifests
+- [Data](skills/research-repo/references/data.md) — dataset registry, validation boundaries and
+  machine-readable data dictionaries
+- [Analysis](skills/research-repo/references/analysis.md) — confirmatory plans, inference reporting,
+  leakage prevention and independent scientific critique
+- [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication contracts,
+  source data, schematics, editable exports and QA
+- [Figure exemplars](skills/research-repo/assets/figure-exemplars/) — 11 bundled multi-panel
+  reference figures
+
+**`nature-schematic`**
+
+- [Style record](skills/nature-schematic/references/style.md) — palette, typography, line weights
+  and connectors
+- [Reviewer briefs](skills/nature-schematic/references/reviewer.md) — picker, critic and judge
+  review prompts
+- [Schematic examples](skills/nature-schematic/assets/examples/) — 5 bundled published Nature
+  schematics
+
+**`cowrite-manuscript` and `revise-manuscript`**
+
+- [Writing rules](skills/cowrite-manuscript/references/writing.md) — section structure, paragraph
+  flow, abbreviations, outcomes and callouts
+- [`build.sh`](skills/cowrite-manuscript/assets/build.sh) and
+  [`marked-copy.sh`](skills/revise-manuscript/assets/marked-copy.sh) — LaTeX build and `latexdiff`
+  marked-copy helpers copied into `docs/manuscript/`
+
+**Code simplifier**
+
+- [`research-code-simplifier.md`](agents/research-code-simplifier.md) — canonical host-neutral
+  simplifier profile
+
+</details>
+
+<details>
+<summary><strong>Host integration and prerequisites</strong> · Companion skills and the code simplifier</summary>
+
+Some tasks call for companion skills, such as statistical review or citation checking. The
+[prerequisites guide](skills/research-repo/references/prerequisites.md) lists them by task and
+explains how to check that the host can find and invoke the expected skill.
+
+Claude Code supplies the `research-repo-standard:research-code-simplifier` agent through the plugin.
+For Codex, the host agent derives `.codex/agents/research-code-simplifier.toml` in the governed
+repository from the plugin's [canonical profile](agents/research-code-simplifier.md). The guide also
+covers legacy artifact detection and the explicit authorization needed to change existing customized
+files.
+
+</details>
+
+The five published Nature schematics included as style examples for `nature-schematic` remain their
+publishers' copyright.

@@ -107,6 +107,16 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(SKILL + "SKILL.md", r" in repositories that already follow it")
         self.assert_rejected_by("selective-discovery")
 
+    def test_readme_broken_relative_link_is_rejected(self):
+        self.replace_phrase(
+            "README.md",
+            r"skills/cowrite-manuscript/references/writing\.md",
+            "skills/cowrite-manuscript/references/missing.md",
+        )
+        self.assert_rejected_by(
+            "missing-link-target: README.md -> skills/cowrite-manuscript/references/missing.md"
+        )
+
     def test_raw_immutability_removal(self):
         self.remove_phrase(SKILL + "SKILL.md", r"\*\*Raw data is immutable\.\*\*")
         self.assert_rejected_by("scientific-safety")
