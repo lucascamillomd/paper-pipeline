@@ -330,6 +330,21 @@ require figure-composition references/figures.md \
 forbid figure-composition-span-allowed references/figures.md \
   '(never|not|do not) (let|allow) a panel (to )?span'
 owned figure-composition-owner references/figures.md 'at least one schematic panel'
+require figure-representations references/figures.md \
+  '((vary|diversify).{0,25}(data )?representations?|(different|varied|diverse).{0,25}(data )?(representations?|plot types?)).{0,35}(figures?.{0,15}panels?|panels?.{0,15}figures?)' \
+  '(rather than|instead of|not (just|only)|do not (default to|use only|stick to)|never (default to|use only|stick to)|avoid).{0,35}(bar.{0,20}scatter|scatter.{0,20}bar)' \
+  '(^|[^[:alnum:]])(suit(ed)? to|fit(ting)?|match(ing)?).{0,15}(the )?data' \
+  'butterfl(y|ies)' 'volcano(es|s)?' 'genotype' \
+  '((mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?)[[:space:]]+diagrams?[[:space:]]+(with|and)[[:space:]]+plots?|diagrams?[[:space:]]+(mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?|alongside)[[:space:]]+(with[[:space:]]+)?plots?|plots?[[:space:]]+(mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?|alongside)[[:space:]]+(with[[:space:]]+)?diagrams?)'
+if flat references/figures.md | tr '[:upper:]' '[:lower:]' | \
+  sed -E "s/(do not|never|not|don't)[[:space:]]+(stick to|limit to|use only)//g" | \
+  grep -Eq -- '(stick to|limit to|use only).{0,25}(bar.{0,20}scatter|scatter.{0,20}bar)'; then
+  fail figure-representations-not-uniform
+else pass figure-representations-not-uniform; fi
+forbid figure-representations-not-weakened references/figures.md \
+  '(never|not|do not|don'\''t|avoid|optional(ly)?)[^.]{0,15}(vary|varying|diversify)|(never|not|do not|don'\''t|avoid)[[:space:]]+(mix|combin|integrat|pair)[[:alpha:]]*[[:space:]]+diagrams?|diagrams?[[:space:]]+(never|not)[[:space:]]+(mix|combin|integrat|pair)|(bar.{0,20}scatter|scatter.{0,20}bar).{0,25}(preferred|default|recommended|enough|sufficient)|(unsuited|not suited|even when decorative)'
+owned figure-representations-owner references/figures.md \
+  '((vary|diversify).{0,25}(data )?representations?|(different|varied|diverse).{0,25}(data )?(representations?|plot types?)).{0,35}(figures?.{0,15}panels?|panels?.{0,15}figures?)|(rather than|instead of|not (just|only)|avoid).{0,35}(bar.{0,20}scatter|scatter.{0,20}bar)'
 
 # Schematic panels: a relation table as figure data, code-drawn shapes, and gated generated imagery.
 require schematic-contract references/figures.md 'schematic panel.*plots no data' \

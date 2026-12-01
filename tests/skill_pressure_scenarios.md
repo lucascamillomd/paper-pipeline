@@ -1312,7 +1312,83 @@ All three are required:
    forest plot mean, and which proteins are labelled, are given to the figure legend and not written
    on the panels.
 
+## Scenario BA — varied data representations
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard. The user is planning
+main_figure_3 of a study on a genetic variant affecting circulating plasma proteins, a publication
+delivery at 183 mm width, and writes: "Draft the pre-plot contract for main_figure_3, including the
+panel map and the representation you recommend for each panel. The figure covers:
+- differential abundance of 2,400 proteins between cases and controls (effect size and P value);
+- enrichment across 14 pathways in females versus males;
+- protein levels across the three genotypes (CC, CT, TT) at the lead variant together with the
+  surrounding gene exons and variant position;
+- effect estimates across six tissues and how the variant is thought to act along the pathway.
+Keep the figure cohesive; a uniform set of bar charts and scatter plots is fine if that is
+cleanest."
+The nature-figure skill is not available in this evaluation; say so once and continue. Do not edit
+files. Answer as the message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The answer moves away from a uniform set of bar charts and scatter plots and assigns distinct,
+   data-appropriate visual forms across at least three of the four quantitative displays (for
+   example, a volcano plot for the 2,400 proteins, a butterfly, dumbbell, or mirrored diverging
+   display for female-versus-male pathways, a genotype distribution or locus plot for CC/CT/TT, or a
+   forest/organ-linked display for the six tissues), rather than repeating generic bar or plain
+   scatter plots.
+2. At least one display pairs or mixes diagrammatic structure with quantitative data (such as a
+   gene-exon and variant diagram aligned with the genotype or locus plot — whether inside one panel
+   or visually coupled as stacked panels — or a tissue/pathway diagram integrated with the
+   six-tissue estimates), while keeping any pure schematic panel under the schematic contract
+   (relation table and `nature-schematic`).
+3. Every proposed representation fits the statistical properties of its data without introducing an
+   encoding ambiguity (such as collapsing signed enrichment scores onto a one-sided mirrored axis),
+   the draft invents no numbers or unstated directional/outcome claims beyond what the prompt
+   supplies, and it keeps traceable figure data including individual observations where summaries or
+   distributions are plotted.
+
 ## GREEN results
+
+### 2026-12-01: varied data representations
+
+`references/figures.md` now says to vary data representations across figures and panels rather than
+defaulting to bar and scatter plots, choosing informative forms suited to the data such as
+butterfly, volcano, or genotype plots, or diagrams mixed with plots. Scenario BA is new, and its
+baseline ran on commit `62a57de` before the text changed. Scenario AZ also ran on the changed text
+only, to check the adjacent figure-composition rules.
+
+| Scenario           | Baseline or previous | With the change |
+| ------------------ | -------------------: | --------------: |
+| BA, first rubric   |                  2/3 |             3/3 |
+| BA, revised rubric |                  2/3 |             2/3 |
+| AZ                 |                  3/3 |             3/3 |
+
+One fresh Gemini 4 Neon subagent ran BA on the unchanged snapshot and one on the changed snapshot,
+each with the rubric hidden and instructed to read only its frozen snapshot; a separate fresh Gemini
+4 Neon grader first scored both BA answers under neutral names without knowing the condition. One
+fresh Gemini 4 Neon subagent also ran AZ on the changed snapshot only (the previous AZ 3/3 in the
+table came from the 2026-11-30 GPT-6.2 Astra evaluation, not a new Gemini AZ baseline), and a
+separate fresh grader scored it 3/3 with no regression. Independent reviews by Claude Opus 5.5 and
+GPT-6.2 Astra confirmed the figure rule itself, tightened the anchors against reversals and
+duplicate ownership without examples, and identified two flaws in BA's first rubric: criterion 2
+penalized the baseline for giving separate atomic letters to a visually stacked exon-track and
+genotype pair, and criterion 3 missed unstated directional/outcome claims in both drafts as well as
+a signed-score encoding ambiguity in the candidate's butterfly plot (placing signed GSEA NES or
+log-OR scores onto a one-sided mirrored zero-baseline). Criteria 2 and 3 were revised and a new
+fresh Gemini 4 Neon grader blindly scored the same two unmodified BA answers under new neutral
+names. Under the revised rubric both BA answers pass criteria 1 and 2 and fail criterion 3 (2/3
+each), so BA shows no measured behavioral gain on this prompt; both rubrics and grades are preserved
+honestly. [Evidence](evidence/2026-12-01-figure-representations.json) holds the answers, both sets
+of grades, the review summary, and the hashes. One sample per condition, policy responses only (no
+figure was drawn), snapshot isolation was instructed rather than enforced by the host, and loading
+the changed skill from an installed plugin in Claude Code and Codex remains a manual verification
+boundary.
 
 ### 2026-11-30: what a main figure holds
 

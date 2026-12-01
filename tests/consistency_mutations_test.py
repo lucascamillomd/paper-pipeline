@@ -329,6 +329,102 @@ class ConsistencyMutations(unittest.TestCase):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_figure_representations_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"Vary\s+data\s+representations\s+across\s+figures\s+and\s+panels.*?mixed\s+with\s+plots\.",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_bar_scatter_guard_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"\s+rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_data_fit_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"\s+suited\s+to\s+the\s+data",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_diagrams_mixed_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r",\s+or\s+diagrams\s+mixed\s+with\s+plots",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_uniform_bar_scatter_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
+            "and stick to bar and scatter plots",
+        )
+        self.assert_rejected_by("figure-representations-not-uniform")
+
+    def test_figure_representations_negated_vary_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"Vary\s+data\s+representations",
+            "Never vary data representations",
+        )
+        self.assert_rejected_by("figure-representations-not-weakened")
+
+    def test_figure_representations_optional_vary_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"Vary\s+data\s+representations",
+            "Optionally vary data representations",
+        )
+        self.assert_rejected_by("figure-representations-not-weakened")
+
+    def test_figure_representations_unsuited_data_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"suited\s+to\s+the\s+data",
+            "unsuited to the data",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_never_mixed_diagrams_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"diagrams\s+mixed\s+with\s+plots",
+            "diagrams never mixed with plots",
+        )
+        self.assert_rejected_by("figure-representations")
+
+    def test_figure_representations_bar_scatter_preferred_is_rejected(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
+            "rather than defaulting to bar and scatter plots, though bar and scatter plots are preferred",
+        )
+        self.assert_rejected_by("figure-representations-not-weakened")
+
+    def test_figure_representations_duplicate_owner_without_examples_is_rejected(self):
+        path = self.snapshot / SKILL / "SKILL.md"
+        path.write_text(
+            path.read_text()
+            + "\nVary data representations across figures and panels rather than defaulting to "
+            "bar and scatter plots; choose informative forms suited to the data.\n"
+        )
+        self.assert_rejected_by("figure-representations-owner")
+
+    def test_figure_representations_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            SKILL + "references/figures.md",
+            r"Vary\s+data\s+representations\s+across\s+figures\s+and\s+panels.*?mixed\s+with\s+plots\.",
+            "Use diverse data representations across panels and figures; do not use only "
+            "scatter and bar plots, picking forms that fit the data such as butterflies, "
+            "volcanos, or genotype plots and combining diagrams with plots.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_cowrite_claim_removal(self):
         self.remove_phrase(COWRITE, r"Open the first outline.*?materially\s+limits\s+it\.")
         self.assert_rejected_by("cowrite-claim")
