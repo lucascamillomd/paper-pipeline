@@ -98,6 +98,7 @@ $research-repo-standard:nature-schematic Draw the cohort selection workflow from
 | Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
 | Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |
 | Address reviewer comments and prepare a response letter and marked copy   | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)   |
+| Get independent reviews or a debated consensus from three models          | [`council`](skills/council/SKILL.md)                       |
 
 <details>
 <summary><strong>Example prompts</strong> · From study design to peer review</summary>

@@ -22,6 +22,7 @@ SCHEMATIC = "skills/nature-schematic/SKILL.md"
 COWRITE = "skills/cowrite-manuscript/SKILL.md"
 WRITING = "skills/cowrite-manuscript/references/writing.md"
 REVISE = "skills/revise-manuscript/SKILL.md"
+COUNCIL = "skills/council/SKILL.md"
 
 
 class ConsistencyMutations(unittest.TestCase):
@@ -76,7 +77,7 @@ class ConsistencyMutations(unittest.TestCase):
         paths = list(self.snapshot.glob("*.md"))
         # The schematic reviewer briefs are addressed by section name, so their headings stay.
         skills = [SKILL, SKILL + "references", "skills/nature-schematic", "skills/revise-manuscript"]
-        skills += ["skills/cowrite-manuscript", "skills/cowrite-manuscript/references"]
+        skills += ["skills/cowrite-manuscript", "skills/cowrite-manuscript/references", "skills/council"]
         for directory in (*skills, "agents", "tests"):
             paths.extend((self.snapshot / directory).glob("*.md"))
         for path in paths:
@@ -102,6 +103,10 @@ class ConsistencyMutations(unittest.TestCase):
             path.write_text(frontmatter + "".join(blocks))
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_council_member_substitution_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"Never substitute an unavailable member; ")
+        self.assert_rejected_by("council-skill")
 
     def test_broad_discovery_is_not_hidden_by_body_scope(self):
         self.remove_phrase(SKILL + "SKILL.md", r" in repositories that already follow it")

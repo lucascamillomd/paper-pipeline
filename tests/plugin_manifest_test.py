@@ -81,6 +81,11 @@ class PluginManifests(unittest.TestCase):
         # Syntax only: a real build needs latexdiff and a TeX engine and stays a manual check.
         subprocess.run(["/bin/sh", "-n", str(script)], check=True)
 
+    def test_council_skill_ships_in_the_same_plugin(self):
+        skill = (SOURCE / "skills" / "council" / "SKILL.md").read_text()
+        self.assertTrue(skill.startswith("---\nname: council\n"))
+        # Members run through the host's delegation tool; a live panel is a manual host check.
+
     def test_figure_exemplars_ship_with_the_skill(self):
         directory = SOURCE / "skills" / SKILL / "assets" / "figure-exemplars"
         names = sorted(path.name for path in directory.glob("*.webp"))

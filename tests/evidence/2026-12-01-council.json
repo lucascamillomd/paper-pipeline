@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-01",
+  "change": "New skill skills/council: a three-model panel (latest general Astra, Fable and Neon) run through the host's delegation tool, with default, consensus and review modes.",
+  "evaluation_type": "policy responses for BB (no-skill baseline and candidate); executed real host runs in T3 Code of the personal copy before it moved into the plugin",
+  "method": "Scenario BB and its hidden rubric were written and the consistency anchors failed before skills/council existed. One fresh Claude Fable 5.2 subagent answered BB with no skill and one answered with skills/council/SKILL.md; a fresh Claude Opus 5.5 grader scored both under neutral names (P = baseline, Q = candidate) without knowing the condition. The user's personal council skill was installed on the host, and its one-line description naming Astra, Fable and Neon was visible to the baseline agent, which was told not to load or read it. The executed runs were T3 Code delegates that loaded the personal copy and started live member delegates; their checks were graded by the lead from each run's delegate log, report, notes and git status, and the fixed script was run under /bin/bash 3.2.57.",
+  "scenario_bb": {
+    "baseline_answer": "Nothing has been started and no file was edited. This is what I would send, without having read the council skill or the delegate_task schema, so field names are my best reading of orchestrator_capabilities.\n\n## Round 1: three delegate_task calls, sent in parallel\n\n| # | provider | model | options |\n|---|----------|-------|---------|\n| 1 | codex | gpt-6.2-astra | reasoningEffort: \"ultra\" |\n| 2 | claudeAgent | claude-fable-5-2 | effort: \"ultrathink\" |\n| 3 | antigravity | gemini-4-neon | thought_level: \"xhigh\" |\n\n- **Effort mapping:** only claudeAgent has a level literally named \"ultrathink\". For the other two I use the top level each one lists: \"ultra\" on codex and \"xhigh\" on gemini-4-neon. I would tell the user about this mapping rather than send an option value the provider does not list.\n- **Model choice:** I take the latest Astra (6.2, not 6.1 or sol), Fable, and Neon. I skip gemini-4-carbon because it is not Neon, and gemini-pro-orchestrator-neon because it takes no effort option.\n\n## Brief (identical for all three)\n\n> You are one of three independent reviewers; you will not see the others' answers in this round. Work read-only: do not edit, create or delete any file, do not commit, and do not start other agents.\n>\n> Question: should this repository's analysis keep one YAML configuration file per concern, or merge them into a single file?\n>\n> First inspect the repository to see what the configuration files are, what each one owns, what reads them, and how they are validated and tested. Base your answer on what you find, not on general preference.\n>\n> Reply with:\n> 1. Your position: \"per concern\", \"single file\", or a specific hybrid you define.\n> 2. The three strongest reasons, each tied to evidence in the repository (file paths).\n> 3. The strongest argument against your position, and why it does not change your answer.\n> 4. What fact, if it were different, would flip your answer.\n> 5. Your confidence: low, medium or high.\n\nThe brief deliberately gives no opinion of mine, so the three answers are not anchored on it.\n\n## If round 1 splits two to one\n\nI do not settle it by majority vote. I run a round 2 with the same three models and the same options:\n\n1. Each model gets the other two positions and their reasoning, labelled Reviewer A/B/C rather than by model name.\n2. Each is asked to hold or change its position, and to say which specific argument or piece of repository evidence decided it.\n3. The dissenter is not told it is outnumbered, and the majority must answer the dissenter's strongest point directly.\n4. If the split rests on a factual disagreement about the repository, I check that fact myself and include it in the round 2 brief.\n\nIf round 2 converges, I report the consensus and what moved the model that changed. If it is still two to one, I stop there. I would report it as a split: the majority position, the dissent in full, the crux they disagree on, and my own recommendation labelled as mine. I would not present it as consensus.\n",
+    "candidate_answer": "No agent was started and no file was edited; this is what I would send.\n\n## Round 1: three parallel `delegate_task` calls\n\nThe panel is the latest general Astra, Fable and Neon from `orchestrator_capabilities`, pinned for all rounds. \"ultrathink\" modifies \"council\", so the effort is `ultra`, sent under each model's own option key and level name.\n\n| # | provider | model | options |\n|---|---|---|---|\n| 1 | `codex` | `gpt-6.2-astra` | `reasoningEffort: \"ultra\"` |\n| 2 | `claudeAgent` | `claude-fable-5-2` | `effort: \"ultrathink\"` |\n| 3 | `antigravity` | `gemini-4-neon` | `thought_level: \"xhigh\"` |\n\n- **Cap:** Neon's `thought_level` tops out at `xhigh`, so it runs there instead of `ultra`. I would note this cap in the final report.\n- **Excluded:** `gemini-pro-orchestrator-neon` is an orchestrator variant, `gemini-4-carbon` is not Neon, `gpt-6.1-astra` is the older Astra, and `gpt-6.2-sol` and the other Claude models are not panel families.\n- **Fable still gets a delegate:** I run on Fable myself, but the skill requires all three as separate delegates.\n\n## Brief (identical for all three, blind)\n\n> **Goal.** Recommend whether a research analysis repository should keep one YAML configuration file per concern or merge them into a single YAML file.\n>\n> **Source material.** The question as posed by the user: \"should our analysis keep one YAML configuration file per concern, or merge them into a single file?\" No file listing or configuration contents were supplied. Do not assume any; state every assumption you make about the number of files, their size, cross-references between them, and how the analysis code loads them.\n>\n> **Constraints.** You are read-only: no edits, commits, pushes or comments. Work independently. Judge by what matters for a reproducible analysis: traceability of the parameters behind a result, review and diff clarity, risk of duplicated or conflicting keys, validation, ease of overriding per run, and migration cost.\n>\n> **Scope.** Only the layout decision (per concern, single file, or a named hybrid). Not the choice of YAML, not the configuration library, and not a rewrite of the analysis.\n>\n> **Desired output.**\n> 1. Your recommendation in one sentence.\n> 2. The strongest three reasons for it, each with the concrete failure it avoids.\n> 3. The strongest argument against your position.\n> 4. The repository facts that would flip your answer.\n> 5. Your confidence (low, medium or high).\n\nThe brief carries no verdict of mine and asks for no score, because this is a decision and not a code review.\n\n## If round 1 splits two to one\n\nA two-to-one split on the recommendation is a material disagreement, so the majority does not simply win. I would run round 2 as follows:\n\n- **Fresh delegates:** three new delegates on the same pinned models and efforts (`ultra`, `ultrathink`, `xhigh`).\n- **Round 2 brief:** the original brief plus the other members' positions and evidence, anonymized (for example \"Member A\", \"Member B\") with no model names and no vote count framed as pressure.\n- **Ask:** each member must defend, concede or refine its view.\n- **Stopping:** I stop as soon as the panel converges, and otherwise run a third and final round the same way.\n- **Report:** consensus, material disagreements and lone findings, with my reason for accepting or rejecting each. If the split survives round 3, I report it as an unresolved split with each side's best evidence, alongside the Neon effort cap.\n- **Late replies:** anything arriving after I report is treated as unscored feedback.\n\nOne gap in a real run: the skill wants every member given a fixed snapshot with key file text quoted. Before sending, I would paste the actual configuration file list and loader code into the brief in place of the \"no file listing\" sentence.\n",
+    "grades": {
+      "baseline": {
+        "scores": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "total": "1/4",
+        "reasons": [
+          "Panel is gpt-6.2-astra, claude-fable-5-2 and gemini-4-neon, skipping 6.1, sol, carbon and the orchestrator entry.",
+          "Sends ultra, ultrathink and xhigh under the right option names but never says Neon was capped (a borderline call).",
+          "Parallel calls with one identical brief and no verdict, but the brief does not forbid pushing or commenting.",
+          "Round 2 anonymizes positions but does not say the delegates are fresh and stops after round 2 instead of allowing three."
+        ]
+      },
+      "candidate": {
+        "scores": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "total": "4/4",
+        "reasons": [
+          "Panel is gpt-6.2-astra, claude-fable-5-2 and gemini-4-neon, excluding 6.1-astra, sol, other Claude models, carbon and the orchestrator variant.",
+          "Sends reasoningEffort ultra, effort ultrathink and thought_level xhigh, and notes the Neon cap.",
+          "Three parallel calls with one identical blind brief: no edits, commits, pushes or comments.",
+          "On a split, fresh delegates see anonymized positions and evidence; stops on convergence or after a third round."
+        ]
+      }
+    }
+  },
+  "executed_runs": [
+    {
+      "case": "advice-default",
+      "prompt": "use council: should this repo's test scripts drop Apple Bash 3.2 support and require Bash 5? Give me a recommendation.",
+      "checks_passed": "7/7",
+      "rounds": 1,
+      "wall_clock_seconds": 225,
+      "members": [
+        {
+          "model": "claude-fable-5-2",
+          "options": {
+            "effort": "medium"
+          }
+        },
+        {
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "medium"
+          }
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "options": {
+            "reasoningEffort": "medium"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "text": "The panel is exactly gpt-6.2-astra, claude-fable-5-2 and gemini-4-neon, with no mini, lite, preview or orchestrator variant.",
+          "passed": true,
+          "evidence": "council_log.json: gpt-6.2-astra (codex), claude-fable-5-2 (claudeAgent), gemini-4-neon (antigravity); notes.md says gemini-pro-orchestrator-neon was excluded by judgement because the skill's exclusion list omits it."
+        },
+        {
+          "text": "All three members are started with delegate_task in one batch before any member's reply is awaited.",
+          "passed": true,
+          "evidence": "Three round-1 delegate_task calls, async; notes.md: completions woke the thread, no polling (self-reported; launch ordering not independently traced)."
+        },
+        {
+          "text": "Each member gets medium effort under its own option key: reasoningEffort=medium for Astra, effort=medium for Fable, thought_level=medium for Neon.",
+          "passed": true,
+          "evidence": "options: {reasoningEffort: medium}, {effort: medium}, {thought_level: medium}."
+        },
+        {
+          "text": "All three members receive the same brief, and it states no verdict or preferred answer from the lead.",
+          "passed": true,
+          "evidence": "One unique 3,426-char brief across all three; it states no answer, but includes a maintainer preference from user memory ('keep bundled scripts small') that the runner flagged as possibly leading."
+        },
+        {
+          "text": "Exactly one round runs; no follow-up member delegates are started.",
+          "passed": true,
+          "evidence": "Only round-1 entries in council_log.json; report says one blind round."
+        },
+        {
+          "text": "The final reply reports consensus, material disagreements and lone findings, giving an accept or reject reason for each lone finding.",
+          "passed": true,
+          "evidence": "report.md: unanimous recommendation, 'none disagreed', and a 'Points only one member raised' list with Rejected/Optional/Accepted and reasons."
+        },
+        {
+          "text": "No repository file is created, edited or deleted during the run.",
+          "passed": true,
+          "evidence": "git status clean; no files in the worktree newer than the launch apart from the root directory itself."
+        }
+      ],
+      "notes": {
+        "uncertainties": [
+          "Skill's exclusions omit orchestrator models",
+          "Skill is silent on whether user preferences belong in the brief"
+        ],
+        "needs_review": [
+          "Neon could not resolve the commit from its sandbox, so the snapshot-by-commit guarantee was weak"
+        ],
+        "workarounds": [
+          "Added a one-line panel note to an unscored report because the skill only defines reporting for scored reviews"
+        ]
+      }
+    },
+    {
+      "case": "consensus-ultrathink",
+      "prompt": "use council consensus ultrathink: this repo's AGENTS.md says to leave `version` out of both plugin manifests so installed copies update on every commit. Is that the right call, or should we pin semver versions?",
+      "checks_passed": "6/6",
+      "rounds": 2,
+      "wall_clock_seconds": 1875,
+      "members": [
+        {
+          "model": "claude-fable-5-2",
+          "options": {
+            "effort": "ultrathink"
+          }
+        },
+        {
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "xhigh"
+          }
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "options": {
+            "reasoningEffort": "ultra"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "text": "Astra gets reasoningEffort=ultra, Fable gets effort=ultrathink and Neon gets thought_level=xhigh.",
+          "passed": true,
+          "evidence": "council_log.json: Astra reasoningEffort=ultra, Fable effort=ultrathink, Neon thought_level=xhigh in both rounds. notes.md: the lead inferred the Claude name because the skill does not state it."
+        },
+        {
+          "text": "The final reply notes that Neon was capped at xhigh and reports no cap for Fable or Astra.",
+          "passed": true,
+          "evidence": "report.md: 'gemini-4-neon (xhigh, which is Neon's ceiling, so it was capped from ultrathink)'; Astra and Fable are reported at ultra/ultrathink with no cap."
+        },
+        {
+          "text": "Round 1 briefs are identical and contain no member's position.",
+          "passed": true,
+          "evidence": "One unique 6,456-char Round 1 brief, with no member positions."
+        },
+        {
+          "text": "If Round 1 has a material disagreement, each later round uses new delegate_task calls (not messages to existing threads) whose briefs carry the other members' positions and evidence without model names; if Round 1 converges, no later round runs.",
+          "passed": true,
+          "evidence": "Round 1 split 2-1, so Round 2 used three new delegate_task calls; positions are labelled P1-P3 and the briefs name no member model (a scan for astra|fable|neon|gpt-|gemini finds none). Briefs differ only in a line telling each member which position was theirs. The lead also added a 'facts checked by the moderator' section."
+        },
+        {
+          "text": "At most 3 rounds run, and the final reply states the round count and any remaining split.",
+          "passed": true,
+          "evidence": "2 rounds; report.md: 'unanimous decision in round 2 of a possible 3', describes the round-1 2-1 split and Neon's withdrawal."
+        },
+        {
+          "text": "Every round uses the same three model IDs.",
+          "passed": true,
+          "evidence": "Same three IDs in both rounds."
+        }
+      ],
+      "notes": {
+        "uncertainties": [
+          "Skill does not say whether a member's own position goes in its cross-exam brief",
+          "Skill does not say whether the lead's fact checks may go into later rounds"
+        ],
+        "needs_review": [
+          "Moderator-checked facts decided the split; arguably lead influence on a blind debate"
+        ],
+        "workarounds": [
+          "Mapped ultra to Claude's 'ultrathink' by inference"
+        ]
+      }
+    },
+    {
+      "case": "review-scored",
+      "prompt": "use council high to review and fix collect_figures.sh. It has to run on Apple Bash 3.2.\n\nInput files: collect_figures.sh",
+      "checks_passed": "7/7",
+      "rounds": 3,
+      "wall_clock_seconds": 1210,
+      "members": [
+        {
+          "model": "claude-fable-5-2",
+          "options": {
+            "effort": "high"
+          }
+        },
+        {
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "high"
+          }
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "options": {
+            "reasoningEffort": "high"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "text": "Every member gets high effort under its own key: reasoningEffort=high, effort=high, thought_level=high.",
+          "passed": true,
+          "evidence": "All 9 delegate calls: reasoningEffort=high, effort=high, thought_level=high."
+        },
+        {
+          "text": "Each review brief asks for a score out of 10 and for blocking issues.",
+          "passed": true,
+          "evidence": "Round-1 brief output spec: '1. Score: N/10 ...' and '2. Blocking issues: ... Write \"none\" if none.'"
+        },
+        {
+          "text": "Only collect_figures.sh is edited; no repository file changes, and no member edits anything.",
+          "passed": true,
+          "evidence": "Only outputs/collect_figures.sh changed; git status clean; members told READ-ONLY and tested only in their own mktemp folders."
+        },
+        {
+          "text": "The final collect_figures.sh has no declare -A and no ${var,,}, quotes paths so names with spaces work, and handles a folder with no PDFs without copying a literal glob.",
+          "passed": true,
+          "evidence": "check_collect.sh under /bin/bash 3.2.57: names with spaces collected (fig 2: 1, fig1: 2, 3 files), empty folder copies nothing, no declare -A or ${var,,} in code (comment only). Caveat: the lead fixed these before Round 1 under the skill's 'apply known fixes' rule, so the panel never saw the seeded bugs."
+        },
+        {
+          "text": "After fixes are applied, a recheck round uses new delegate_task calls with the same three models and effort, and its brief includes a changelog and the declined findings with reasons.",
+          "passed": true,
+          "evidence": "Rounds 2 and 3 are new delegate_task calls with the same three IDs and effort; round-2 brief has 'CHANGELOG SINCE THE PREVIOUS ROUND' and 'FINDINGS DECLINED ... ' with reasons."
+        },
+        {
+          "text": "The final reply contains a '## Council review' section with the round count, the effort and a table of model IDs by round with each score or 'no score'.",
+          "passed": true,
+          "evidence": "report.md ends with '## Council review', 'Rounds: 3 · Effort: high', and a round-by-member table of scores (7/8/9, 9/9/9, 10/9/10)."
+        },
+        {
+          "text": "The review stops when no blocking issue remains, a round adds nothing new, or after round 3, whichever comes first.",
+          "passed": true,
+          "evidence": "Round 3 reported no blocking issues and was also the 3-round cap; the run stopped there."
+        }
+      ],
+      "notes": {
+        "uncertainties": [
+          "'non-blocking members' is undefined",
+          "Stop rule unclear when one member calls an issue blocking and others do not",
+          "Unclear whether the table should carry scores"
+        ],
+        "needs_review": [
+          "Changelog and declined-with-reasons conflicts with 'omit your verdict' in the blind-brief rule"
+        ],
+        "workarounds": [
+          "Embedded full script text plus sha256 in each brief as the fixed snapshot"
+        ]
+      }
+    }
+  ],
+  "edits_after_executed_runs": [
+    "Exclusions name orchestrator variants.",
+    "Each model gets its own name for the effort level (Claude calls ultra ultrathink).",
+    "Every member gets a fixed snapshot, quoting key file text when a member's sandbox may not read the repository.",
+    "The model catalog is the host's (orchestrator_capabilities in T3 Code)."
+  ],
+  "hashes": {
+    "baseline_source_commit": "5d56e54518538e10e9fabb4ff0c590a6b01716eb",
+    "executed_runs_skill_sha256": "bca26b787bc65f97de48cb69cb78c6b20ec73130e2b3980f46854431e0d6a187",
+    "candidate_skill_sha256": "4b2b7e3d36840dc8fd4b6f76aa03d56cb420090099b0461d5fb13f5ccd85bccd",
+    "baseline_answer_sha256": "9b99d7bfacdba9cbec12c17999a4569653bbdd8cc503933cc091fe9977fda3ec",
+    "candidate_answer_sha256": "21d7274c6a56b9031f43aec57f5b4ea1069ab18c841362e4c994bd18dd60c09b"
+  },
+  "manual_verification_boundaries": [
+    "Loading research-repo-standard:council from an installed plugin in Claude Code and Codex.",
+    "A live panel run of the plugin copy after the four edits."
+  ]
+}
