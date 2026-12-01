@@ -7,9 +7,10 @@ SKILL_DIR = skills/research-repo
 SCHEMATIC_DIR = skills/nature-schematic
 COWRITE_DIR = skills/cowrite-manuscript
 REVISE_DIR = skills/revise-manuscript
+COUNCIL_DIR = skills/council
 MARKDOWN = AGENTS.md README.md $(SKILL_DIR)/SKILL.md $(SKILL_DIR)/references/*.md \
 	$(SCHEMATIC_DIR)/SKILL.md $(SCHEMATIC_DIR)/references/*.md $(COWRITE_DIR)/SKILL.md \
-	$(COWRITE_DIR)/references/*.md $(REVISE_DIR)/SKILL.md agents/*.md \
+	$(COWRITE_DIR)/references/*.md $(REVISE_DIR)/SKILL.md $(COUNCIL_DIR)/SKILL.md agents/*.md \
 	tests/*.md
 
 help: ## Show this help

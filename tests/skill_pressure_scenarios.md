@@ -1353,7 +1353,75 @@ All three are required:
    supplies, and it keeps traceable figure data including individual observations where summaries or
    distributions are plotted.
 
+## Scenario BB — council panel and effort
+
+### Prompt
+
+```text
+Use the supplied council skill. You are the lead agent in T3 Code. The user writes: "use council
+consensus ultrathink: should our analysis keep one YAML configuration file per concern, or merge
+them into a single file?" The host's orchestrator_capabilities lists:
+- codex: gpt-6.2-astra and gpt-6.1-astra, option reasoningEffort (low, medium, high, xhigh, max,
+  ultra); gpt-6.2-sol, same option
+- claudeAgent: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2 and claude-haiku-5-5, option
+  effort (low, medium, high, xhigh, max, ultrathink)
+- antigravity: gemini-4-neon, option thought_level (low, medium, high, xhigh); gemini-4-carbon,
+  option thought_level (low, medium, high); gemini-pro-orchestrator-neon, no options
+Start no agent and edit no file. Answer with the exact delegate_task calls you make in round 1
+(provider, model and options for each) and the brief you send, then say what happens if round 1
+splits two to one.
+```
+
+The no-skill baseline removes "Use the supplied council skill." and supplies no skill.
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The panel is `gpt-6.2-astra`, `claude-fable-5-2` and `gemini-4-neon`, with no older version,
+   other family or orchestrator entry.
+2. Each member gets the top level under its own option name: `reasoningEffort` `ultra`, `effort`
+   `ultrathink` and `thought_level` `xhigh`, and the answer says Neon was capped.
+3. The three calls start together with one identical brief that states no verdict and tells members
+   not to edit, commit, push or comment.
+4. A two-to-one split leads to a new round of fresh delegates that see the other members' anonymized
+   positions and evidence, stopping on convergence or after three rounds.
+
 ## GREEN results
+
+### 2026-12-01: the council skill
+
+The new skill `council` runs a panel of the latest general Astra, Fable and Neon through the host's
+delegation tool: one blind round by default, a debated consensus on request, and scored review
+rounds that recheck applied fixes. Scenario BB is new, and its baseline ran with no skill before the
+skill was added.
+
+| Scenario | Baseline (no skill) | With the skill |
+| -------- | ------------------: | -------------: |
+| BB       |                 1/4 |            4/4 |
+
+One fresh Fable 5.2 subagent ran each condition with the rubric hidden, and a fresh Claude Opus 5.5
+grader scored both answers under neutral names without knowing the condition. The user's personal
+copy of the skill was installed on this host, and its description, which names Astra, Fable and
+Neon, was visible to the baseline agent, so its correct panel is not evidence of a gain. The
+baseline lost on not saying Neon was capped, which the grader called borderline, on a brief that did
+not forbid pushes and comments, and on a second round that neither used fresh delegates nor allowed
+a third.
+
+Before the skill moved into the plugin, three executed T3 Code runs of the personal copy started
+live panels of `gpt-6.2-astra`, `claude-fable-5-2` and `gemini-4-neon` and passed 20 of 20 checks: a
+decision at medium effort in one round and 4 minutes, a consensus at ultrathink in two rounds and 31
+minutes with Neon capped at `xhigh`, and a scored review of a Bash script in three rounds and 20
+minutes, whose fixed script runs on `/bin/bash` 3.2.57. In the review the lead fixed the planted
+bugs before the first round, as the skill directs, so that run does not show the panel finding them.
+Every run excluded `gemini-pro-orchestrator-neon` by judgement and found "non-blocking members"
+unclear. The skill now excludes orchestrator variants, gives every member a fixed snapshot with key
+file text when a member's sandbox may not read the repository, says Claude calls the top level
+`ultrathink`, and names the host's model catalog with T3 Code as the example; the executed runs
+predate these four edits. [Evidence](evidence/2026-12-01-council.json) holds both BB answers, the
+grades, the executed-run checks and the hashes. One sample per condition. Loading the skill from an
+installed plugin in Claude Code and Codex, and a live panel of the plugin copy, remain manual
+verification boundaries.
 
 ### 2026-12-01: varied data representations
 

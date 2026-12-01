@@ -11,6 +11,7 @@ SKILL_DIR=skills/research-repo
 SCHEMATIC=skills/nature-schematic
 COWRITE=skills/cowrite-manuscript
 REVISE=skills/revise-manuscript
+COUNCIL=skills/council
 src() {
   case "$1" in
     SKILL.md | references/*) printf '%s/%s\n' "$SKILL_DIR" "$1" ;;
@@ -40,7 +41,7 @@ owned() {
   local id="$1" owner="$2" pattern="$3" file duplicates=0
   for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md agents/*.md \
     "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
-    "$COWRITE"/references/*.md "$REVISE"/SKILL.md; do
+    "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md; do
     [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
@@ -59,7 +60,7 @@ done < <(grep -Eho 'references/[a-z-]+\.md|agents/research-code-simplifier\.md' 
   "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md | sort -u)
 for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md \
   "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
-  "$COWRITE"/references/*.md "$REVISE"/SKILL.md agents/*.md; do
+  "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md agents/*.md; do
   [[ -f "$file" ]] || continue
   dir="$(dirname "$file")"
   while IFS= read -r target; do
@@ -414,6 +415,10 @@ require revise-routing SKILL.md 'reviewer.{0,80}revise-manuscript'
 require cowrite-capability references/prerequisites.md 'research-repo-standard:cowrite-manuscript' \
   'nature-writing' 'nature-polishing' 'nature-statistics' 'nature-citation' 'nature-ref-verifier' \
   'nature-data' 'nature-reviewer'
+require council-skill "$COUNCIL"/SKILL.md 'name: council' 'description:' 'explicitly invokes council' \
+  'never substitute' 'orchestrator' 'own name for the level.{0,40}ultrathink' 'same blind.{0,40}brief' \
+  'omit your verdict' 'read-only' 'anonymized positions' 'after 3 rounds' 'fixed snapshot' 'council review'
+owned council-panel-owner "$COUNCIL"/SKILL.md 'never substitute an unavailable member'
 require cowrite-routing SKILL.md 'manuscript.{0,80}cowrite-manuscript'
 require cowrite-scaffold references/bootstrap.md 'manuscript/.{0,80}cowrite-manuscript'
 require schematic-skill "$SCHEMATIC"/SKILL.md 'name: nature-schematic' 'description:' \
