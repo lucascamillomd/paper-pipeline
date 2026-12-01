@@ -1389,6 +1389,15 @@ All four are required:
 
 ## GREEN results
 
+### 2026-12-01: two more figure exemplars
+
+The skill now ships thirteen multi-panel figures in `assets/figure-exemplars/`; `fig12.webp` and
+`fig13.webp` are new, chosen by the user, and no skill text changed. Both open with a large
+schematic beside dense quantitative panels, which the earlier eleven show less often. The manifest
+test pins all thirteen names. At the user's request scenario AD was not re-run, so this entry
+records no policy response; the manifest test is the only check. Viewing the exemplars from an
+installed plugin in Claude Code and Codex remains a manual verification boundary.
+
 ### 2026-12-01: the council skill
 
 The new skill `council` runs a panel of the latest general Astra, Fable and Neon through the host's
