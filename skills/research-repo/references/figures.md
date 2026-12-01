@@ -54,7 +54,9 @@ The core conclusion is one sentence with a verb. Every panel provides unique evi
 merge a panel when hiding it would not weaken the argument. Classify the figure as a quantitative
 grid, schematic-led composite, image plate plus quantification, or asymmetric mixed-modality figure.
 A main figure with more than one panel includes at least one schematic panel. Size each panel to its
-content, and let a panel span rows or columns where it needs the room.
+content, and let a panel span rows or columns where it needs the room. Vary data representations
+across figures and panels rather than defaulting to bar and scatter plots; choose informative forms
+suited to the data, such as butterfly, volcano, or genotype plots, or diagrams mixed with plots.
 
 The panel map identifies atomic panels by asset name and may record provisional manuscript letters
 separately.
