@@ -178,7 +178,7 @@ require readme-integration README.md 'research-repo-standard' 'references/prereq
   '/plugin install research-repo-standard@research-repo-standard' 'Enable auto-update' \
   'codex plugin marketplace add lucascamillomd/research-repo-standard' \
   'research-repo-standard:research-code-simplifier' '\.codex/agents/research-code-simplifier\.toml' \
-  'legacy' 'explicit authorization' 'Makefile'
+  'legacy' 'explicit authorization'
 forbid host-neutral-profile agents/research-code-simplifier.md \
   'model:|\.claude/agents|Claude Code|Anthropic|Codex|OpenAI'
 require simplifier-supported-use agents/research-code-simplifier.md \

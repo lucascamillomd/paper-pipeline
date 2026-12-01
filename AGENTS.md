@@ -11,11 +11,12 @@ manifests so installed copies update on each new commit. Any source design specs
 `docs/superpowers/` are non-normative and never override SKILL.md, `references/`, or `agents/`.
 These instructions govern only this source repository and are never copied to a target.
 
-Use `README.md` for source setup, `SKILL.md` for scope and shared constraints, and the affected
-reference or profile for its owned procedure. Read the consistency anchors and pressure scenarios
-covering a changed contract; a typo does not require unrelated references. Inspect git status and
-preserve unrelated work. Give each requirement one normative owner and keep routing discoverable.
-Keep the product concise and host-neutral; `references/prerequisites.md` owns host integration.
+Use `README.md` for plugin installation and usage, `SKILL.md` for scope and shared constraints, and
+the affected reference or profile for its owned procedure. Read the consistency anchors and pressure
+scenarios covering a changed contract; a typo does not require unrelated references. Inspect git
+status and preserve unrelated work. Give each requirement one normative owner and keep routing
+discoverable. Keep the product concise and host-neutral; `references/prerequisites.md` owns host
+integration.
 
 Never add a script or instruction that copies this `AGENTS.md`, `README.md`, `SKILL.md`, or
 `references/` into a target repository, or that creates or modifies a target's `AGENTS.md`,
