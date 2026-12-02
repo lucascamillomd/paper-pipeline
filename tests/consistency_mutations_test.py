@@ -105,8 +105,30 @@ class ConsistencyMutations(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_council_member_substitution_is_rejected(self):
-        self.remove_phrase(COUNCIL, r"Never substitute an unavailable member; ")
+        self.remove_phrase(COUNCIL, r"Never substitute any other unavailable member;\s+")
         self.assert_rejected_by("council-skill")
+
+    def test_council_fallback_sol_removal_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"Sol for Astra,\s+")
+        self.assert_rejected_by("council-fallbacks")
+
+    def test_council_fallback_opus_removal_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"Opus for Fable,\s+")
+        self.assert_rejected_by("council-fallbacks")
+
+    def test_council_fallback_hydrogen_removal_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"and Hydrogen for Neon")
+        self.assert_rejected_by("council-fallbacks")
+
+    def test_council_fallbacks_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            COUNCIL,
+            r"If a default family is unavailable,.*?same exclusions\.",
+            "When Astra is unavailable use Sol, when Fable is unavailable use Opus, "
+            "and when Neon is unavailable use Hydrogen, applying the same exclusions.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_broad_discovery_is_not_hidden_by_body_scope(self):
         self.remove_phrase(SKILL + "SKILL.md", r" in repositories that already follow it")

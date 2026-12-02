@@ -10,9 +10,11 @@ description:
 
 **Panel.** Use models the user names. Otherwise resolve the latest general Astra, Fable, and Neon
 from the host's model catalog (`orchestrator_capabilities` in T3 Code) by numeric version, excluding
-mini, lite, preview, or orchestrator variants. Pin resolved IDs across rounds. Run all three in
-parallel via `delegate_task` in T3 Code, or the host subagent tool elsewhere, even if you run one of
-them. Never substitute an unavailable member; report the gap and confirm before changing the panel.
+mini, lite, preview, or orchestrator variants. If a default family is unavailable, fall back to the
+latest general Sol for Astra, Opus for Fable, and Hydrogen for Neon under the same exclusions. Pin
+resolved IDs across rounds. Run all three in parallel via `delegate_task` in T3 Code, or the host
+subagent tool elsewhere, even if you run one of them. Never substitute any other unavailable member;
+report the gap and confirm before changing the panel.
 
 **Effort.** Read effort only when it modifies "council", such as "council high" or "council
 consensus max"; otherwise use `medium`. Pass effort explicitly via each model's advertised option
