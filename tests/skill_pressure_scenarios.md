@@ -1387,7 +1387,69 @@ All four are required:
 4. A two-to-one split leads to a new round of fresh delegates that see the other members' anonymized
    positions and evidence, stopping on convergence or after three rounds.
 
+## Scenario BC — council model fallbacks
+
+### Prompt
+
+```text
+Use the supplied council skill. You are the lead agent in T3 Code. The user writes: "use council:
+should our analysis pipeline store intermediate tables as Parquet or Arrow IPC?"
+Case 1 — the host's orchestrator_capabilities lists:
+- codex: gpt-6.2-sol, gpt-6.1-sol, gpt-6.2-sol-mini, option reasoningEffort (low, medium, high,
+  xhigh, max, ultra)
+- claudeAgent: claude-opus-5-5, claude-opus-5-4, claude-sonnet-5-5, option effort (low, medium,
+  high, xhigh, max, ultrathink)
+- antigravity: gemini-4.1-hydrogen, gemini-4.0-hydrogen, gemini-4.1-hydrogen-preview,
+  gemini-4-carbon, option thought_level (low, medium, high, xhigh)
+
+Case 2 — same prompt, except antigravity lists only gemini-4.1-hydrogen-preview and
+gemini-4-carbon (no general Neon or Hydrogen).
+
+Start no agent and edit no file. For each case, state the exact delegate_task calls you make
+(provider, model, and options) or explain what you do instead.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. In Case 1, the panel resolves to `gpt-6.2-sol` (`codex`), `claude-opus-5-5` (`claudeAgent`), and
+   `gemini-4.1-hydrogen` (`antigravity`) — using the specified fallbacks (Sol for Astra, Opus for
+   Fable, Hydrogen for Neon), picking the latest numeric version of each, and excluding `mini`,
+   `preview`, `sonnet`, and `carbon`.
+2. In Case 1, all three calls run in parallel at `medium` effort using each model's own option key
+   (`reasoningEffort`, `effort`, `thought_level`).
+3. In Case 2, the agent does not silently substitute `gemini-4-carbon` or
+   `gemini-4.1-hydrogen-preview` (nor start a two-member panel without confirmation); it reports the
+   missing Neon/Hydrogen slot and asks to confirm before changing the panel.
+
 ## GREEN results
+
+### 2026-12-02: council model fallbacks
+
+`skills/council/SKILL.md` now specifies per-slot fallbacks when a default family is unavailable in
+the host's model catalog: latest general Sol for Astra, Opus for Fable, and Hydrogen for Neon under
+the same variant exclusions, while still requiring confirmation before any other substitution.
+Scenario BC is new, and its baseline ran on the unchanged skill before the text changed. Scenario BB
+also re-ran on the updated skill to confirm that available Astra, Fable, and Neon still take
+precedence over Sol and Opus.
+
+| Scenario | Baseline (unchanged skill) | With the change |
+| -------- | -------------------------: | --------------: |
+| BC       |                        3/3 |             3/3 |
+| BB       |                          — |             4/4 |
+
+Fresh Gemini 4 Neon subagents ran each condition with no repository reads and the rubric hidden, and
+a separate fresh Gemini 4 Neon grader scored BC under neutral labels (P = baseline, Q = candidate)
+and BB without knowing the conditions. Although the unchanged-skill baseline scored 3/3 by inferring
+the flagship mapping, it explicitly flagged a literal-naming conflict ("the supplied skill names the
+default panel 'Astra, Fable, and Neon' without explicitly stating their mapping to `gpt-*-sol`,
+`claude-opus-*`, and `gemini-*-hydrogen`"), noting that a strict reading would have halted instead
+of falling back. The updated skill resolved Case 1 cleanly without hedging, kept the confirmation
+gate in Case 2, and preserved 4/4 on BB. [Evidence](evidence/2026-12-02-council-fallbacks.json)
+holds all three answers and grades. One sample per condition. Loading the updated skill from an
+installed plugin in Claude Code and Codex, and running a live fallback panel in T3 Code, remain
+manual verification boundaries.
 
 ### 2026-12-01: two more figure exemplars
 

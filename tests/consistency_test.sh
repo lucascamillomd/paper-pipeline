@@ -418,7 +418,13 @@ require cowrite-capability references/prerequisites.md 'research-repo-standard:c
 require council-skill "$COUNCIL"/SKILL.md 'name: council' 'description:' 'explicitly invokes council' \
   'never substitute' 'orchestrator' 'own name for the level.{0,40}ultrathink' 'same blind.{0,40}brief' \
   'omit your verdict' 'read-only' 'anonymized positions' 'after 3 rounds' 'fixed snapshot' 'council review'
-owned council-panel-owner "$COUNCIL"/SKILL.md 'never substitute an unavailable member'
+require council-fallbacks "$COUNCIL"/SKILL.md \
+  '(^|[^[:alnum:]])(sol[^[:alnum:]].{0,25}astra|astra[^[:alnum:]].{0,25}sol)([^[:alnum:]]|$)' \
+  '(^|[^[:alnum:]])(opus[^[:alnum:]].{0,25}fable|fable[^[:alnum:]].{0,25}opus)([^[:alnum:]]|$)' \
+  '(^|[^[:alnum:]])(hydrogen[^[:alnum:]].{0,25}neon|neon[^[:alnum:]].{0,25}hydrogen)([^[:alnum:]]|$)'
+owned council-panel-owner "$COUNCIL"/SKILL.md 'never substitute.{0,20}unavailable member'
+owned council-fallbacks-owner "$COUNCIL"/SKILL.md \
+  '(^|[^[:alnum:]])(sol[^[:alnum:]].{0,25}astra|astra[^[:alnum:]].{0,25}sol)([^[:alnum:]]|$)'
 require cowrite-routing SKILL.md 'manuscript.{0,80}cowrite-manuscript'
 require cowrite-scaffold references/bootstrap.md 'manuscript/.{0,80}cowrite-manuscript'
 require schematic-skill "$SCHEMATIC"/SKILL.md 'name: nature-schematic' 'description:' \
