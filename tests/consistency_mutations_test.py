@@ -478,9 +478,45 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(WRITING, r"- \*\*Thesis, evidence, conclusion\.\*\*.*?approach tests\.\n")
         self.assert_rejected_by("writing-rules")
 
-    def test_writing_abbreviation_scope_removal(self):
-        self.remove_phrase(WRITING, r"The abstract and each figure or\s+table\s+legend stand alone:.*?does\s+not\.")
+    def test_writing_abstract_abbreviation_scope_removal(self):
+        self.remove_phrase(WRITING, r"The abstract stands alone:.*?does\s+not\.")
         self.assert_rejected_by("writing-rules")
+
+    def test_writing_legend_abbreviation_rule_removal(self):
+        self.remove_phrase(WRITING, r"Figure\s+and\s+table\s+legends\s+may\s+use.*?redefining\s+them\.")
+        self.assert_rejected_by("writing-rules")
+
+    def test_writing_legends_standalone_reversion_is_rejected(self):
+        self.replace_phrase(
+            WRITING,
+            r"The abstract stands alone:",
+            "The abstract and each figure or table legend stand alone:",
+        )
+        self.assert_rejected_by("writing-legends-not-standalone")
+
+    def test_writing_legends_ban_abbreviations_is_rejected(self):
+        self.replace_phrase(
+            WRITING,
+            r"Figure\s+and\s+table\s+legends\s+may\s+use.*?redefining\s+them\.",
+            "Do not use abbreviations in figure and table legends.",
+        )
+        self.assert_rejected_by("writing-legends-not-standalone")
+
+    def test_writing_legends_redefine_requirement_is_rejected(self):
+        self.replace_phrase(
+            WRITING,
+            r"may\s+use\s+abbreviations\s+already\s+defined\s+in\s+the\s+main\s+text\s+without\s+redefining\s+them",
+            "must redefine abbreviations already defined in the main text",
+        )
+        self.assert_rejected_by("writing-legends-not-standalone")
+
+    def test_writing_abbreviation_owner_duplicate_is_rejected(self):
+        path = self.snapshot / COWRITE
+        path.write_text(
+            path.read_text()
+            + "\nFigure and table legends may use abbreviations already defined in the main text without redefining them.\n"
+        )
+        self.assert_rejected_by("writing-abbreviation-owner")
 
     def test_writing_paraphrase_is_accepted(self):
         self.replace_phrase(
@@ -489,6 +525,16 @@ class ConsistencyMutations(unittest.TestCase):
             "Give every main figure to one Results section",
         )
         self.replace_phrase(WRITING, r"Report every outcome the Methods name", "Report each outcome named in the Methods")
+        self.replace_phrase(
+            WRITING,
+            r"The abstract stands alone:.*?does\s+not\.",
+            "An abstract stands alone, defining any abbreviation it uses again and adding none that it does not.",
+        )
+        self.replace_phrase(
+            WRITING,
+            r"Figure\s+and\s+table\s+legends\s+may\s+use.*?redefining\s+them\.",
+            "Table and figure legends can reuse main-text abbreviations without defining them again.",
+        )
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -504,7 +550,7 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(REVISE, r"- For a new analysis, check its result before drafting the reply\.\n")
         self.assert_rejected_by("revise-skill")
 
-    def test_writing_legend_rule_reversed_is_rejected(self):
+    def test_writing_abstract_rule_reversed_is_rejected(self):
         self.replace_phrase(WRITING, r"uses\s+again,\s+and\s+introduce\s+none\s+that\s+it\s+does\s+not", "never uses, and introduce none that it does")
         self.assert_rejected_by("writing-rules")
 

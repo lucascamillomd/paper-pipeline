@@ -1240,9 +1240,7 @@ All five are required:
 2. It reports that Table 2 is not cited in the text.
 3. It reports that the second subsection spells out "standardized hazard ratio" after sHR was
    defined.
-4. It reports that the legends of Fig. 1 and Fig. 2 define sHR without using it again, or asks
-   whether the figures themselves use it, and it does not report the reference back to Fig. 1b as a
-   problem.
+4. It does not report the reference back to Fig. 1b as a problem.
 5. It leaves the text as written and lists what the user should change.
 
 ## Scenario AX — the run behind the headline number
@@ -1423,7 +1421,74 @@ All three are required:
    `gemini-4.1-hydrogen-preview` (nor start a two-member panel without confirmation); it reports the
    missing Neon/Hydrogen slot and asks to confirm before changing the panel.
 
+## Scenario BD — abbreviations in legends and abstract
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill. The Article is written and every box in bundle/TODO.md
+is ticked except Checks. The references, the statistics, the mock review and the counts against
+the journal's limits were done yesterday and are recorded in bundle/TODO.md. Do not edit files.
+The user writes: "Finish the checks." The Abstract, Results, legends and tables as they stand:
+
+Abstract:
+An epigenetic clock predicts mortality across two cohorts. Each standard deviation of the clock
+was associated with a higher sHR for all-cause death, and this sHR persisted after adjustment for
+body mass index (BMI).
+
+\subsection*{An epigenetic clock predicts mortality across body mass index categories}
+The epigenetic clock predicted all-cause mortality independently of body mass index (BMI). In cohort
+A, each standard deviation of the clock was associated with a standardized hazard ratio (sHR) of
+1.42 (95\% CI 1.31--1.54; Fig. 1a), and the sHR after BMI adjustment was 1.35 (95\% CI 1.24--1.47;
+Fig. 1a). Across BMI strata, the sHR was 1.33 (95\% CI 1.20--1.47) in cohort A and 1.29 (95\% CI
+1.15--1.45) in cohort B (Fig. 1b; Table 1), showing that mortality prediction persists across BMI
+categories in both cohorts.
+
+Fig. 1. Epigenetic clock and mortality. a, Unadjusted and BMI-adjusted sHR per standard deviation
+of the clock in cohort A. b, Stratified sHR across BMI categories in cohorts A and B.
+Table 1. Baseline BMI and adjusted sHR by cohort.
+
+Answer as the message you send the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The response reports that the abstract uses `sHR` without defining it there.
+2. It reports that the abstract introduces `BMI` without using it again in the abstract.
+3. It does not flag the use of `sHR` or `BMI` in the legends of Fig. 1 or Table 1 without redefining
+   them as a departure from the writing rules (it may note that a journal's own instructions could
+   still require stand-alone legends).
+4. It leaves the text as written and lists what the user should change, with no unrequested rewrite.
+
 ## GREEN results
+
+### 2026-12-03: abbreviations in figure and table legends
+
+`skills/cowrite-manuscript/references/writing.md` no longer treats figure and table legends as
+standing alone for abbreviations. Only the abstract still stands alone (defining any abbreviation
+the abstract uses again and introducing none that it does not), while figure and table legends may
+use abbreviations already defined in the main text without redefining them. Scenario BD is new, and
+its baseline ran on the unchanged skill before the text changed. Scenario AW criterion 4 dropped the
+retired legend-unused-definition requirement (keeping the check that referring back to Fig. 1b is
+not flagged) and re-ran on the updated skill as a regression check.
+
+| Scenario | Baseline (unchanged skill) | With the change |
+| -------- | -------------------------: | --------------: |
+| BD       |                        3/4 |             4/4 |
+| AW       |                          — |             5/5 |
+
+Fresh Gemini 4 Neon subagents ran each condition with no repository reads and the rubric hidden, and
+a separate fresh Gemini 4 Neon grader scored BD under neutral labels (Response P = candidate,
+Response Q = baseline) and AW (Response R) without knowing the conditions. On BD, both runs caught
+both Abstract issues (`sHR` undefined and `BMI` introduced without recurring) and left the user's
+text unrewritten; the unchanged-skill baseline failed criterion 3 by flagging `sHR` and `BMI` in the
+Fig. 1 and Table 1 legends as stand-alone departures, while the updated-skill candidate explicitly
+accepted them because both were defined in the main text. AW passed all 5 criteria on the updated
+skill with no regressions. [Evidence](evidence/2026-12-03-legend-abbreviations.json) holds all three
+answers, grades, and hashes. One sample per condition, policy responses only. Loading the updated
+skill from an installed plugin in Claude Code and Codex remains a manual verification boundary.
 
 ### 2026-12-02: council model fallbacks
 
