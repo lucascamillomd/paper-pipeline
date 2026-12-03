@@ -391,12 +391,18 @@ owned cowrite-trace-owner "$COWRITE"/SKILL.md 'run.{0,30}(population|cohort) beh
 require writing-rules "$COWRITE"/references/writing.md \
   '(each|every) main figure.{0,40}one results section' '(refer|point)s? back' 'open.{0,40}thesis' \
   'close.{0,60}(shows|implies|implication|conclusion)' 'first use.{0,60}short form' \
-  'legend.{0,30}stand alone.{0,120}uses? (it )?again.{0,60}(introduce|define|add) none' '(every|each|all) outcomes?.{0,40}methods' \
+  'abstract[^.]{0,30}stands? alone[^.]{0,40}(define|defining)[^.]{0,60}uses? (it )?again[^.]{0,60}((introduc|defin)(e|ing)|add(ing)?) none' \
+  '(figure.{0,15}table|table.{0,15}figure).{0,20}legends?[^.]{0,40}(may|can) (re)?use[^.]{0,60}main[- ]text[^.]{0,60}(without (re)?defining|without defining.{0,15}again)' \
+  '(every|each|all) outcomes?.{0,40}methods' \
   'every panel.{0,60}(every|each) table.{0,40}at least once'
+forbid writing-legends-not-standalone "$COWRITE"/references/writing.md \
+  'legends?[^.]{0,30}stands? alone|(figure|table)[^.]{0,25}legends?[^.]{0,80}(must|should)[[:space:]]+(re)?define|(^|[[:space:]])(never|do not|don'\''t|no|avoid|forbid|ban)[[:space:]]+[^.]{0,20}abbreviations?[^.]{0,30}legends?|(figure|table)[^.]{0,25}legends?[^.]{0,30}(may not|cannot|can'\''t|must not|should not|never)[[:space:]]+(re)?use[^.]{0,40}abbreviations?'
 require writing-rules-use "$COWRITE"/SKILL.md 'references/writing\.md\)?.{0,12}outlines?' \
   'departure from the writing rules' 'each abbreviation.{0,60}defined' 'results section.{0,30}figure' \
   'panel and table.{0,40}cited' 'methods outcome.{0,40}(without|lacking|with no) a? ?result'
 owned writing-rules-owner "$COWRITE"/references/writing.md '(each|every) main figure.{0,40}one results section'
+owned writing-abbreviation-owner "$COWRITE"/references/writing.md \
+  'abstract[^.]{0,30}stands? alone|legends?[^.]{0,40}(may|can) (re)?use[^.]{0,50}abbreviations?[^.]{0,40}main[- ]text|legends?[^.]{0,40}(may|can) (re)?use[^.]{0,30}main[- ]text[^.]{0,30}abbreviations?'
 require revise-skill "$REVISE"/SKILL.md 'name: revise-manuscript' 'description:' \
   'user confirm.{0,40}(submitted|submission)' 'marked copy.{0,40}blocked' \
   '(word for word|verbatim|exactly as written)' \
