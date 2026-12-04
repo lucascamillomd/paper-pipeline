@@ -220,6 +220,27 @@ class ConsistencyMutations(unittest.TestCase):
         )
         self.assert_rejected_by("schematic-skill")
 
+    def test_schematic_lead_object_size_removal(self):
+        self.remove_phrase(
+            "skills/nature-schematic/references/style.md",
+            r"is\s+at\s+least\s+15\s+mm\s+on\s+its\s+long\s+side",
+        )
+        self.assert_rejected_by("schematic-composition")
+
+    def test_schematic_composition_waiver_removal(self):
+        self.remove_phrase(
+            "skills/nature-schematic/references/reviewer.md",
+            r",\s+and\s+a\s+note\s+in\s+the\s+brief\s+does\s+not\s+excuse\s+one",
+        )
+        self.assert_rejected_by("schematic-reviewers")
+
+    def test_schematic_closing_edit_rule_removal(self):
+        self.remove_phrase(
+            "skills/nature-schematic/SKILL.md",
+            r",\s+and\s+keep\s+or\s+discard\s+it\s+by\s+the\s+Compare\s+rule",
+        )
+        self.assert_rejected_by("schematic-composition-steps")
+
     def test_schematic_example_copying_ban_removal(self):
         self.remove_phrase("skills/nature-schematic/SKILL.md", r",\s+never\s+their\s+artwork")
         self.assert_rejected_by("schematic-skill")

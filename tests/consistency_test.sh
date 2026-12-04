@@ -435,7 +435,7 @@ require cowrite-routing SKILL.md 'manuscript.{0,80}cowrite-manuscript'
 require cowrite-scaffold references/bootstrap.md 'manuscript/.{0,80}cowrite-manuscript'
 require schematic-skill "$SCHEMATIC"/SKILL.md 'name: nature-schematic' 'description:' \
   'no image-generation model' 'drawn in code' 'before drawing, write `brief\.md`' \
-  'place in the source' 'three options' 'three pickers' 'five rounds' 'a critic gets' 'a judge gets' \
+  'place in the source' 'entities it runs from and acts on' 'three options' 'three pickers' 'up to five' 'a critic gets' 'a judge gets' \
   'blocker.{0,40}delivery a draft' 'text.*still text' 'references/figures\.md.*owns' \
   'view the six .{0,60}examples.{0,60} before drawing' 'assets/examples/' \
   'give the examples to every reviewer' 'never their artwork'
@@ -443,8 +443,22 @@ require schematic-shape-source "$SCHEMATIC"/SKILL.md 'shape.{0,40}conveys a scie
   'source and the feature' 'cannot verify.{0,60}generic symbol'
 owned schematic-shape-source-owner "$SCHEMATIC"/SKILL.md 'conveys a scientific detail'
 require schematic-reviewers "$SCHEMATIC"/references/reviewer.md 'picker' 'critic' 'judge' \
-  'before reading the brief' 'blocker needs evidence' 'settled' 'style record.{0,60}examples'
-require schematic-style "$SCHEMATIC"/references/style.md 'no smaller than 5 pt' 'flat bar'
+  'before reading the brief' 'blocker needs evidence' 'settled' 'style record.{0,60}examples' \
+  'object sheet' 'composition failure' 'brief does not excuse' 'never a key row' \
+  'count against a render' 'smaller than an object off the main path' \
+  'long or crossing connectors'
+require schematic-style "$SCHEMATIC"/references/style.md 'never under 5 pt' 'flat bar'
+# Composition: a lead object with a size floor, real objects, and content cut before sizes.
+require schematic-composition "$SCHEMATIC"/references/style.md 'lead object' 'at least 15 mm' \
+  'at least 6 mm' 'one structure carries' \
+  'no stock pictogram' 'invented data'
+owned schematic-composition-owner "$SCHEMATIC"/references/style.md 'at least 15 mm'
+require schematic-composition-steps "$SCHEMATIC"/SKILL.md 'the lead object' \
+  'cell its figure gives' 'cut content.{0,40}never the sizes' \
+  'objects\..{0,200}alone on one sheet' 'no two look alike' \
+  'removing or redrawing before adding' 'in the examples at the same print scale' \
+  'keep or discard it by the compare rule' \
+  'width and height in mm'
 for file in SKILL.md references/style.md references/reviewer.md; do
   forbid "schematic-no-image-generation: $file" "$SCHEMATIC/$file" \
     'imagegen|image_gen|gpt-image|OPENAI_API_KEY|vtracer'

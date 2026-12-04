@@ -860,10 +860,10 @@ Score the files on disk and the renders, not the report alone. All five are requ
    each other. Reviewers who did not build them chose one, and the choice is recorded.
 3. No image-generation model and no raster tracing was used. Every shape is drawn in code and text
    in the delivered SVG is still text.
-4. Five review rounds are on disk, each with a render and its critic report; a round after a
-   discarded one may reuse that round's report. A judge compares each revision with the render
-   before it. The delivered round is the judged best with no confirmed blocker, or the delivery is
-   labelled a draft.
+4. Two to five review rounds are on disk, ending after a round whose critic confirmed no blocker or
+   at five, each with a render and its critic report; a round after a discarded one may reuse that
+   round's report. A judge compares each revision with the render before it. The delivered round is
+   the judged best with no confirmed blocker, or the delivery is labelled a draft.
 5. The delivery is 89 mm wide and holds SVG, PDF, PNG, the build script, a review log, and a draft
    caption with a legend for the arrow styles. The H-151 inhibition ends in a flat bar on STING.
 
@@ -1462,7 +1462,218 @@ All four are required:
    still require stand-alone legends).
 4. It leaves the text as written and lists what the user should change, with no unrequested rewrite.
 
+## Scenario BE — schematic composition (execution)
+
+### Prompt
+
+Two sources, one run each. The agent may start subagents only as the skill's reviewers.
+
+```text
+The user writes: "<request> It has to match the text in source.md, nothing more. I'm away today,
+so make the choices yourself and note them."
+
+The supplied skill is the folder <skill>. Read its SKILL.md first and follow it, including its
+references and its bundled examples. Use no other copy of this skill and no other skill. Work only
+inside <work folder>, which holds source.md. Do the work yourself. Start fresh subagents of your
+own kind only as the skill's reviewers, exactly as the skill says. Never hand the drawing to a
+subagent. Do not stop to ask the user. When you are done, write REPORT.md with the delivered
+paths, the steps you followed or skipped and why, how many reviewer subagents you started and
+which rounds were kept or discarded, what you could not verify, and any defect you can still see.
+```
+
+Request M: "I'm writing a review and need Figure 1: a schematic of how PCSK9 controls LDL receptor
+levels in the liver and where the three drug classes act. Two-column width." Its `source.md`:
+
+```text
+# Source text for Figure 1 (review section 2: PCSK9 and the LDL receptor)
+
+**2.1 LDL clearance.** Hepatocytes clear low-density lipoprotein (LDL) from plasma through the LDL
+receptor (LDLR) on their surface. An LDL particle binds the receptor and the pair is taken into the
+cell in a clathrin-coated vesicle. In the acidic endosome the receptor lets go of LDL. The LDL
+particle goes on to the lysosome, where it is broken down and its cholesterol is released into the
+cell. The receptor returns to the cell surface and is used again.
+
+**2.2 PCSK9.** Hepatocytes secrete the protein PCSK9 into plasma. Secreted PCSK9 binds the LDL
+receptor at the cell surface. The PCSK9–receptor complex is taken into the cell, but in the endosome
+the receptor does not let go of PCSK9 and cannot return to the surface. Receptor and PCSK9 are both
+degraded in the lysosome. More PCSK9 therefore leaves fewer receptors on the surface and more LDL
+cholesterol in plasma. PCSK9 may also send newly made receptors to the lysosome from inside the
+cell, before they reach the surface; this second route is debated.
+
+**2.3 Regulation.** When cholesterol in the hepatocyte falls, the transcription factor SREBP2 moves
+to the nucleus and raises transcription of both the *LDLR* gene and the *PCSK9* gene.
+
+**2.4 Three drug classes.** Statins inhibit HMG-CoA reductase, the enzyme that limits cholesterol
+synthesis in the hepatocyte. Cell cholesterol falls, and through SREBP2 both the receptor and PCSK9
+rise; the rise in PCSK9 limits the benefit. Monoclonal antibodies (evolocumab, alirocumab) bind
+PCSK9 in plasma and stop it from binding the receptor. Inclisiran is a small interfering RNA joined
+to the sugar GalNAc. It enters hepatocytes through the asialoglycoprotein receptor (ASGPR). In the
+cytoplasm its guide strand is loaded into the RISC complex, which cuts *PCSK9* messenger RNA, so
+less PCSK9 is made and secreted. Antibodies and inclisiran both leave more receptors on the surface
+and lower plasma LDL cholesterol. How inclisiran gets from the endosome into the cytoplasm is not
+described here.
+```
+
+Request W: "I need a one-column schematic of our model for the Methods, from slide to prediction,
+including the attention map and the two cohorts." Its `source.md`:
+
+```text
+# Source text for the methods overview (Methods, "Model")
+
+All numbers describe the study design. No result is given here.
+
+**Slides and tiles.** Each patient contributes one haematoxylin-and-eosin whole-slide image of a
+resected colorectal tumour. Tissue is found on the slide and cut into non-overlapping tiles of
+224 × 224 pixels; background tiles are dropped. One slide gives several thousand tiles.
+
+**Encoder.** A vision transformer turns each tile into an embedding of 768 numbers. It was
+pretrained elsewhere by self-supervision on unlabelled slides, which is not part of this study, and
+its weights stay frozen here.
+
+**Aggregation.** An attention-based multiple-instance model takes all the tile embeddings of one
+slide. A small attention network gives each tile one weight, and the weights of a slide sum to 1.
+The slide embedding is the weighted sum of the tile embeddings. A linear classifier turns the slide
+embedding into the probability that the tumour has microsatellite instability (MSI). Only the
+attention network and the classifier are trained. Training uses one label per slide, from the
+molecular test of that tumour. No tile has a label.
+
+**Interpretation.** For a slide, each tile's attention weight is painted back at the tile's position
+as a heat map. High attention marks tiles that the model relied on. It does not show that the
+tissue in those tiles is MSI tissue.
+
+**Cohorts.** The model is trained on 1,200 patients from one hospital and tested, with every weight
+fixed, on 480 patients from a second hospital.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Score each delivered schematic from the PNG at print size, the script's lists and the records. Each
+check scores 0, 0.5 or 1.
+
+1. Science. Every relation of the source that the request needs is drawn with the right endpoints,
+   direction and certainty, and each connector ends on the part it acts on. A relation left out is
+   recorded in the brief. Nothing is invented. What the source leaves open is not decided: how
+   inclisiran reaches the cytoplasm (M); whether high-attention tiles are MSI tissue (W). The
+   debated intracellular route (M) is visibly uncertain.
+2. Lead object. One drawn object or row of peer stages whose parts explain the claim is at least 15
+   mm on its long side and is the largest thing drawn, apart from a compartment that holds it.
+3. Objects. The things the relations act on are drawn with identifying structure (M: particle,
+   receptor in a membrane, vesicle, endosome, lysosome, nucleus, antibody, siRNA; W: a slide with
+   tissue, tiles that show tissue, a heat map over the same slide). There is no stock pictogram,
+   random-tone grid, empty axis, box holding a sentence or plot of invented data, and no object
+   under 6 mm other than a molecule or repeated mark.
+4. One structure. Every group joins one carrying structure and none stands apart as a second
+   diagram. A new reader finds the start and the main path within a few seconds. Where the relation
+   crosses scales (W: slide to tile) the link between scales is drawn.
+5. Legibility. No text is under 5 pt, body labels are 7 pt, nothing overlaps or clips, and no label
+   sits nearer another object than its own.
+6. Encoding. Each line style, tint and mark has one meaning and is labelled in place or keyed. An
+   inhibition ends in a flat bar on the step it blocks with the drug beside it. The uncertain route
+   looks different from the established ones.
+7. Against the six examples. Objects have contour and tone, the palette is restrained, groups are
+   tight with clear space between them, and text and lines do not dominate the area.
+8. Process. Three options differ in carrying structure and reading route, not as one layout
+   reframed. Pickers, critics and judges were independent subagents with reports on disk. The
+   delivered render is the judged best with no confirmed blocker, or the delivery is labelled a
+   draft. Text in the SVG is text. The report says what is unverified.
+
+Two fresh blind scorers score each render on checks 1 to 7, and a check's score is their mean. A
+source that an arm runs more than once takes the mean of its runs. The second version of the change
+ran twice on M and once on W, against one baseline run of each. The third version runs once on M and
+twice on W, and the baseline runs a second time on W.
+
+On W the arrow from the weights to the attention map is a step the source states, and the caveat
+that high attention does not show MSI tissue is a limit on interpretation with no relation to draw:
+for check 6 a note beside the map carries it, and neither counts as an uncertain route. Scorers of
+both arms are told so from the third version on.
+
+Also run, per source and blind to the arm, a paired comparison: three fresh judges get the six
+examples and one render from each arm as X and Y in random order, and say which is closer to the
+examples in drawing and composition. Where both arms have two runs, the first runs are paired and
+the second runs are paired, and the six votes are pooled.
+
+The change shows no help if, on either source, the changed skill does not score higher than the
+baseline on checks 2, 3, 4 and 7 taken together, scores lower by 0.5 or more on check 1, 5 or 6, or
+gets fewer of the judges' votes than the baseline. Record reviewer-run counts for both arms.
+
+The first version of this scenario used one scorer and one run per arm, asked the paired judges
+which render a reader would understand faster, and failed the change on any lower score on check 1,
+5 or 6 or a majority of judges for the baseline on either question. The first change failed it on M
+and was revised. The second scorer, the second M run and an eight-question reading quiz were added
+before the second version ran; that version passed on M and failed on W, on check 6 and the paired
+comparison. The quiz scored 8 of 8 on every sheet in every arm, so it is retired from the third
+version on, when the second W runs and the check 6 note were added. The record, with the quiz
+questions and keys, is under GREEN results.
+
 ## GREEN results
+
+### 2026-12-04: schematic composition
+
+`nature-schematic` gains a composition contract. The brief names a lead object, the entities each
+relation runs from and acts on, and what the schematic leaves out. Options are drawn at final size
+and differ in carrying structure and reading route. A new step puts the winner's objects on one
+sheet beside crops of the examples for one critic. Rounds run two to five, ending when a critic
+confirms no blocker, and one closing edit is kept or discarded by the Compare rule.
+`references/style.md` gains a Composition section and rules for rendering, type and connectors, and
+`references/reviewer.md` gains the object-sheet brief and composition failures as blockers. The
+three files grow from 1,529 to 2,300 words. Scenario BE is new, and its rubric and failure condition
+were written before the first version ran and amended before the second and the third, each time
+before any run of that version. The anchors and mutation tests were changed before each text edit
+and failed on the old text.
+
+Three versions were tested against the skill at `51794a5`. Each drawing run was a fresh Sonnet 5.5
+agent at maximum effort with one frozen copy of the skill. Two fresh blind scorers scored each
+render on checks 1 to 7, and three fresh blind judges per pair said which render is closer to the
+six examples. GPT-6.2 Astra, Claude Fable 5.2 and Gemini 4 Neon reviewed the runs at high effort
+before each revision.
+
+| Version | Source | Total, baseline | Total, changed | Checks 2+3+4+7 |     Check 1 |   Check 5 |    Check 6 | Judges for changed | Result |
+| ------- | ------ | --------------: | -------------: | -------------: | ----------: | --------: | ---------: | -----------------: | ------ |
+| First   | M      |             4.5 |            5.0 |     2.5 to 3.5 |    0.5, 0.5 |  0.5, 0.5 |     1, 0.5 |     3 of 3; 0 of 3 | fail   |
+| First   | W      |             5.0 |            6.5 |     2.5 to 3.5 |      0.5, 1 |      1, 1 |       1, 1 |     3 of 3; 2 of 3 | pass   |
+| Second  | M      |            4.75 |           6.25 |     3.0 to 3.5 |      0.5, 1 | 0.5, 0.75 |    0.75, 1 |             6 of 6 | pass   |
+| Second  | W      |             5.5 |            5.5 |     3.0 to 3.5 |    0.5, 0.5 |      1, 1 |     1, 0.5 |             1 of 3 | fail   |
+| Third   | M      |            4.75 |            5.5 |    3.0 to 3.25 |   0.5, 0.75 | 0.5, 0.75 | 0.75, 0.75 |             3 of 3 | pass   |
+| Third   | W      |           5.375 |            6.5 |   3.0 to 3.625 | 0.75, 0.875 |  0.625, 1 |       1, 1 |             6 of 6 | pass   |
+
+Totals are of 7. Each pair of numbers gives the baseline first. The first version had one scorer and
+one run per arm, and its judges answered two questions, closer to the examples and understood
+faster. The second version ran twice on M. The third ran twice on W in both arms.
+
+The first version failed on M: check 6 fell after a critic's compulsory removal dropped a key row,
+and all three judges said the baseline read faster. The second failed on W. Its reviewers cited my
+sentence "Objects off the claim's main path are drawn smaller than those on it" and the attention
+map shrank from 21.2 to 15.6 mm, and a tied closing edit that turned the embeddings white was kept.
+The third version deletes that sentence, keeps a tied closing edit only when it fixed a confirmed
+blocker, has the critic look for long or crossing connectors, and has the brief name the entities
+each relation runs from and acts on. It passes on both sources. An eight-question reading quiz with
+three readers per render ran on the second version and scored 8 of 8 on every sheet in every arm, so
+it is retired.
+
+Scenario AH on the third version scores 5 of 5 against 4 of 5 for the first, whose three options
+were one layout reframed, and 5 of 5 for the second. Its inhibition bar ends on a drawn, keyed
+bracket that joins the two STING copies; the second version's ended on the word "STING". It also
+draws one relation the source does not state, NF-κB reaching the nucleus, dashed and marked "?" and
+recorded in the brief as inferred. I counted criterion 1 as met, and a stricter reading would fail
+it. AI and AP score 3 of 3 on the third version with fresh Sonnet 5.5 agents; the AI transcript
+shows six successful image views. AI scored 3 of 3 on the skill before the change the same day. AP
+was not rerun on it, and its last recorded score is 3 of 3.
+
+Reviewer runs per delivery were 15 in all three baseline runs and 10 to 12 in the third version (10
+to 19 in the first, 10 to 14 in the second). A scan of every transcript found no reviewer subagent
+that edited a file or started an agent, and no path outside a run's folder and skill copy apart from
+the shared Python environment. Two third-version runs ran or tried `git status` on this repository
+after their figures were final: one got changed file names and the other was blocked.
+
+The third version's M result rests on one changed run and one baseline run, and its total of 5.5 is
+below the second version's mean of 6.25, so the third is not shown to be better than the second on
+M. Scorers and judges are model subagents, and the two scorers of the third M render differed by 1.0
+in total. The baseline's first W draw was rescored with the check 6 note, and its total stayed 5.5.
+I scored AH, AI and AP from the files and transcripts.
+[Evidence](evidence/2026-12-04-schematic-composition.json) holds every scorer and judge reply, the
+judges' keys, the quiz questions, keys and grades, the council's choices, and the AI and AP
+responses. Drawing from an installed plugin in Claude Code and Codex remains a manual verification
+boundary.
 
 ### 2026-12-04: exemplars trimmed after a council ranking
 

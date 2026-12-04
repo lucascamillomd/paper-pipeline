@@ -146,11 +146,11 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 
 **`nature-schematic`**
 
-- [Style record](skills/nature-schematic/references/style.md) — palette, typography, line weights
-  and connectors
-- [Reviewer briefs](skills/nature-schematic/references/reviewer.md) — picker, critic and judge
-  review prompts
-- [Schematic examples](skills/nature-schematic/assets/examples/) — 5 bundled published Nature
+- [Style record](skills/nature-schematic/references/style.md) — composition, palette, typography,
+  line weights and connectors
+- [Reviewer briefs](skills/nature-schematic/references/reviewer.md) — object sheet, picker, critic
+  and judge review prompts
+- [Schematic examples](skills/nature-schematic/assets/examples/) — 6 bundled published Nature
   schematics
 
 **`cowrite-manuscript` and `revise-manuscript`**
@@ -183,5 +183,5 @@ files.
 
 </details>
 
-The five published Nature schematics included as style examples for `nature-schematic` remain their
+The six published Nature schematics included as style examples for `nature-schematic` remain their
 publishers' copyright.
