@@ -437,7 +437,7 @@ require schematic-skill "$SCHEMATIC"/SKILL.md 'name: nature-schematic' 'descript
   'no image-generation model' 'drawn in code' 'before drawing, write `brief\.md`' \
   'place in the source' 'three options' 'three pickers' 'five rounds' 'a critic gets' 'a judge gets' \
   'blocker.{0,40}delivery a draft' 'text.*still text' 'references/figures\.md.*owns' \
-  'view the seven .{0,60}examples.{0,60} before drawing' 'assets/examples/' \
+  'view the six .{0,60}examples.{0,60} before drawing' 'assets/examples/' \
   'give the examples to every reviewer' 'never their artwork'
 require schematic-shape-source "$SCHEMATIC"/SKILL.md 'shape.{0,40}conveys a scientific detail' \
   'source and the feature' 'cannot verify.{0,60}generic symbol'

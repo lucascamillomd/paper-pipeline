@@ -35,7 +35,7 @@ suggest a table. If the user is unavailable, make their choices and record why i
 
 ## Drawing
 
-View the seven [bundled examples](assets/examples/) before drawing, with any examples or assets the
+View the six [bundled examples](assets/examples/) before drawing, with any examples or assets the
 user supplies. Where the two differ, follow the user's. Take style from the style record and the
 examples, never their artwork.
 

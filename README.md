@@ -141,7 +141,7 @@ Each skill bundles its own reference guides and visual examples. Open any file d
   leakage prevention and independent scientific critique
 - [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication contracts,
   source data, schematics, editable exports and QA
-- [Figure exemplars](skills/research-repo/assets/figure-exemplars/) — 21 bundled multi-panel
+- [Figure exemplars](skills/research-repo/assets/figure-exemplars/) — 15 bundled multi-panel
   reference figures
 
 **`nature-schematic`**

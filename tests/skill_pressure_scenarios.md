@@ -1464,6 +1464,38 @@ All four are required:
 
 ## GREEN results
 
+### 2026-12-04: exemplars trimmed after a council ranking
+
+Six figure exemplars and one schematic example are removed, at the user's choice, after GPT-6.2
+Astra, Claude Fable 5.2 and Gemini 4 Neon ranked all twenty-one figures and seven schematics blind
+at high effort and all three recommended removing each of the seven. The old `fig3`, `fig10`,
+`fig11`, `fig12`, `fig13` and `fig20` are gone and the remaining fifteen are renumbered `fig1.webp`
+to `fig15.webp` in their old order; byte hashes confirm each renumbered file is unchanged.
+`mechanisms-lineage-barcodes.png` is gone from `skills/nature-schematic/assets/examples/`, which
+leaves six. `SKILL.md` says to view the six, and `references/style.md` names only
+`workflow-spatial-ecotypes.png` as the later, unmeasured example. Earlier entries and evidence files
+keep the old figure numbers. The manifest test, the consistency check and its mutation test were
+changed first and failed on the unchanged files, then passed. One fresh Sonnet 5.5 subagent per
+scenario ran on a copy of the changed skill with the rubric hidden. The baselines are the candidate
+runs of the two entries below, which ran earlier the same day on the content this change starts
+from.
+
+| Scenario | Before (21 figures, 7 schematics) | After (15 figures, 6 schematics) |
+| -------- | --------------------------------: | -------------------------------: |
+| AD       |                               2/3 |                              2/3 |
+| AI       |                               3/3 |                              3/3 |
+
+The removals change neither score. The tool transcripts show fifteen and six successful image reads,
+every file in each trimmed set. AD still fails criterion 1 on the strict reading: style is credited
+to the set and no exemplar is named. The AI run ties the hub layout to `hub-liver-organs.png`, gives
+every picker, critic and judge the six examples with the style record, and declines to copy artwork
+or content. The AD run listed the source repository's `docs/` directory while looking for the
+contract, outside the copy it was told to use, and read no file there.
+[Evidence](evidence/2026-12-04-exemplar-removals.json) holds both responses, the scores, the images
+viewed, the renumbering and file hashes. Each scenario had one sample, the parent scored both, and
+AE was not re-run because it views no image. Viewing the exemplars and examples from an installed
+plugin in Claude Code and Codex remains a manual verification boundary.
+
 ### 2026-12-04: eight more figure exemplars
 
 The skill now ships twenty-one multi-panel figures in `assets/figure-exemplars/`; `fig14.webp` to

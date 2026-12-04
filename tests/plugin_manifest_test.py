@@ -57,7 +57,7 @@ class PluginManifests(unittest.TestCase):
             self.assertIn(f"references/{reference}", skill)
         # Host rendering of the PNGs is a manual check.
         examples = sorted((directory / "assets" / "examples").glob("*.png"))
-        self.assertEqual(len(examples), 7)
+        self.assertEqual(len(examples), 6)
         for example in examples:
             self.assertEqual(example.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
@@ -89,7 +89,7 @@ class PluginManifests(unittest.TestCase):
     def test_figure_exemplars_ship_with_the_skill(self):
         directory = SOURCE / "skills" / SKILL / "assets" / "figure-exemplars"
         names = sorted(path.name for path in directory.glob("*.webp"))
-        self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 22)))
+        self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 16)))
         for name in names:
             # Check WebP signatures; image decoding and host rendering are verified separately.
             header = (directory / name).read_bytes()[:12]

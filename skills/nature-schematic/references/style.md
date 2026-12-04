@@ -5,9 +5,9 @@ Measured from six schematics published in Nature in 2025 and 2026, five of which
 for `process-nanogel.png`. Type and line sizes hold at either column width. Note task-specific
 changes in the figure brief, not here.
 
-Two more published schematics there, `mechanisms-lineage-barcodes.png` and
-`workflow-spatial-ecotypes.png`, were added later as examples of drawing and composition and were
-not measured. Where their type or lettering differs from this record, the record holds.
+One more published schematic there, `workflow-spatial-ecotypes.png`, was added later as an example
+of drawing and composition and was not measured. Where its type or lettering differs from this
+record, the record holds.
 
 ## Colour
 

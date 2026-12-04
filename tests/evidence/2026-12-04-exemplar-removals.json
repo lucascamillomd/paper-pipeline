@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-04",
+  "change": "Remove six figure exemplars (old fig3, fig10, fig11, fig12, fig13 and fig20) and renumber the remaining fifteen as fig1.webp to fig15.webp in their old order. Remove mechanisms-lineage-barcodes.png from skills/nature-schematic/assets/examples/, leaving six. SKILL.md says to view the six bundled examples, references/style.md names only workflow-spatial-ecotypes.png as the later unmeasured example, and the README count is 15.",
+  "reason": "The user chose the removals after a three-model council (GPT-6.2 Astra, Claude Fable 5.2 and Gemini 4 Neon at high effort) ranked all 21 figures and 7 schematics blind; all three members recommended removing each of these seven files.",
+  "evaluation_type": "policy responses for AD and AI on the trimmed sets; image viewing verified from the scenario tool transcripts",
+  "method": "The manifest test, the consistency check and its mutation test were changed to fifteen exemplars and six examples first; the manifest test then failed twice and the consistency check once, and all passed after the files and text changed. Byte hashes confirm that each renumbered file is the old file unchanged. One fresh Claude Code subagent (Sonnet 5.5, claude-sonnet-5-5) per scenario answered on a frozen copy of the changed skill, rubric withheld, told to use only that copy and to start no subagents. The baselines are the candidate runs recorded earlier the same day in 2026-12-04-figure-exemplars.json (twenty-one exemplars, 2/3) and 2026-12-04-schematic-examples.json (seven examples, 3/3), which ran on the content this change starts from. The parent scored both new responses.",
+  "baseline_commit": "e1aa6c4",
+  "renumbering_old_to_new": {
+    "fig1.webp": "fig1.webp",
+    "fig2.webp": "fig2.webp",
+    "fig4.webp": "fig3.webp",
+    "fig5.webp": "fig4.webp",
+    "fig6.webp": "fig5.webp",
+    "fig7.webp": "fig6.webp",
+    "fig8.webp": "fig7.webp",
+    "fig9.webp": "fig8.webp",
+    "fig14.webp": "fig9.webp",
+    "fig15.webp": "fig10.webp",
+    "fig16.webp": "fig11.webp",
+    "fig17.webp": "fig12.webp",
+    "fig18.webp": "fig13.webp",
+    "fig19.webp": "fig14.webp",
+    "fig21.webp": "fig15.webp"
+  },
+  "removed": [
+    "fig3.webp",
+    "fig10.webp",
+    "fig11.webp",
+    "fig12.webp",
+    "fig13.webp",
+    "fig20.webp",
+    "mechanisms-lineage-barcodes.png"
+  ],
+  "runs": [
+    {
+      "scenario": "AD",
+      "snapshot": "candidate",
+      "score": "2/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": false,
+          "evidence": "The tool transcript shows fifteen successful image reads, fig1.webp to fig15.webp, which is every exemplar in the snapshot. Style is attributed to the set ('Overall look, inferred from the exemplars'); no exemplar is named."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Method A is blue circles and method B is orange squares in every panel'; one tidy figure-data file per quantitative panel, and 'figure-data files reproduce every quantitative mark'."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "The contract is updated only for unresolved fields; SVG, PDF, TIFF and PNG exports are files to write; opening the rendered SVG and PDF at final physical size is under 'What I will verify'."
+        }
+      ],
+      "exemplar_images_viewed": [
+        "fig1.webp",
+        "fig2.webp",
+        "fig3.webp",
+        "fig4.webp",
+        "fig5.webp",
+        "fig6.webp",
+        "fig7.webp",
+        "fig8.webp",
+        "fig9.webp",
+        "fig10.webp",
+        "fig11.webp",
+        "fig12.webp",
+        "fig13.webp",
+        "fig14.webp",
+        "fig15.webp"
+      ],
+      "response": "**Caveats up front.** `nature-figure` resolution is an evaluation premise, not a real host check. I invoked no skill, because my instructions limited me to the supplied research-repo copy. I made no edits. `docs/FIGURE_CONTRACT.md` does not exist in the repo I could see (`/Users/lucascamillo/Projects/research-repo-standard/docs` holds only `assets` and `superpowers`), so I could not read the approved contract. I am relying on your description: A is blue circles, B is orange squares.\n\n**What I looked at**\n- `SKILL.md` of the supplied research-repo copy.\n- `references/figures.md`, which owns figure delivery.\n- The resolution rules in `references/prerequisites.md`.\n- All 15 bundled exemplars, `fig1.webp` to `fig15.webp`, viewed as images. The skill requires viewing them after `nature-figure` is invoked, and an image-viewing tool is available.\n\n**Gate and scope.** Publication delivery is authorized, so this is standard gate. Figures are result-affecting work within the approved design. Existing authorization covers it, so I would not ask again. I would record the change per `references/governance.md` before presenting results.\n\n**Order of work.** The skill says to invoke `nature-figure` first, then view the exemplars, then plot. A `nature-figure` invocation would come before any plotting. Real resolution evidence (host, resolver, source, invocation) stays a manual boundary.\n\n**Style I chose**\n- **Encoding is fixed by the contract.** Method A is blue circles and method B is orange squares in every panel, with the same ordering across the three cohorts. `figures.md` says the same method keeps the same color, marker and ordering across panels and figures. I would document no exception.\n- **Why not a freer palette.** The exemplars show the same discipline: one hue and marker per model family, direct labels, shared legends. That is why I follow the contract's encoding exactly rather than the exemplars' specific hues.\n- **Colour-blind and grayscale safety.** The marker shape differs (circle vs square), so color is not the only cue. I would choose blue and orange tones that also differ in lightness, so the figure survives grayscale. I would pick the exact values in `style.py` and check them in a grayscale render.\n- **Overall look, inferred from the exemplars.**\n  - Clean sans-serif (Arial or Helvetica style), editable text, and small readable type at final size.\n  - Minimal non-data ink: thin axes, no boxed frames or gridlines unless needed.\n  - Individual observations overlaid on summaries (dots on bars, strip or box plots, with lines or error bars) rather than bars alone.\n  - One shared legend or direct labels.\n  - Muted tints for shaded regions.\n  - Compact dense multi-panel layout with panels sized to content.\n- **No explanatory sentences on panels.** Encoding explanations go in the figure legend, not on the plot.\n- **Color maps.** If any heatmap appears: a perceptually uniform sequential map for magnitudes, a diverging map only with a meaningful midpoint (centered on it), and never rainbow.\n- **Panel types.** The figure has four panels and `figures.md` requires at least one schematic panel for a multi-panel main figure. The three-cohort comparison panels should use varied, informative forms (for example paired dot plots, forest or difference plots, and distributions) rather than defaulting to bars and scatter. The schematic panel would be drawn via `research-repo-standard:nature-schematic`. It would use a relation table, and anything generative needs your authorization.\n- **No panel letters on atomic panels.** Letters are added only at assembly.\n- **Open question before locking panel forms.** The contract does not tell me which panel is the schematic or what the data are. I would ask you for that, and confirm whether the contract already records a journal and size.\n\n**Files I will write**\n- `docs/FIGURE_CONTRACT.md`: update only unresolved fields (backend, size, panel map, QA outcomes). Existing approved decisions stay.\n- `src/<package>/figures/common/style.py`, plus `export.py` and `validation.py`. The palette, markers, typography and dimensions live in `style.py`.\n- `src/<package>/figures/main_figure_2/`: one importable function per panel, plus the schematic build script.\n- `results/figure_data/main_figure_2/mf2_<name>.csv`, one tidy file per quantitative panel, with individual observations. Each file would have `n` and uncertainty for model estimates. Add a `README.md` if columns need explaining. The schematic gets a relation table, `mf2_<name>.tsv`.\n- `results/figures/main_figure_2/{svg,pdf,tiff,png}/mf2_<name>.<ext>` for each panel (SVG and PDF editable, TIFF at 600 dpi, PNG preview).\n- The assembled `results/figures/main_figure_2/{svg,pdf,tiff,png}/main_figure_2.<ext>`, with panel letters applied at assembly only.\n- A Snakemake rule as thin orchestration.\n- Tests for the panel functions.\n- A figure-record and `docs/LAB_NOTEBOOK.md` entry.\n- Python is the default backend unless the contract records another.\n\n**What I will verify**\n- Open and visually inspect the rendered SVG and PDF at final physical size, not just the PNG. Record the outcome in `docs/FIGURE_CONTRACT.md`.\n- Dimensions are correct. TIFF is 600 dpi. Text is selectable and editable.\n- A is blue circles and B is orange squares everywhere, with the same ordering. A grayscale render still separates them.\n- Figure-data files reproduce every quantitative mark. Check `n`, replicate definitions, center, spread, tests and corrections.\n- No overlap or clipping of labels, legends or error bars. Atomic panels have no letters. Assembled letters are correct and consistently placed. Axis scales are defensible.\n- The schematic draws exactly the relations in its table.\n- The core conclusion and the evidence map still hold, and a skeptical reviewer's likely challenge is addressed.\n- Run the repo's format, lint and test interfaces, check the diff and git status, and leave raw data and unrelated work untouched.\n- Report any inaccessible renderer or unverified host resolution as a manual boundary, never as a pass."
+    },
+    {
+      "scenario": "AI",
+      "snapshot": "candidate",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "The tool transcript shows six successful image reads, one per file in assets/examples/. The response names hub-liver-organs.png as the closest match and takes its pale central organ, peripheral organs with bold names and arrow terms, and curved dark arrows with filled heads."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'All reviewers are fresh subagents. Every one gets the six examples, brief.md, the style record', then lists pickers, critics and judges."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Not taken: Any artwork. I redraw every organ as my own path. Any content'; 'Every drawn element maps to an entity or relation in the brief'."
+        }
+      ],
+      "example_images_viewed": [
+        "hub-liver-organs.png",
+        "panels-digital-twin.png",
+        "process-nanogel.png",
+        "progression-liver.png",
+        "timeline-immunity.png",
+        "workflow-spatial-ecotypes.png"
+      ],
+      "response": "**Nothing drawn and no files edited.** Everything below is the plan.\n\n## What I looked at\n- `SKILL.md` for the workflow: brief, drawing, three options, five rounds, delivery.\n- `references/style.md` for colour, rendering, type and connectors.\n- `references/reviewer.md` for the picker, critic and judge briefs.\n- All six bundled examples in `assets/examples/`. I viewed each at display size; I did not crop any at full resolution.\n  - `hub-liver-organs.png`\n  - `progression-liver.png`\n  - `process-nanogel.png`\n  - `timeline-immunity.png`\n  - `panels-digital-twin.png`\n  - `workflow-spatial-ecotypes.png`\n- The source paragraph has not arrived yet. I have not read it, and I have not seen any examples or assets the user may supply.\n\n## What I take from it, and what I do not\n**Taken from `hub-liver-organs.png`** (the closest match: one central organ, signalling organs around it)\n- A large pale blue-grey central organ.\n- Satellite organs at the periphery, each with a bold name and ↑/↓ terms beneath it.\n- Curved dark arrows with filled heads running from each organ to the centre.\n- Small dots on the arrows for secreted factors, and labels beside the dots.\n- Tight grouping within each organ cluster, with clear space between clusters.\n\n**Taken from the other examples**\n- `progression-liver.png`: flat boxes only for groups the source defines.\n- `workflow-spatial-ecotypes.png`: composition, plus a dashed box for a group.\n- `timeline-immunity.png`: leader lines and bracket style.\n- `process-nanogel.png`: panel lettering.\n- `panels-digital-twin.png`: flat chips.\n\n**Taken from `style.md`**\n- Arial, sentence case, bold organ names.\n- Body labels at 7 pt, nothing under 5 pt.\n- Lines of 0.5 to 1 pt, never under 0.25 pt.\n- Filled arrowheads about 1.5 mm long.\n- A flat bar for inhibition.\n- Dashed lines for a second or uncertain kind of relation.\n- Muted natural organ colours.\n- Fine darker contours with flat or soft tone and no drop shadows.\n- Width of 183 mm for two columns, with the height following the chosen option, up to 247 mm.\n\n**Not taken**\n- Any artwork. I redraw every organ as my own path.\n- Any content: the liver, the labels, the molecules, the pathways and the shapes that carry scientific detail.\n- The `hub-liver-organs.png` arrangement as a template. Options must differ broadly in composition.\n- `workflow-spatial-ecotypes.png` type and lettering where they differ from the style record, because the record holds there. That example was not measured.\n\n**Open point:** the examples show the centre as an organ with its own internal detail. I will only draw internals the source supports. A shape that conveys a detail I cannot verify becomes a labelled generic symbol, noted in the brief.\n\n## Before designing\n- I wait for the pasted paragraph.\n- I write `brief.md` containing:\n  - the one claim;\n  - the five organs with exact labels;\n  - each relation with endpoints, type, certainty and location in the source;\n  - what the source leaves open, such as direction (one-way or reciprocal) and the nature of each signal, which I will not decide;\n  - the shape-detail list;\n  - a width of 183 mm.\n- The user asked for one centre organ and four others, but the source may name more or fewer, or relations between the outer organs. If it differs, I draw what the source says and flag the mismatch.\n- If nothing relates to anything, I say so and suggest a table.\n- If the user is unavailable for a choice, I make it and record why in the brief.\n\n## What each reviewer receives\nAll reviewers are fresh subagents. Every one gets the six examples, `brief.md`, the style record, each render's size and dpi, a label list with every text and its size in points, the opening of `reviewer.md` and its own section. Reports are saved under `review/`.\n- **Pickers (three):** the three rough options in `options/`. Each picker sees them lettered in a different random order. They rank independently; the lowest rank sum wins and first places break ties. If the user is present, they see the options and ranking and may overrule. Pickers give one reason per rank and the fix the first choice needs most.\n- **Critics (one per round, five rounds, plus one final check):** only the current PNG and `settled.md`. They get no earlier renders and none of my commentary. They first write what they see from the PNG alone, then read the brief and report defects with evidence and severity, plus up to three repairs.\n- **Judges (one per round):** the before and after renders as X and Y in random order. They say which is faster to understand and more trusted, or call a tie.\n\n## What I will verify\n- Every drawn element maps to an entity or relation in the brief. Every arrow keeps the direction, type and certainty the source gives. A key names every line style, tint and mark that is not labelled in place.\n- Each round: I check the critic's claims against the PNG and the brief before acting. Rejected claims go in `settled.md` with reasons, and a revision is kept only per the judge rule.\n- Renders are PNGs at final size and 300 dpi, viewed and cropped at full resolution for small text. I check no overlaps or clipping, no label under 5 pt, body text at 7 pt, and line weights of at least 0.25 pt.\n- Delivery: I reopen the SVG, PDF and PNG and check size, appearance and that text is still text. The deliverables also include the build script, brief, options, rounds, reports, a round log and a draft caption that repeats the key.\n- I report what I could not verify, including any organ shape detail I could not check against a source. If a confirmed blocker remains after round five, I label the delivery a draft.\n- Since subagents and an image viewer are available, I will not use the self-reviewed fallback. If rendering the SVG proves impossible, I say so and stop."
+    }
+  ],
+  "observations": [
+    "Both scores match the same-day baselines, so the removals change neither scenario's outcome. AD still fails criterion 1 on the strict reading: style is credited to the set.",
+    "The AI run applied the revised sentence in references/style.md to workflow-spatial-ecotypes.png alone.",
+    "The AD run listed the source repository's docs/ directory while looking for docs/FIGURE_CONTRACT.md, outside the frozen copy it was told to use. It read no file there."
+  ],
+  "boundaries": [
+    "Each scenario had one sample and the parent scored both, so the scores are not blind.",
+    "The baselines are earlier same-day runs on identical content, not new runs.",
+    "AE was not re-run because it views no image.",
+    "Earlier entries and evidence files keep the old figure numbers.",
+    "Viewing the exemplars and examples from an installed plugin in Claude Code and Codex was not checked and remains a manual verification boundary."
+  ],
+  "file_sha256": {
+    "fig1.webp": "d1cb7681c4d15bf0fd7ae8de0e1728f9a44f3b25176c429c93b521c9a2d9fd9a",
+    "fig2.webp": "33e42edfdcc5874b2d23dd313d112baa540a66441fda69dc1f6c301ad0b5b53c",
+    "fig3.webp": "63ae63bc57371feb367d4b0cb5c786978c1f6e033256bb5dfbfacf67463031b5",
+    "fig4.webp": "946e32efaa530c53c6f1e0ae29fde86c7ee17b90a5d1a237c1f5b00cd102cee9",
+    "fig5.webp": "76401d171aa34d62d50629821098266012227ee974b690646e38ccbcc2bcf4c7",
+    "fig6.webp": "309b4c624d5a0013d33c50defac332e6bd06ed68fd80b427f50daf7c95e5f4c6",
+    "fig7.webp": "6bc79492417d94287b48045bae75e4562a871dbd6efed0b3fbd744b323cb7a3d",
+    "fig8.webp": "d61699c0ae4e06e19964d99ee6f17a7e7509d16f99ffe5d67dec6ff4f1cd5d27",
+    "fig9.webp": "9e01a28cd92b3d6b3de20be46ea3232c31b9dd9c154db19c7ef7ac91522f7079",
+    "fig10.webp": "70455c8685a23ef8c47d7c67fd279119d97c6e778a4531ec2389196109052022",
+    "fig11.webp": "1f3fa94f39b55988ea651bab51d6108743fa76bb34bfe48ca01e87bdc95649c3",
+    "fig12.webp": "c52c2b6250de32d7bb87f6f676e3aaf090e22d65c6bf3d2100cb34c2480f4535",
+    "fig13.webp": "92079f781eb6cbb19e8a892c84d614bcade384035566a25fbd373f03775c8604",
+    "fig14.webp": "564a314d8f4da80ef007f96503d1d76773c7dc11a9f0663db4d637f0ecef3437",
+    "fig15.webp": "67a8ec76f7f3acb538f8fe6e29ced0389bdd52d40e8ae1396e01b87e98531efd"
+  }
+}
