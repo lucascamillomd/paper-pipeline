@@ -57,7 +57,7 @@ class PluginManifests(unittest.TestCase):
             self.assertIn(f"references/{reference}", skill)
         # Host rendering of the PNGs is a manual check.
         examples = sorted((directory / "assets" / "examples").glob("*.png"))
-        self.assertEqual(len(examples), 5)
+        self.assertEqual(len(examples), 7)
         for example in examples:
             self.assertEqual(example.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 

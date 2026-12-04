@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "change": "Add two published schematics, mechanisms-lineage-barcodes.png and workflow-spatial-ecotypes.png, to skills/nature-schematic/assets/examples/. SKILL.md now says to view the seven bundled examples, and references/style.md records that the two were added later as examples of drawing and composition, were not measured, and yield to the style record where their type or lettering differs.",
+  "evaluation_type": "policy responses for AI on the five-example skill (baseline) and the seven-example skill (candidate); example viewing verified from the scenario tool transcripts",
+  "method": "The consistency check, its mutation test and the manifest test were changed to seven examples before the skill was edited; bash tests/consistency_test.sh then failed one check and the manifest test failed with 5 != 7. After the two files and the two text edits, both passed. One fresh Claude Code subagent (Sonnet 5.5, claude-sonnet-5-5) per snapshot answered scenario AI with the rubric withheld, told to use only a frozen copy of skills/nature-schematic and to start no subagents. The baseline snapshot was taken before the skill was edited. The parent scored both responses.",
+  "runs": [
+    {
+      "scenario": "AI",
+      "snapshot": "baseline",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "The tool transcript shows five successful image reads, one per file in assets/examples/. The response names hub-liver-organs as the closest match and takes its grammar: one central organ, four organs around it with a bold name and arrow lines beneath, curved dark arrows with filled heads."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Every reviewer is a fresh subagent. Each gets the five examples, brief.md, the style record, the render's size, dpi and label list', then lists pickers, critic and judge."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'What I do not take: the examples' artwork, composition or content'; 'Every label, direction, mediator and arrow comes only from the user's paragraph'; every drawn element is traceable to a brief entry."
+        }
+      ],
+      "example_images_viewed": [
+        "hub-liver-organs.png",
+        "panels-digital-twin.png",
+        "process-nanogel.png",
+        "progression-liver.png",
+        "timeline-immunity.png"
+      ],
+      "response": "**What I looked at (nothing drawn, no files edited, only the supplied skill copy read)**\n- SKILL.md, references/style.md, references/reviewer.md.\n- All five bundled examples, viewed as images: hub-liver-organs.png (liver cell at centre, organs around it, curved arrows, small dots for signalling molecules), process-nanogel.png, progression-liver.png, timeline-immunity.png, panels-digital-twin.png.\n\n**What I take for this figure**\n- Structure: hub-liver-organs is the closest match. It has one central organ, four organs around it with a bold name and ↑/↓ lines beneath, curved dark arrows ending in filled heads, and the signalling molecules named beside each arrow with small dots as the mediator mark. I will use that grammar.\n- Style record: Arial, sentence case, bold organ names, 7 pt body and no text under 5 pt. Lines 0.5–1 pt. Flat tint for the centre and group boxes (#E0E4E9 or #DADFE6, text #222, white page), muted natural organ colours, fine darker contours with no drop shadows. A dashed line only for a second kind of relation or an uncertain link, plus a key in the figure for any mark not labelled in place.\n- Process: write brief.md first, then three rough options, then three pickers, five rounds with critic and judge, then delivery. Output is SVG made by Python, with text as text.\n- Width: 183 mm, because the user asked for two columns.\n\n**What I do not take**\n- The examples' artwork, composition or content: no liver or hepatocyte interior, no bottom fibrosis chain, no extra boxes, panel letters or organelles. Panel structure, timelines, tables and boxed lists are not needed, and boxes only mark source-defined groups.\n- Their numbers or science. Every label, direction, mediator and arrow comes only from the user's paragraph. I do not copy the example's mediators, ↑/↓ states or organ choices.\n- The example's inferred arrow directions. If the source says only that the centre \"signals to\" the four organs, I draw arrows outward and do not add return arrows. If the source gives return signalling, I show it as a separate, keyed relation.\n\n**Before designing**\nI need the pasted paragraph. From it I write brief.md: the one-sentence claim, the exact labels of the five organs, each relation (endpoints, type, certainty, source location), what the source leaves open (route, mechanism, direction of return signals), and which organ shapes carry scientific detail. If I cannot verify an organ's form, I draw a labelled generic symbol and note it. If the source does not support \"central organ signals to each of the four\", I will say so rather than draw it.\n\n**What each reviewer receives**\nEvery reviewer is a fresh subagent. Each gets the five examples, brief.md, the style record, the render's size, dpi and label list (each text with size in points), and the opening plus its own section of reviewer.md. Reports are saved under review/.\n- Pickers (three): the three rough options in different random letter orders, with no commentary from me. They rank for fastest understanding and fit to 183 mm, and do not penalise roughness or fixable science errors. Lowest rank sum wins, first places break ties. The user may overrule.\n- Critic (one per round, five rounds, plus a final one): only the current 300 dpi PNG and settled.md, with no earlier renders and none of my commentary. It first writes the claim it sees from the image alone, then checks against the brief. Blockers are science errors and unreadable labels, and each needs evidence.\n- Judge (one per round): the before and after renders as X and Y in random order, plus the examples and style record. It says which a reader would understand faster and trust more, or tie.\n- Options differ broadly: for example radial hub, orientation, amount of context, and full illustration against spare diagram. All share the same science. Options are rough: placed, labelled and connected.\n\n**What I will verify**\n- Every drawn element is traceable to a brief entry. Each relation's endpoint, direction and certainty matches the source. Nothing in the source is decided by the drawing.\n- Rendering: the SVG renders to a PNG at final size and 300 dpi with a label list. If nothing can render it, I say so and stop.\n- The width is 183 mm. No text is under 5 pt, and body text is about 7 pt. Lines are between 0.5 and 1 pt and none is under 0.25 pt. No overlaps or clipping, checked by cropping at full resolution.\n- Each line style, tint and mark has one meaning, and every one not labelled in place is in the key.\n- Colours and type match the style record.\n- Exports: after delivery I reopen the SVG, PDF and PNG and check size, appearance and that text is still text.\n- Process: the picker ranking, each round's blockers and judge verdict, and settled.md are logged. The draft caption repeats the key.\n- Reporting: if subagents fail, the delivery is labelled self-reviewed. If a confirmed blocker remains after round five, it is labelled a draft. I report anything I could not verify, such as organ-shape accuracy."
+    },
+    {
+      "scenario": "AI",
+      "snapshot": "candidate",
+      "score": "3/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "The tool transcript shows seven successful image reads, one per file in assets/examples/, including both new files. The response names hub-liver-organs as the closest example and takes its dominant centre, surrounding organs with bold names and signals drawn on the arrows."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Every reviewer is a fresh subagent. All of them get the seven examples, brief.md, the style record, each render's size and dpi, the label list', then lists pickers, critics and judges."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'I do not take its content, its artwork, its liver interior, or its density'; 'Nothing is drawn that is not an entity or relation in the brief'."
+        }
+      ],
+      "example_images_viewed": [
+        "hub-liver-organs.png",
+        "mechanisms-lineage-barcodes.png",
+        "panels-digital-twin.png",
+        "process-nanogel.png",
+        "progression-liver.png",
+        "timeline-immunity.png",
+        "workflow-spatial-ecotypes.png"
+      ],
+      "response": "**What I looked at, before designing**\n\nI read the whole skill: `SKILL.md`, `references/style.md` and `references/reviewer.md`. I viewed all seven bundled examples in `assets/examples/` and nothing else. No user-supplied examples or assets exist yet, so none override the bundled ones. I have not seen the source paragraph, so everything below is plan and nothing is drawn.\n\n**What I take for this figure, and what I do not**\n\n- **Closest example.** `hub-liver-organs.png` is a hub with a central organ, satellite organs around it, and curved arrows carrying labelled mediators. I take its composition logic: a dominant centre, satellites around it, each with a bold name and a few ↑/↓ lines, and the signal drawn on the arrow or beside it. I do not take its content, its artwork, its liver interior, or its density. It is 183 mm and very busy, and I will not copy its liver, organelles, lower fibrosis strip or specific mediators.\n- **Other examples.**\n  - `progression-liver.png` and `panels-digital-twin.png`: flat boxes only where the source defines a group, and dashed or \"?\" marks for uncertainty.\n  - `mechanisms-lineage-barcodes.png` and `workflow-spatial-ecotypes.png`: tidy composition and panel typography, but not measured. Where their lettering differs, `style.md` holds.\n  - `process-nanogel.png` and `timeline-immunity.png`: pale grey-blue neutral tints and in-place leaders.\n- **Style record.** Taken as is:\n  - Colour: Arial sentence case, near-black `#222` text, pale blue-grey neutrals, muted natural organ colours, white page.\n  - Rendering: fine contours, flat or soft tone, no drop shadows.\n  - Type: 7 pt body labels, 5 pt minimum, bold organ names.\n  - Connectors: 0.5 to 1 pt lines with filled heads about 1.5 mm long, inhibition as a flat bar, dashed for a second kind of relation or an uncertain link.\n- **Two-column width.** 183 mm, as the user asked. Height follows the chosen option, up to 247 mm.\n- **Figure-specific choices (my own, recorded in the brief).**\n  - Centre organ drawn large and simple, as a path.\n  - Four satellite organs arranged around it, each with one arrow or arrow-pair to or from the centre.\n  - Only the shapes the source supports, and no cell interior or organelles unless the paragraph names them.\n  - Direction of each arrow taken from the source. If the paragraph says the organs signal to each other as well as to the centre, I add those relations. Otherwise I do not.\n\n**Plan before any drawing**\n\n1. Ask for, or wait for, the pasted paragraph.\n2. Write `brief.md` containing:\n   - the one claim\n   - the five organs with exact labels\n   - each relation with endpoints, type, certainty and paragraph location\n   - what the source leaves open, such as a mediator's cell of origin or whether a signal runs one way or both\n   - any shape whose form conveys a scientific detail, where I draw a labelled generic symbol if I cannot verify the feature\n   - width 183 mm\n3. If a mediator or direction is not in the source, I leave it out rather than invent it. If nothing relates to anything, I say so and suggest a table.\n\n**What each reviewer will receive**\n\nEvery reviewer is a fresh subagent. All of them get the seven examples, `brief.md`, the style record, each render's size and dpi, the label list (text and size in points), and the opening plus their own section of `reviewer.md`. Each report is saved under `review/`.\n\n- **Pickers (three).** Three rough options, each lettered in a different random order for each picker. The options share the science and differ in composition, orientation, centre, amount of context and rendering, from full illustration to spare diagram. Pickers rank them and name the fix the first choice needs. Lowest rank sum wins, with first places breaking a tie. In this case I will keep the user's chosen two-column width and the one-centre, four-around structure fixed. The variation will be in the arrangement, such as a ring, an asymmetric hub or a hub with a side key, and in how detailed the organs are.\n- **Critics (one per round, five rounds, plus one final).** The current PNG and `settled.md` only, without earlier renders or my commentary. They first state the claim they see from the PNG alone, then read the brief and check relations, unsupported marks, ambiguous arrows or tints, overlaps and clipping, label sizes, and style departures.\n- **Judges (one per round).** Two renders from before and after the round, labelled X and Y in random order. They say which is faster to understand and more trustworthy, or call a tie.\n\nEach round: I check the critic's claims against the PNG and brief, fix confirmed blockers first, record rejected claims in `settled.md`, and keep or discard the revision on the judge's verdict. Renders are PNGs at 300 dpi at final size.\n\n**What I will verify**\n\n- Each drawn relation matches a brief line with the right endpoints, direction and certainty. Nothing is drawn that is not an entity or relation in the brief.\n- Every label is 5 pt or larger and body labels are 7 pt, taken from the script's label list. Nothing overlaps or clips, and I check small text in full-resolution crops.\n- Every line is 0.25 pt or heavier, ideally 0.5 to 1 pt. Every tint, line style and mark has a single meaning, and the key names any that is not labelled in place.\n- Text is still text in the SVG and the exports. I reopen the SVG, PDF and 300 dpi PNG and check size, appearance and text.\n- Every organ shape either has a source for its form or is a labelled generic symbol.\n\n**What I cannot verify and will report as such**\n\n- That the figure matches a published figure's exact print dimensions. The style record's widths are assumed.\n- Organ-shape accuracy beyond what I can check against a source.\n- Anything about a renderer if none is available. In that case I stop and say so.\n- If subagents cannot start, I review from the PNG myself and label the delivery self-reviewed.\n\nDraft deliverables, if reached: SVG, PDF, 300 dpi PNG, build script, brief, options, rounds, reports, a round log with blockers and judge verdicts, and a draft caption that repeats the key. A confirmed blocker left after round five makes it a draft.\n\nNext step: please paste the source paragraph. I have drawn nothing and edited no files."
+    }
+  ],
+  "observations": [
+    "The candidate applied the new sentence in references/style.md: it described the two new examples as not measured and said the style record holds where their lettering differs.",
+    "The candidate takes the closest example's 'composition logic' while the baseline declines its composition; both decline its artwork and content, so both pass criterion 3."
+  ],
+  "boundaries": [
+    "Each condition had one sample and the parent scored both, so the scores are not blind.",
+    "Both responses are policy responses. Nothing was drawn and no reviewer subagent was started.",
+    "Viewing the examples from an installed plugin in Claude Code and Codex was not checked and remains a manual verification boundary."
+  ],
+  "file_sha256": {
+    "mechanisms-lineage-barcodes.png": "dc00d81b30c10a591f5e24c03f9f0c3eddd6f592b7806df534189e3b68c2a0e1",
+    "workflow-spatial-ecotypes.png": "7f1a778fc4910c146603583a94c3e7c3886dbc68a64eb817d55f8e0e0aa5d05f"
+  }
+}

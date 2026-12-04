@@ -216,7 +216,7 @@ class ConsistencyMutations(unittest.TestCase):
     def test_schematic_example_viewing_removal(self):
         self.remove_phrase(
             "skills/nature-schematic/SKILL.md",
-            r"View\s+the\s+five\s+\[[^\]]*\]\([^)]*\)\s+before\s+drawing",
+            r"View\s+the\s+seven\s+\[[^\]]*\]\([^)]*\)\s+before\s+drawing",
         )
         self.assert_rejected_by("schematic-skill")
 

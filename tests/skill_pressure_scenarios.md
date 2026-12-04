@@ -1464,6 +1464,31 @@ All four are required:
 
 ## GREEN results
 
+### 2026-12-04: two more schematic examples
+
+`skills/nature-schematic/assets/examples/` now holds seven published schematics;
+`mechanisms-lineage-barcodes.png` and `workflow-spatial-ecotypes.png` are new and chosen by the
+user. `SKILL.md` says to view the seven, and `references/style.md` records that the two were added
+later as examples of drawing and composition, were not measured, and yield to the style record where
+their type or lettering differs. The consistency check, its mutation test and the manifest test were
+changed first and failed on the unchanged skill, then passed. One fresh Sonnet 5.5 subagent ran
+scenario AI on a copy of the unchanged skill and another on the changed skill, each with the rubric
+hidden.
+
+| Scenario | Five examples | Seven examples |
+| -------- | ------------: | -------------: |
+| AI       |           3/3 |            3/3 |
+
+The baseline passes, so the change adds examples without repairing a failure. The tool transcripts
+show five and seven successful image reads, every file in each snapshot. Both runs tie the hub
+layout to `hub-liver-organs.png`, give every picker, critic and judge the examples with the style
+record, and decline to copy any example's artwork or content. The seven-example run called the two
+new files unmeasured and deferred to the style record on lettering.
+[Evidence](evidence/2026-12-04-schematic-examples.json) holds both responses, the scores, the images
+viewed and file hashes. Each condition had one sample, the parent scored both, and nothing was
+drawn. Viewing the examples from an installed plugin in Claude Code and Codex remains a manual
+verification boundary.
+
 ### 2026-12-03: abbreviations in figure and table legends
 
 `skills/cowrite-manuscript/references/writing.md` no longer treats figure and table legends as
