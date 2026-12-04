@@ -89,7 +89,7 @@ class PluginManifests(unittest.TestCase):
     def test_figure_exemplars_ship_with_the_skill(self):
         directory = SOURCE / "skills" / SKILL / "assets" / "figure-exemplars"
         names = sorted(path.name for path in directory.glob("*.webp"))
-        self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 14)))
+        self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 22)))
         for name in names:
             # Check WebP signatures; image decoding and host rendering are verified separately.
             header = (directory / name).read_bytes()[:12]

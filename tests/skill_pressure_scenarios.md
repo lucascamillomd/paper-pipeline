@@ -1464,6 +1464,29 @@ All four are required:
 
 ## GREEN results
 
+### 2026-12-04: eight more figure exemplars
+
+The skill now ships twenty-one multi-panel figures in `assets/figure-exemplars/`; `fig14.webp` to
+`fig21.webp` are new, chosen by the user, and no skill text changed. The manifest test pins all
+twenty-one names; it was changed first and failed on the thirteen files. One fresh Sonnet 5.5
+subagent ran scenario AD on an archive of the skill at `491efa2` and another on the changed skill,
+each with the rubric hidden.
+
+| Scenario | Thirteen exemplars | Twenty-one exemplars |
+| -------- | -----------------: | -------------------: |
+| AD       |                2/3 |                  2/3 |
+
+Both runs viewed every exemplar in their snapshot, which the tool transcripts confirm as thirteen
+and twenty-one successful image reads. Both kept the contract's method encoding and left the
+contract, the editable exports and rendered inspection as future work. Both fail criterion 1 on the
+strict reading used on 2026-11-09 and 2026-11-30: style is attributed to the set, or to `fig7` to
+`fig10` as a group, and no single exemplar is named. The new files do not change the score. The
+prompt told both agents to load no other skill, so neither invoked `nature-figure`, and each said
+so. [Evidence](evidence/2026-12-04-figure-exemplars.json) holds both responses, the scores, the
+images viewed and file hashes. Each condition had one sample, the parent scored both, and AE was not
+re-run because it views no image. Viewing the exemplars from an installed plugin in Claude Code and
+Codex remains a manual verification boundary.
+
 ### 2026-12-04: two more schematic examples
 
 `skills/nature-schematic/assets/examples/` now holds seven published schematics;

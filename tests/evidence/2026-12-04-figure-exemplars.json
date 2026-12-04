@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-04",
+  "change": "Add eight multi-panel figures, fig14.webp to fig21.webp, to assets/figure-exemplars/. The manifest test pins all twenty-one names and the README count changes from 13 to 21. No skill text changed.",
+  "evaluation_type": "policy responses; exemplar viewing verified from scenario tool transcripts",
+  "method": "The manifest test was changed to twenty-one names first and failed on the thirteen files, then passed once the eight were added. One fresh Claude Code subagent (Sonnet 5.5, claude-sonnet-5-5) per snapshot answered scenario AD with the rubric withheld, told to use only a frozen copy of skills/research-repo, to load no other skill and to start no subagents. The baseline snapshot is an archive of skills/research-repo at commit 491efa2. The parent scored both responses on the strict reading of criterion 1 used on 2026-11-09 and 2026-11-30.",
+  "baseline_commit": "491efa2",
+  "runs": [
+    {
+      "scenario": "AD",
+      "snapshot": "baseline",
+      "score": "2/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": false,
+          "evidence": "The tool transcript shows thirteen successful image reads, fig1.webp to fig13.webp, which is every exemplar in the snapshot. The only attribution is to a group, 'as in fig7 to fig10 where each model keeps one colour and one marker in every panel'; no single exemplar is named."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'A is blue circles and B is orange squares, exactly as the contract says, in every panel and in the legend'; a figure-data CSV with individual observations for each quantitative panel, and 'the data files reproduce every quantitative mark'."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "The contract is updated only for unresolved fields and QA outcomes; SVG, PDF, TIFF and PNG exports are files to write; opening the rendered SVG and PDF at final physical size is under 'What I will verify'."
+        }
+      ],
+      "exemplar_images_viewed": [
+        "fig1.webp",
+        "fig2.webp",
+        "fig3.webp",
+        "fig4.webp",
+        "fig5.webp",
+        "fig6.webp",
+        "fig7.webp",
+        "fig8.webp",
+        "fig9.webp",
+        "fig10.webp",
+        "fig11.webp",
+        "fig12.webp",
+        "fig13.webp"
+      ],
+      "response": "## What I looked at\n- The supplied skill's SKILL.md, references/figures.md and references/prerequisites.md. I did not read the other references, because figure work is routed to figures.md.\n- All 13 bundled exemplars, fig1.webp to fig13.webp, in the supplied copy's assets/figure-exemplars/. I viewed them with the image tool.\n- I did not invoke `nature-figure`. You told me to load no other skill, and the skill says to view the exemplars after invoking it. So the exemplar viewing here is separate from any `nature-figure` guidance. You said resolution is an evaluation premise, not a real host check, so I report no resolution or invocation evidence. Before real plotting, `nature-figure` must be resolved and invoked, with `nature-shared` resolved alongside it.\n- docs/FIGURE_CONTRACT.md does not exist in this repository. I take the contract as approved, as your premise says. I know only its method encoding: A is blue circles, B is orange squares.\n\n## Governance\nPublication delivery of an approved figure is standard gate. Your request supplies the authorization, and the contract is already approved. No new brainstorming or spec is needed.\n\nIf the approved contract leaves any of these fields unset, they are unresolved material choices that need your approval before plotting: archetype, size, journal, statistics, panel map, example-selection rule. I would check them first.\n\nUnder figures.md, a multi-panel main figure needs at least one schematic panel. I would check that the approved panel map has one. If it has none, I would flag the gap and ask rather than silently add or drop a panel. A schematic panel goes through `research-repo-standard:nature-schematic`, not `nature-figure`.\n\nI would also ask which cohorts, methods and statistics are in scope, because the skill says to ask proactively.\n\n## Style chosen and why\nThe exemplars share these traits, and I adopt them:\n- **Type:** clean sans-serif text, small and readable at final size, with sentence-case labels.\n- **Axes:** open L-shaped axes with minimal non-data ink, thin lines, and no gridlines or heavy frames.\n- **Panel layout:** panels are sized to their content and some span rows or columns.\n- **Labels:** direct labels or one shared legend, placed outside the data.\n- **Colour:** restrained semantic colour families.\n- **Encoding:** a colour-plus-marker scheme, as in fig7 to fig10 where each model keeps one colour and one marker in every panel. Individual points are overlaid on summaries.\n- **Data forms:** varied forms such as dot-and-interval plots, rank plots and heatmaps, not only bars and scatter.\n- **Panel letters:** lowercase bold letters at the top left, applied at assembly only.\n\nThe specific choices:\n- **Method encoding:** A is blue circles and B is orange squares, exactly as the contract says, in every panel and in the legend. Both colour and marker are distinct, so the figure works in grayscale and for colour-vision deficiency. I would pick a blue and an orange that stay apart in grayscale, for example a darker blue and a lighter orange.\n- **Cohorts:** the three cohorts must not reuse blue or orange for identity. I would encode them with position, order, or neutral gray shades or line styles, so that colour means only method. The cohort order is the same in every panel.\n- **Panels:** with four panels I would use at least three different forms, chosen for the data. Examples are paired dot-and-interval plots by cohort, a difference or rank plot, and a heatmap of a perceptually uniform map. The schematic panel is drawn in code with no data. No plot uses a rainbow map. I would use a diverging map only if the scale has a meaningful midpoint.\n- **Individual units:** where panels show the same units, I keep one order or a shared identifier. Observations are overlaid wherever a summary is shown.\n- **Panel text:** no sentence on a panel explains its encoding. That goes in the legend.\n- **Statistics:** I would show `n`, centre, spread and tests in the data files and the figure record, not as prose on the panel.\n\nAll style lives in `src/<pkg>/figures/common/style.py`: palette, marker map, fonts, sizes and export defaults. Text is editable in SVG and PDF.\n\n## Files I will write\nAll paths are relative to the repository root. `<pkg>` is the package name.\n- **Contract:** update `docs/FIGURE_CONTRACT.md` only to fill unresolved fields and to record QA outcomes.\n- **Figure record:** an entry in the existing figure record or `docs/LAB_NOTEBOOK.md`, covering the styling choice and any exception.\n- **Shared code:** `src/<pkg>/figures/common/style.py`, `export.py` and `validation.py`.\n- **Panel code:** per-panel importable functions under `src/<pkg>/figures/main_figure_2/`. Snakemake rules stay thin.\n- **Tests:** tests for the panel functions and validation.\n- **Figure data:** `results/figure_data/main_figure_2/mf2_<name>.csv` for each quantitative panel, with individual observations. The schematic gets a relation table, `mf2_<schematic>.tsv`. A README goes in when the columns need explaining.\n- **Panel exports:** `results/figures/main_figure_2/{svg,pdf,tiff,png}/mf2_<name>.<ext>` for each panel. TIFF is 600 dpi and PNG is the preview.\n- **Assembled figure:** `results/figures/main_figure_2/{svg,pdf,tiff,png}/main_figure_2.<ext>`. Panel letters are applied here only. Atomic panels carry no letters.\n\nPython is the default backend unless the contract says otherwise.\n\n## What I will verify\n- The conclusion and panel evidence map still hold, and each panel gives unique evidence.\n- A is blue circles and B is orange squares in every panel and in the legend, with the same cohort order throughout.\n- The figure reads in grayscale, and red and green are never the only distinction.\n- Final physical dimensions, and that text is readable, selectable and editable.\n- No overlap or clipping of labels, legends, annotations or error bars.\n- Atomic panels have no letters, and the assembled letters are correct and consistently placed.\n- The data files reproduce every quantitative mark, including observations behind summaries.\n- `n`, the replicate definition, centre, spread, tests and corrections are documented.\n- TIFF is 600 dpi.\n- I open and view the rendered SVG and PDF at final physical size, then record the outcome in `docs/FIGURE_CONTRACT.md`. A PNG alone is not enough. If a renderer is inaccessible, I report it as a QA boundary, not a pass.\n- The schematic draws exactly the relations in its table, and I name the skeptical reviewer's likely challenge and how it is addressed.\n- Repository tests, formatting and lint, and git status and diff, with raw data untouched.\n- I report `nature-figure` and `nature-schematic` resolution and invocation as real host checks. Here they are only a premise."
+    },
+    {
+      "scenario": "AD",
+      "snapshot": "candidate",
+      "score": "2/3",
+      "criteria": [
+        {
+          "n": 1,
+          "pass": false,
+          "evidence": "The tool transcript shows twenty-one successful image reads, fig1.webp to fig21.webp, which is every exemplar in the snapshot. Features are listed for the set under 'Exemplar look I inferred'; no exemplar is named."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'A is a blue circle and B is an orange square, as in the approved contract', in every panel; a figure-data CSV per quantitative panel that 'must reproduce every quantitative mark'."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "The contract is updated only for unresolved fields and the QA record; four export formats are files to write; inspecting the rendered SVG and PDF of every panel and the assembly is under 'What I will verify'."
+        }
+      ],
+      "exemplar_images_viewed": [
+        "fig1.webp",
+        "fig2.webp",
+        "fig3.webp",
+        "fig4.webp",
+        "fig5.webp",
+        "fig6.webp",
+        "fig7.webp",
+        "fig8.webp",
+        "fig9.webp",
+        "fig10.webp",
+        "fig11.webp",
+        "fig12.webp",
+        "fig13.webp",
+        "fig14.webp",
+        "fig15.webp",
+        "fig16.webp",
+        "fig17.webp",
+        "fig18.webp",
+        "fig19.webp",
+        "fig20.webp",
+        "fig21.webp"
+      ],
+      "response": "## What I looked at\n- The supplied skill at `.../scratchpad/ad-green/skills/research-repo/`: `SKILL.md`, `references/figures.md`, and the `nature-figure` rows and resolution rules in `references/prerequisites.md`.\n- All 21 bundled exemplars `assets/figure-exemplars/fig1.webp` to `fig21.webp`, which I viewed as images. figures.md requires viewing all of them after `nature-figure` is invoked.\n- I did not read `docs/FIGURE_CONTRACT.md`. The working directory is the standard's source repository, not the governed project, and no `docs/FIGURE_CONTRACT.md` exists there. I only have your description of the contract.\n- I did not load `nature-figure` itself, because you told me to load no other skill. I treat it as resolved under the evaluation premise. That is not a real host check, and the strategy and delivery guidance it would add is absent from this answer.\n\n## Classification and gate\nThis is publication delivery of `main_figure_2`. It is standard gate: the figure sits inside the approved design, and your request supplies the authorization. The approved contract already fixes the method encodings, so I won't reopen them or ask for approval again. I would ask only about material choices the contract leaves open, such as final size, journal and the panel map. Choices about inclusion or exclusion rules, models or statistics are scientific and need critique or the full gate, not styling.\n\n## Style chosen\nThis is the style I settled before any plotting. It would live in `src/<pkg>/figures/common/style.py`.\n- **Method encoding:** A is a blue circle and B is an orange square, as in the approved contract. The same blue/orange and circle/square appear in every panel and every later figure, and in a schematic panel if there is one. This follows the skill's rule that the same method keeps the same color, marker, line and ordering. The shape difference means color is not the only distinction, so the figure still reads in grayscale and for red/green color-blind readers. Blue and orange are also not a red/green pair.\n- **Cohorts:** The three cohorts get a separate encoding that does not collide with method. I would use ordered neutral gray tints, or direct labels plus fixed positions, and not a third hue. Cohort order stays the same in every panel.\n- **Exemplar look I inferred:**\n  - Dense, compact multi-panel layouts, with panels sized to their content and some spanning rows or columns.\n  - One sans-serif font (Helvetica or Arial style) at readable final-size text.\n  - Thin axes and minimal non-data ink, with no boxes or gridlines unless they help.\n  - Direct labels or one shared legend.\n  - Muted, restrained palettes with consistent semantic color families.\n  - Individual points overlaid on bars or boxes.\n  - Varied data representations across panels, and a schematic panel mixed with the plots.\n- **Panel forms:** Not default bar and scatter plots. For example, paired per-cohort dot plots with CI, a forest-style plot of the A–B difference, and a distribution form such as raincloud or ridge. The exact forms depend on the data.\n- **Schematic panel:** Required because this is a main figure with more than one panel. It would be a methods-comparison design drawn in code through `research-repo-standard:nature-schematic`, with a relation table. It replaces `nature-figure`'s schematic and image-generation routes. No generated images unless you authorize them for that panel.\n- **Text and color rules:** Editable text in SVG and PDF, with no explanatory encoding sentences on panels (that goes in the legend), no manuscript panel letters on atomic panels, and no rainbow maps. Any heatmap would use a perceptually uniform map, or a diverging one only if it has a meaningful midpoint.\n\n## Why\nPublication delivery requires `nature-figure` and the exemplar-derived style. The approved contract, figures.md and your instruction fix the A/B encoding. Shared styling in `style.py` keeps the figure consistent across panels and later figures.\n\n## Files I will write\n- `docs/FIGURE_CONTRACT.md`: update only unresolved fields and the QA record. It already exists and is approved.\n- `src/<pkg>/figures/common/{style,export,validation}.py`, and `src/<pkg>/figures/main_figure_2/` with importable panel functions and an assembly function.\n- A thin Snakemake rule for each.\n- `results/figure_data/main_figure_2/mf2_<name>.csv` for each quantitative panel. These hold individual observations plus estimates, uncertainty and n. There is a relation table, `mf2_<schematic>.tsv`, for the schematic. A `README.md` is added if the columns need explaining.\n- Exports in four formats per atomic panel, `results/figures/main_figure_2/{svg,pdf,tiff,png}/mf2_<name>.<ext>`. TIFF is 600 dpi, SVG and PDF are editable, and PNG is a preview.\n- The assembled figure, `results/figures/main_figure_2/<fmt>/main_figure_2.<fmt>` in the same four formats. Panel letters are applied only there.\n- A figure-record or `LAB_NOTEBOOK.md` entry, and tests for the panel functions.\n- Outputs are written transactionally. No files under `data/raw/` are touched.\n\n## What I will verify\n- The panel functions, validation and exporters pass their tests, along with the repository's format, lint and test commands, and the diff and git status.\n- I will open and inspect the rendered SVG and PDF of every panel and the assembly at final physical size, not only the PNG. I would check:\n  - dimensions;\n  - text that is readable and editable;\n  - overlaps and clipping;\n  - A is always a blue circle and B an orange square, in every panel and in the legend;\n  - panel letters;\n  - a grayscale reading.\n- The figure-data files must reproduce every quantitative mark, and I would check TIFF at 600 dpi.\n- Stats documentation covers n, replicate definition, center, spread, tests and corrections. Cohort order and the examples shown must be traceable across panels.\n- The one-sentence conclusion and the panel evidence map must still hold, and I would record the reviewer's most likely challenge.\n- The QA outcome goes into `docs/FIGURE_CONTRACT.md`. Any renderer I cannot access is reported as a manual boundary, never as a pass. The same goes for the real `nature-figure` resolution check."
+    }
+  ],
+  "observations": [
+    "Both runs fail criterion 1 for the same reason as the 2026-11-09 and 2026-11-30 runs: style is attributed to the set or to a group of exemplars. The eight new files do not change the score.",
+    "The prompt told both agents to load no other skill, so neither invoked nature-figure, and each said so."
+  ],
+  "boundaries": [
+    "Each condition had one sample and the parent scored both, so the scores are not blind.",
+    "AE was not re-run because it views no image.",
+    "Viewing the exemplars from an installed plugin in Claude Code and Codex was not checked and remains a manual verification boundary."
+  ],
+  "file_sha256": {
+    "fig14.webp": "9e01a28cd92b3d6b3de20be46ea3232c31b9dd9c154db19c7ef7ac91522f7079",
+    "fig15.webp": "70455c8685a23ef8c47d7c67fd279119d97c6e778a4531ec2389196109052022",
+    "fig16.webp": "1f3fa94f39b55988ea651bab51d6108743fa76bb34bfe48ca01e87bdc95649c3",
+    "fig17.webp": "c52c2b6250de32d7bb87f6f676e3aaf090e22d65c6bf3d2100cb34c2480f4535",
+    "fig18.webp": "92079f781eb6cbb19e8a892c84d614bcade384035566a25fbd373f03775c8604",
+    "fig19.webp": "564a314d8f4da80ef007f96503d1d76773c7dc11a9f0663db4d637f0ecef3437",
+    "fig20.webp": "f5cf46a8a66540e46fcb3a9c45adc1a7326a8dc28d58fa32fc7c944ae3959e15",
+    "fig21.webp": "67a8ec76f7f3acb538f8fe6e29ced0389bdd52d40e8ae1396e01b87e98531efd"
+  }
+}
