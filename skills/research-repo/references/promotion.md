@@ -1,0 +1,25 @@
+# Reference: promoting exploratory work
+
+Promotion turns exploring work into strict work, so that a declared output, finding, figure or reply
+may rely on it. SKILL.md's Stage section owns when promotion is needed and who authorizes it. This
+reference owns the steps.
+
+1. **Name it.** Identify the result, its artifacts under `results/exploratory/` and its notebook
+   entries. Promote nothing from memory: a result with no saved command or notebook entry is new
+   strict work.
+2. **Design.** Classify the promoted analysis under SKILL.md's Change classification and complete
+   that gate. Obtain the independent critique of `references/analysis.md` before any new scientific
+   judgment. Record every choice made after inspecting results, with the alternatives tried, as post
+   hoc in `docs/ANALYSIS_PLAN.md` and the notebook. A successful rerun never makes an analysis
+   prespecified.
+3. **Implement.** Move the logic into tested code, with settings owned under
+   `references/configuration.md` and outputs declared in the pipeline. Obtain the simplifier review
+   and rerun the covering checks.
+4. **Regenerate.** Produce the result through the pipeline from a clean checkout in the locked
+   environment. Never copy a file out of `results/exploratory/`.
+5. **Compare.** Compare the regenerated values with the retained exploratory ones. Investigate any
+   difference and record its cause and disposition in the notebook. Until then promotion is
+   incomplete, and no finding, figure or reply uses either value.
+6. **Keep the trail.** Preserve the exploratory artifacts and entries, and record the promotion, its
+   authorization and the comparison in the notebook. A publication figure then follows
+   `references/figures.md`.

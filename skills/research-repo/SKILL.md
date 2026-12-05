@@ -24,6 +24,37 @@ invariants below.
 Ask questions to understand the task better and catch what you might otherwise assume or overlook.
 Ask proactively even if you can proceed without it.
 
+## Stage
+
+Work is **exploring** or **strict**. Intended use determines the stage, and the stage belongs to a
+piece of work, never to the repository.
+
+**Exploring** is a look, experiment or sweep that no declared output, stated finding or manuscript
+relies on. The request authorizes it. It is never a full gate and needs no specification, plan,
+independent critique, simplifier review, pipeline rule, CI job or configuration manifest. Write its
+artifacts under `results/exploratory/<name>/`, label them exploratory, and reuse validated inputs.
+Save the command or runnable script with them. One `docs/LAB_NOTEBOOK.md` entry may cover a coherent
+sweep: record the question, input identifiers, code revision or saved working copy, effective
+settings and applicable seeds, output paths, and what was observed.
+
+**Strict** is all other work, and the gates below apply to it unchanged.
+
+The safety floor applies at both stages. An isolated exploring script may take its settings as
+explicit arguments recorded with the run; existing configuration owners and override guards still
+apply to governed entry points. Exploring work may call shared code. Changing code, defaults or
+inputs consumed by strict work takes the applicable strict gate, even when the immediate output goes
+under `results/exploratory/`.
+
+Calling work exploring never moves it out of a gate its intended use requires. When the intended use
+is unclear, ask; when the user is unavailable, treat the work as strict.
+
+Before a declared output or stated finding relies on an exploratory value, artifact, or choice made
+after inspecting results, promote the work. This includes qualitative conclusions, settings selected
+from a sweep, supplements and reviewer replies, even when no file is copied. Only the user
+authorizes promotion. An explicit request to use a named exploratory result for a stated finding or
+publication figure authorizes promotion for that use. Propose promotion when reliance begins, and
+follow [references/promotion.md](references/promotion.md).
+
 ## Change classification
 
 Classify by scientific meaning, not file type. An inclusion rule inside configuration is still a
@@ -64,8 +95,10 @@ Stop and report a blocker rather than weakening these requirements.
    weakens it. This includes reproducibility, provenance, validation, and covering tests.
 3. **Estimands, inclusion rules, and data contracts change only with authorization.** Record the
    authorized change before presenting results built on it.
-4. **Exploratory never silently becomes confirmatory.** Label analyses. Record post hoc changes and
-   their rationale in `docs/LAB_NOTEBOOK.md` before presenting the result as if it were planned.
+4. **Exploratory never silently becomes confirmatory.** Label exploratory observations whenever
+   shared. Complete promotion before relying on them as findings, and retain their post hoc status
+   afterward. Record post hoc changes and their rationale in `docs/LAB_NOTEBOOK.md` before
+   presenting the result as if it were planned.
 5. **No silent complete-case filtering.** Report missingness before exclusions or imputation.
    Inclusion and exclusion criteria are code, not prose.
 6. **Randomness is declared, never invented.** When randomness is unavoidable, the seed is explicit
@@ -106,6 +139,7 @@ crosses a contract boundary. Required capabilities resolve by exact name through
 | Initial project documentation or README reproduction instructions                               | [bootstrap](references/bootstrap.md): generated README checklist; a spelling fix needs no scaffold review    |
 | Settings, paths, loading, overrides, or provenance                                              | [configuration](references/configuration.md)                                                                 |
 | Data acquisition, registration, preprocessing, validation, or schemas                           | [data](references/data.md)                                                                                   |
+| Exploring work, or relying on an exploratory result                                             | Stage above; [promotion](references/promotion.md) before a finding relies on it                              |
 | Scientific planning, estimands, inclusion, missingness, modeling, interpretation, reporting     | [analysis](references/analysis.md)                                                                           |
 | Writing, continuing, or restructuring a manuscript                                              | invoke `cowrite-manuscript`, resolved through [prerequisites](references/prerequisites.md)                   |
 | Working through reviewer or coauthor comments on a manuscript                                   | invoke `revise-manuscript`, resolved through [prerequisites](references/prerequisites.md)                    |

@@ -74,6 +74,7 @@ import-package names use lowercase underscores.
 │   └── manuscript/                 # made by cowrite-manuscript when writing starts
 ├── logs/
 ├── results/
+│   ├── exploratory/                # exploring work, one folder per look
 │   ├── figures/
 │   ├── figure_data/
 │   └── tables/

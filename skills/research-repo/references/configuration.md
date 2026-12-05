@@ -94,7 +94,8 @@ only through input/output DAG edges, so every result-producing rule declares the
 `ancient()` input. The edge guarantees the manifest exists before any result job runs; ignoring its
 mtime keeps each run's rewritten manifest from invalidating unchanged work. The manifest must
 separate versioned values from computed values and hold enough to reproduce the effective
-configuration.
+configuration. Exploring work writes no manifest and records its effective settings in its notebook
+entry, under SKILL.md's Stage; every rule that produces a declared result keeps the edge.
 
 ## Established repositories
 

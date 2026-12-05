@@ -38,16 +38,18 @@ modules. Keep Snakemake rules as thin orchestration entry points.
 The publication contract and its QA record live in `docs/FIGURE_CONTRACT.md`. Exports go to
 `results/figures/<figure_id>/<format>/<asset>.<format>`, one directory per format named by lowercase
 extension and never directly in `results/figures/<figure_id>/`. Figure data go to
-`results/figure_data/<figure_id>/`. An exploratory plot exports the data behind every quantitative
-mark there as tidy CSV or TSV under the plot's stem, with the individual observations behind any
-summary unless a data-use restriction forbids it.
+`results/figure_data/<figure_id>/`.
+
+An exploratory plot is exploring work under SKILL.md's Stage. Save the requested rendering and the
+data behind every quantitative mark, as tidy CSV or TSV with the individual observations behind any
+summary unless a data-use restriction forbids it, together in `results/exploratory/<name>/` under
+one stem. Export only the requested formats, and preserve an explicitly requested output path. Its
+script may stay beside its outputs.
 
 A figure without a manuscript slot, exploratory ones included, uses `fig_<short_descriptive_name>`
 as identifier and stem prefix. When it gets a slot, rename it in the figure record, the
 `src/<package_name>/figures/<figure_id>/` package, and the `results/figures/` and
-`results/figure_data/` paths together. Exploratory delivery exports only the requested formats.
-Preserve an explicitly requested existing output path for exploratory work; new assets use these
-paths.
+`results/figure_data/` paths together. A promoted plot is regenerated at the publication paths.
 
 ## Schematic panels
 

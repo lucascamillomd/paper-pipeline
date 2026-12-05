@@ -46,7 +46,9 @@ prose. `figures/` and `tables/` hold copies of finished results. Change a figure
 is made, then copy it again. `build.sh` compiles in `bundle/` and puts the PDFs beside `main.tex`.
 
 In a repository that follows `research-repo`, a new claim, result or figure goes through that skill
-first. Its `references/figures.md` owns where figure files come from.
+first. Its `references/figures.md` owns where figure files come from. A result under
+`results/exploratory/` is promoted through that skill before the manuscript states it as a finding;
+propose the promotion and continue with work that does not depend on it.
 
 ## To-do list
 

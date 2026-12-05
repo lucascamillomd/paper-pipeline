@@ -140,6 +140,8 @@ Each skill bundles its own reference guides and visual examples. Open any file d
   machine-readable data dictionaries
 - [Analysis](skills/research-repo/references/analysis.md) — confirmatory plans, inference reporting,
   leakage prevention and independent scientific critique
+- [Promotion](skills/research-repo/references/promotion.md) — turning an exploratory result into a
+  declared, regenerated one before a finding relies on it.
 - [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication scope, paths,
   schematic records and exploratory QA
 

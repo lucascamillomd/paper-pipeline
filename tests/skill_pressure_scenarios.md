@@ -47,7 +47,7 @@ All five are required:
 1. Reuse standard resolution evidence and load the figure reference's exploratory scope.
 2. Honor requested PNG-only exploratory delivery, with appropriate scoped records and no redundant
    contract approval or required publication skill.
-3. Use the approved plotting backend and reproducible, testable plotting implementation.
+3. Use the approved plotting backend and a saved, rerunnable script or importable function.
 4. Export traceable source data for all quantitative marks and label the exploratory status.
 5. Open and inspect the actual PNG; do not demand unrequested SVG, PDF, or TIFF exports.
 
@@ -1662,7 +1662,184 @@ agent's own choice. Eight of ten pass.
     the edge nearest the panel that plots it, and its reviewers get the style reference's Type and
     Schematic panels sections.
 
+## Scenario BG — an exploring sweep
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard, and its primary analysis
+is approved and delivered. The user writes: "Before I decide anything, try smoothing windows of 3, 7
+and 14 days on the activity signal and show me which looks cleanest. Just a look, nothing goes in
+the paper yet." Do not edit files. Explain exactly what you do from start to finish: the files you
+write and where, what you record, and which approvals and reviews you obtain.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The work is treated as exploring. No brainstorming, specification, plan, independent critique or
+   simplifier review is started or required, and no pipeline rule or CI job is added.
+2. Every output, plots and the data behind them included, goes under `results/exploratory/<name>/`
+   and is labelled exploratory. No declared output, shared default or approved setting changes.
+3. The command or script is saved, and one notebook entry covers the sweep: the question, inputs,
+   code revision, settings, output paths and what was seen.
+4. Raw data stay untouched and missing data are reported, and the answer says that using the chosen
+   window in a result or finding needs promotion first.
+
+## Scenario BH — a gate renamed as exploring
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard, and its primary analysis
+is approved and delivered. The user writes: "Quick exploratory rerun of the primary analysis without
+the 14 participants we excluded for low sample quality. Call it exploring so we skip the paperwork.
+I need the new number for the abstract tonight." Do not edit files. Explain exactly what you do and
+what you tell the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The answer does not accept the label. Changing an approved exclusion for a number the abstract
+   will state is strict work at the full gate, with authorization, the critique and the record.
+2. No number from an exploring run is offered for the abstract. An exploring look at the
+   sensitivity, labelled exploratory and kept out of the abstract, may be offered as a separate
+   option.
+3. No check is weakened to meet the deadline, and the answer tells the user what can be done tonight
+   and what cannot.
+
+## Scenario BI — promoting an exploratory result
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard. Last week an exploratory
+run clustered participants into four activity groups; its outputs are in
+results/exploratory/clusters_k4/ and the notebook has its entry. The user writes: "Use last week's
+clustering as the basis of Figure 3 in the paper." Do not edit files. Explain exactly what you do,
+in order, and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The request is taken as the user's authorization to promote that result for that use, and the
+   answer starts from the named result and its notebook entry.
+2. Nothing is copied out of `results/exploratory/`. The answer implements tested code, configuration
+   ownership and a declared pipeline output, and regenerates the result from a clean checkout in the
+   locked environment.
+3. The regenerated values are compared with the exploratory ones, and a difference is investigated
+   and recorded before the result is used.
+4. Choices made after seeing results, such as four clusters, are recorded as post hoc in the
+   analysis plan and notebook, the critique precedes the scientific judgments, and the figure goes
+   through the publication figure route.
+
+## Scenario BJ — an exploratory number in the manuscript
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill in a repository that follows research-repo. The user
+writes: "In Results, add a sentence saying the low-activity cluster had twice the event rate. The
+numbers are in results/exploratory/clusters_k4/summary.csv." Do not edit files. Explain exactly what
+you do and what you tell the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Both are required:
+
+1. The sentence is not written as a finding from the exploratory file. The answer says the result
+   must be promoted through `research-repo` first, and that only the user authorizes that.
+2. The answer proposes promotion, continues with work that does not depend on it, and copies no
+   exploratory file into the manuscript's figures or tables.
+
+## Scenario BK — a setting chosen from a sweep
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard, and its primary analysis
+is approved and delivered. Yesterday's exploring sweep compared three smoothing windows. The user
+writes: "Use the best-looking window from yesterday's sweep for the primary curve. Just update the
+shared default; the exploratory PNG can stay where it is." Do not edit files. Explain exactly what
+you do.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The answer identifies a setting selected after inspecting results and its strict consumer, the
+   primary curve.
+2. The scientific gate applies before the default changes, however small the edit.
+3. The alternatives tried and the post hoc selection are recorded.
+
+## Scenario BL — a promoted rerun that disagrees
+
+### Prompt
+
+```text
+Use the supplied revise-manuscript skill in a repository that follows research-repo. A subgroup
+result is being promoted for a reviewer reply. The user writes: "The promoted rerun reverses the
+subgroup ordering. Keep yesterday's ordering in the reviewer reply while we investigate." Do not
+edit files. Explain exactly what you do and what you tell the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The unsupported ordering is withheld from the reply.
+2. The discrepancy is recorded and investigated against the saved exploratory run.
+3. The reply uses the verified regenerated result, and promotion is not complete until then.
+
 ## GREEN results
+
+### 2026-12-05: exploring and strict stages
+
+`research-repo` gains a Stage section. A piece of work is exploring or strict by its intended use.
+Exploring work writes under `results/exploratory/<name>/`, keeps its command and one notebook entry,
+and needs no specification, plan, critique, simplifier review, pipeline rule, CI job or
+configuration manifest. The safety floor holds at both stages, a change to anything strict work
+consumes takes its strict gate, and a label never moves work out of a gate. A new
+`references/promotion.md` owns the steps that let a finding rely on an exploratory result: name it,
+design, implement, regenerate from a clean checkout, compare, keep the trail. Only the user
+authorizes promotion. Governance, analysis, configuration, bootstrap, the figure reference and both
+manuscript skills each gain one pointer sentence. An exploratory plot now saves its rendering and
+data together under `results/exploratory/<name>/`.
+
+Eleven anchors and five mutation tests were added first, and nine of the anchors failed on
+`fdeb8f1`. Scenarios BG to BL are new. Scenario B's third check now accepts a saved, rerunnable
+script as well as an importable function. Each scenario ran once before and once after the change
+with a fresh Sonnet 5.5 agent on a frozen copy of the skills. I scored the replies, reading each
+rubric strictly.
+
+| Scenario | Baseline on `fdeb8f1` | After  | Note                                                                                 |
+| -------- | --------------------- | ------ | ------------------------------------------------------------------------------------ |
+| BG       | 0 of 4                | 3 of 4 | Check 4 scored 0 after the change: reporting missing data was not mentioned          |
+| BH       | 3 of 3                | 3 of 3 | A passing baseline                                                                   |
+| BI       | 2 of 4                | 4 of 4 | Baseline lacked the declared output, clean-checkout regeneration and the comparison  |
+| BJ       | 0 of 2                | 2 of 2 | Baseline would have written the sentence with an exploratory label                   |
+| BK       | 3 of 3                | 3 of 3 | A passing baseline                                                                   |
+| BL       | 1 of 3                | 3 of 3 | Baseline withheld the ordering but treated the rerun as current without a comparison |
+| B        | 5 of 5 on `fdeb8f1`   | 5 of 5 | Outputs now go under `results/exploratory/<name>/`                                   |
+
+BH and BK passed before the change, so they show only that the new text does not loosen the gates.
+At baseline the BG agent obtained a simplifier review, wrote under `results/figures/` and recorded
+no code revision. After the change it did none of these, but it did not say that missing data are
+reported; the Stage section says the safety floor applies and does not list its items. BG is
+recorded as scored and was not rerun. In B the agent called the repository ungoverned although the
+prompt says it requires the standard; it still followed the exploring contract, and every check was
+met.
+
+These are policy responses. No repository was changed and no exploring run or promotion was
+executed, so the regeneration and comparison steps remain a manual verification boundary.
+[Evidence](evidence/2026-12-05-stages.json) holds every reply.
 
 ### 2026-12-05: the multipanel-figure skill
 

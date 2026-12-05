@@ -313,6 +313,30 @@ require independent-science references/analysis.md 'before deciding or implement
   'scientific-critical-thinking' 'without implementing the task' 'dependent decisions wait' \
   'material finding.*recorded rationale' 'governance.md' 'guidance, not evidence'
 
+# Stage: exploring work is light, strict work keeps its gates, and promotion is explicit.
+require stage SKILL.md 'intended use determines the stage' 'results/exploratory/<name>/' \
+  'never a full gate' 'no specification, plan, independent critique, simplifier review' \
+  'save the command or runnable script' 'entry may cover a coherent sweep' \
+  'safety floor applies at both stages' 'takes the applicable strict gate' \
+  'calling work exploring never moves it out of a gate' 'work as strict' \
+  'choice made after inspecting results' 'settings selected from a sweep' 'reviewer replies' \
+  'only the user authorizes promotion' 'references/promotion\.md' \
+  'complete promotion before relying on them as findings'
+owned stage-owner SKILL.md 'intended use determines the stage'
+require promotion references/promotion.md 'promote nothing from memory' \
+  'never copy a file out of .results/exploratory/' 'clean checkout in the locked environment' \
+  'compare the regenerated values' 'post hoc' 'never makes an analysis prespecified' \
+  'independent critique' 'simplifier review' 'preserve the exploratory artifacts'
+owned promotion-owner references/promotion.md 'never copy a file out of'
+require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
+  'retained scientific experiments follow'
+require stage-critique references/analysis.md 'exploring work.{0,80}needs no critique'
+require stage-manifest references/configuration.md 'exploring work writes no manifest'
+require stage-figure-path references/figures.md 'results/exploratory/<name>/'
+require stage-scaffold references/bootstrap.md 'exploratory/'
+require stage-manuscript "$COWRITE"/SKILL.md 'results/exploratory/.{0,160}promot'
+require stage-revision "$REVISE"/SKILL.md 'results/exploratory/.{0,160}promot'
+
 # Exploratory work keeps traceability and observed QA; publication keeps editable delivery.
 require scoped-figures references/figures.md 'exploratory' 'publication' \
   'invoke `multipanel-figure`' 'PNG' 'requested format' 'traceab' 'visually inspect' \
@@ -332,7 +356,7 @@ require figure-naming-and-assembly "$FIGURE"/SKILL.md 'main_figure_<n>' 'extende
 require figure-repository-paths references/figures.md 'fig_<short_descriptive_name>' 'slot.*rename' \
   'results/figures/<figure_id>/<format>/' 'results/figure_data/<figure_id>/' 'docs/FIGURE_CONTRACT.md' \
   'thin orchestration' 'src/<package_name>/figures/<figure_id>/' \
-  'exploratory plot exports the data behind every quantitative mark.{0,40}tidy CSV or TSV'
+  'exploratory plot.{0,200}data behind every quantitative mark.{0,40}tidy CSV or TSV'
 owned figure-exploratory-name-owner references/figures.md 'fig_<short_descriptive_name>'
 require figure-encoding-and-qa "$FIGURE"/SKILL.md 'same.*color.*marker.*ordering' \
   'overlap or clip' 'defensible scales' 'replicate definitions' 'scale bars' 'gamma.*stitching.*reuse'

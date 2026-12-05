@@ -46,9 +46,9 @@ external commitments, or destructive targets. A missing data-contract column is 
 ordinary implementation freedom is not. Explain the material options and their consequences, ask
 only for the decision needed, and continue independent work. Use small scratch experiments when
 needed to make options reviewable; keep them outside data and results, and remove them afterward.
-Never relax validation to make a failed approach pass. Escalate design-level changes to the full
-gate. Record the chosen scientific decision before affected results; a later record cannot supply
-missing authorization.
+Retained scientific experiments follow SKILL.md's Stage. Never relax validation to make a failed
+approach pass. Escalate design-level changes to the full gate. Record the chosen scientific decision
+before affected results; a later record cannot supply missing authorization.
 
 ## Destruction
 
@@ -67,6 +67,7 @@ After code or test changes, obtain one independent `research-code-simplifier` re
 change before delivery. Related plan tasks may share a review; task numbering alone does not set the
 cadence. Review earlier when later work depends on a material interface or high-risk change, or when
 the approved plan explicitly requires that boundary. A prose-only change needs no simplifier review.
+Exploring work under SKILL.md's Stage needs no simplifier review until it is promoted.
 
 Launch the exact profile through the host using `references/prerequisites.md`. The canonical profile
 owns cleanup scope, supported-use boundaries, and verification. Review the resulting diff and rerun

@@ -53,7 +53,8 @@ estimands, exclusions, missing-data policy, covariate sets, thresholds, and mode
 Mechanical implementation of an already reviewed decision does not require a new critique unless new
 evidence or changed scope affects that judgment. One critique covers one design or coherent batch of
 decisions, not one critique per field of the same design. During bootstrap, the design-stage
-critique is one such batch.
+critique is one such batch. Exploring work under SKILL.md's Stage needs no critique; the critique
+comes at promotion.
 
 An independent agent, separate from the implementing agent, invokes exact
 `scientific-critical-thinking`, reads the relevant repository context, and returns findings without

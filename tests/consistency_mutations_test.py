@@ -35,7 +35,9 @@ class ConsistencyMutations(unittest.TestCase):
         shutil.copytree(
             SOURCE,
             self.snapshot,
-            ignore=shutil.ignore_patterns(".git", ".venv", "node_modules", "__pycache__"),
+            ignore=shutil.ignore_patterns(
+                ".git", ".venv", "node_modules", "__pycache__", ".superpowers"
+            ),
         )
 
     def run_checker(self):
@@ -208,9 +210,39 @@ class ConsistencyMutations(unittest.TestCase):
     def test_exploratory_figure_data_removal(self):
         self.remove_phrase(
             SKILL + "references/figures.md",
-            r"An\s+exploratory\s+plot\s+exports\s+the\s+data.*?forbids\s+it\.",
+            r"and\s+the\s+data\s+behind\s+every\s+quantitative\s+mark.*?forbids\s+it,",
         )
         self.assert_rejected_by("figure-repository-paths")
+
+    def test_stage_promotion_authority_removal(self):
+        self.remove_phrase(SKILL + "SKILL.md", r"Only\s+the\s+user\s+authorizes\s+promotion\.")
+        self.assert_rejected_by("stage")
+
+    def test_stage_relabel_guard_removal(self):
+        self.remove_phrase(
+            SKILL + "SKILL.md",
+            r"Calling\s+work\s+exploring\s+never\s+moves\s+it\s+out\s+of\s+a\s+gate[^.]*\.",
+        )
+        self.assert_rejected_by("stage")
+
+    def test_stage_reliance_removal(self):
+        self.remove_phrase(
+            SKILL + "SKILL.md", r"Complete\s+promotion\s+before\s+relying\s+on\s+them\s+as\s+findings,"
+        )
+        self.assert_rejected_by("stage")
+
+    def test_promotion_copy_ban_removal(self):
+        self.remove_phrase(
+            SKILL + "references/promotion.md",
+            r"Never\s+copy\s+a\s+file\s+out\s+of\s+`results/exploratory/`\.",
+        )
+        self.assert_rejected_by("promotion")
+
+    def test_promotion_comparison_removal(self):
+        self.remove_phrase(
+            SKILL + "references/promotion.md", r"Compare\s+the\s+regenerated\s+values[^.]*\."
+        )
+        self.assert_rejected_by("promotion")
 
     def test_figure_style_reading_removal(self):
         self.remove_phrase(
