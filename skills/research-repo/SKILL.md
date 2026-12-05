@@ -45,6 +45,10 @@ apply to governed entry points. Exploring work may call shared code. Changing co
 inputs consumed by strict work takes the applicable strict gate, even when the immediate output goes
 under `results/exploratory/`.
 
+Importable code shared by exploring work lives under `src/<package_name>/exploratory/`, and a
+repository that keeps a `scripts/` folder puts exploring scripts under `scripts/exploratory/`.
+Strict code, pipeline rules and their tests never import or read anything under an exploratory path.
+
 Calling work exploring never moves it out of a gate its intended use requires. When the intended use
 is unclear, ask; when the user is unavailable, treat the work as strict.
 
@@ -129,21 +133,21 @@ repeat unchanged reading solely because a new file is touched. Broaden inspectio
 crosses a contract boundary. Required capabilities resolve by exact name through the current host;
 `references/prerequisites.md` owns resolution evidence, recovery, and host integration.
 
-| Work                                                                                            | Reference and relevant sections                                                                              |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| New repository                                                                                  | [bootstrap](references/bootstrap.md): design and interview, then approved scaffold sections                  |
-| Adoption assessment                                                                             | [governance](references/governance.md): adoption; inspect each applicable contract with evidence             |
-| Scientific/result-affecting changes, implementation choices, output replacement, code review    | [governance](references/governance.md): records, consultation, destruction, review and waivers as applicable |
-| Capability first use, installation, changed provenance, or host integration                     | [prerequisites](references/prerequisites.md)                                                                 |
-| Structure, dependencies, lockfile, tool configuration, logging, CI, workflow, external runtimes | [bootstrap](references/bootstrap.md): the affected contract only                                             |
-| Initial project documentation or README reproduction instructions                               | [bootstrap](references/bootstrap.md): generated README checklist; a spelling fix needs no scaffold review    |
-| Settings, paths, loading, overrides, or provenance                                              | [configuration](references/configuration.md)                                                                 |
-| Data acquisition, registration, preprocessing, validation, or schemas                           | [data](references/data.md)                                                                                   |
-| Exploring work, or relying on an exploratory result                                             | Stage above; [promotion](references/promotion.md) before a finding relies on it                              |
-| Scientific planning, estimands, inclusion, missingness, modeling, interpretation, reporting     | [analysis](references/analysis.md)                                                                           |
-| Writing, continuing, or restructuring a manuscript                                              | invoke `cowrite-manuscript`, resolved through [prerequisites](references/prerequisites.md)                   |
-| Working through reviewer or coauthor comments on a manuscript                                   | invoke `revise-manuscript`, resolved through [prerequisites](references/prerequisites.md)                    |
-| Figures, plotting, or schematics                                                                | [figures](references/figures.md): scope and paths, then exploratory QA or `multipanel-figure`                |
+| Work                                                                                                       | Reference and relevant sections                                                                              |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| New repository                                                                                             | [bootstrap](references/bootstrap.md): design and interview, then approved scaffold sections                  |
+| Adoption assessment                                                                                        | [governance](references/governance.md): adoption; inspect each applicable contract with evidence             |
+| Scientific/result-affecting changes, implementation choices, output replacement, code review, finalization | [governance](references/governance.md): records, consultation, destruction, review and waivers as applicable |
+| Capability first use, installation, changed provenance, or host integration                                | [prerequisites](references/prerequisites.md)                                                                 |
+| Structure, dependencies, lockfile, tool configuration, logging, CI, workflow, external runtimes            | [bootstrap](references/bootstrap.md): the affected contract only                                             |
+| Initial project documentation or README reproduction instructions                                          | [bootstrap](references/bootstrap.md): generated README checklist; a spelling fix needs no scaffold review    |
+| Settings, paths, loading, overrides, or provenance                                                         | [configuration](references/configuration.md)                                                                 |
+| Data acquisition, registration, preprocessing, validation, or schemas                                      | [data](references/data.md)                                                                                   |
+| Exploring work, or relying on an exploratory result                                                        | Stage above; [promotion](references/promotion.md) before a finding relies on it                              |
+| Scientific planning, estimands, inclusion, missingness, modeling, interpretation, reporting                | [analysis](references/analysis.md)                                                                           |
+| Writing, continuing, or restructuring a manuscript                                                         | invoke `cowrite-manuscript`, resolved through [prerequisites](references/prerequisites.md)                   |
+| Working through reviewer or coauthor comments on a manuscript                                              | invoke `revise-manuscript`, resolved through [prerequisites](references/prerequisites.md)                    |
+| Figures, plotting, or schematics                                                                           | [figures](references/figures.md): scope and paths, then exploratory QA or `multipanel-figure`                |
 
 ## Completion
 

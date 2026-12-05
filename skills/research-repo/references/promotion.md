@@ -12,7 +12,8 @@ reference owns the steps.
    judgment. Record every choice made after inspecting results, with the alternatives tried, as post
    hoc in `docs/ANALYSIS_PLAN.md` and the notebook. A successful rerun never makes an analysis
    prespecified.
-3. **Implement.** Move the logic into tested code, with settings owned under
+3. **Implement.** Where set-up deferred the pipeline, add it first under `references/bootstrap.md`.
+   Implement the logic as tested code outside `exploratory/`, with settings owned under
    `references/configuration.md` and outputs declared in the pipeline. Obtain the simplifier review
    and rerun the covering checks.
 4. **Regenerate.** Produce the result through the pipeline from a clean checkout in the locked
@@ -22,4 +23,4 @@ reference owns the steps.
    incomplete, and no finding, figure or reply uses either value.
 6. **Keep the trail.** Preserve the exploratory artifacts and entries, and record the promotion, its
    authorization and the comparison in the notebook. A publication figure then follows
-   `references/figures.md`.
+   `references/figures.md`. `references/governance.md` owns the disposition at finalization.

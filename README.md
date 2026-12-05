@@ -129,9 +129,9 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 **`research-repo`**
 
 - [Bootstrap](skills/research-repo/references/bootstrap.md) — project scaffold, Python/`uv`,
-  Snakemake, Make, CI, logging and generated README
+  Snakemake, Make, CI, logging, generated README and the deferred pipeline
 - [Governance](skills/research-repo/references/governance.md) — adoption assessments, lab notebook
-  records, authorization, output replacement and code review
+  records, authorization, output replacement, finalization and code review
 - [Prerequisites](skills/research-repo/references/prerequisites.md) — companion skills, host profile
   setup, legacy-artifact checks and smoke tests
 - [Configuration](skills/research-repo/references/configuration.md) — concern-split YAML, strict

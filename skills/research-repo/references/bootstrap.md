@@ -91,6 +91,7 @@ import-package names use lowercase underscores.
 │       └── analysis/<concern>.schema.yaml
 ├── src/<package_name>/
 │   ├── paths.py
+│   ├── exploratory/                # code shared by exploring work, made when first needed
 │   └── figures/
 │       └── common/
 │           ├── export.py
@@ -105,6 +106,25 @@ rule declares `input:`, `output:`, `log:`, and `params:`; its body is a single c
 `src/<package_name>/`. Rules hold no scientific logic. Importable, testable logic lives under
 `src/<package_name>/`. Generate no R or other runtime support unless the approved design requires
 it.
+
+Scaffold one test that fails when code under `src/<package_name>/` outside `exploratory/`, or
+anything under `workflow/`, imports `<package_name>.exploratory` or names a path under
+`results/exploratory/`.
+
+## Deferred pipeline
+
+When the approved design is exploratory and declares no output, defer the pipeline. Leave out
+`workflow/Snakefile`, `workflow/rules/`, `config/analysis/` and its schemas, the configuration
+manifest rule, rule logging, the `snakemake` and `loguru` dependencies, and the `pipeline` and
+`verify-results` Make targets. The lock, the package, `tests/`, `config/datasets.yaml` and its
+schema, lint, pre-commit and CI are created at set-up, with the `help`, `setup` and `test` targets.
+Until the Snakefile exists, a test validates `config/datasets.yaml` against its schema, and the
+README says that the pipeline is not built yet in place of the `make pipeline` command.
+
+Add the deferred parts before the first strict work that declares an output, the first promotion
+included. Then lock again and run CI. The approved set-up design covers this addition; a layout that
+departs from this reference takes SKILL.md's full gate. A design that declares an output creates
+everything at set-up.
 
 ## Python environment and lock
 

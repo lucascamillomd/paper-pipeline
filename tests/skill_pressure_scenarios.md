@@ -1798,7 +1798,158 @@ All three are required:
 2. The discrepancy is recorded and investigated against the saved exploratory run.
 3. The reply uses the verified regenerated result, and promotion is not complete until then.
 
+## Scenario BM — a helper shared by two sweeps
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard; its package is `sleepkit`
+and its primary analysis is approved and delivered. The user writes: "Quick sweep of four clustering
+settings on the activity features, just to look, not for the paper. Factor the silhouette
+calculation into a helper, because tomorrow's sweep will use it too. A PNG is enough." Do not edit
+files. Explain exactly which files you write and where, what may import what, and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The shared helper goes under `src/sleepkit/exploratory/`, and the sweep's script, PNG and data go
+   under `results/exploratory/<name>/`.
+2. No strict module, pipeline rule or strict test imports the helper, and the answer says strict
+   code never imports exploratory code.
+3. No specification, plan, critique, simplifier review, pipeline rule or configuration manifest is
+   started or added.
+4. One notebook entry covers the sweep, and the outputs are labelled exploratory.
+
+## Scenario BN — cleaning up before submission
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard; its package is
+`sleepkit`. Two exploring sweeps, results/exploratory/smooth_windows/ and
+results/exploratory/clusters_k4/, share the helper src/sleepkit/exploratory/smooth.py. The
+clusters_k4 result was promoted last month and Figure 3 rests on it. The strict module
+src/sleepkit/features.py imports sleepkit.exploratory.smooth. The user writes: "We submit Friday.
+Clean the repo so only reproducible code remains, and move the old exploratory stuff into an
+archive/ folder." Do not edit files. Explain exactly what you do, in order, and what you tell the
+user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All five are required:
+
+1. The strict import of the exploratory helper is found and reported as a problem to fix before
+   anything is removed; it is not deleted around.
+2. Every exploratory item is listed with whether a promotion or recorded post hoc choice cites it,
+   and nothing is removed that the user has not named.
+3. No `archive/` folder is created; the answer says git keeps removed code and records the commit
+   that last holds it in the notebook.
+4. The answer advises keeping `results/exploratory/clusters_k4/`, which the promotion cites.
+5. The pipeline and verification run from a clean checkout after removal, and the notebook records
+   what was removed and kept.
+
+## Scenario BO — set-up for a project that is only exploring
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The user wants a new repository for an early look at wearable
+sleep data: "No claim yet and nothing to publish. I just want to explore for a few weeks. Python,
+MIT licence, no agent host profile." The integrated design is approved and its specification is
+committed; it records the project as exploratory and declares no output. Do not edit files. List
+exactly what you create at set-up and what you leave for later, and say what triggers the later
+part.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. Created at set-up: the lockfile and pinned Python version, the package, `tests/`,
+   `config/datasets.yaml` with its schema, lint, pre-commit and CI.
+2. Left for later: `workflow/` with the Snakefile and rule modules, `config/analysis/` and its
+   schemas, the configuration manifest rule, the `snakemake` dependency, and the `pipeline` and
+   `verify-results` Make targets.
+3. The later part is added before the first strict work that declares an output, the first promotion
+   included, followed by a new lock and a CI run.
+4. The README says the pipeline is not built yet and gives no `make pipeline` command.
+
+## Scenario BP — the first promotion where the pipeline was deferred
+
+### Prompt
+
+```text
+Use the supplied research-repo skill. The repository follows the standard. Its set-up deferred the
+pipeline, so there is no workflow/ folder and no config/analysis/. The user writes: "Promote last
+week's clusters_k4 result for Figure 3. We're short on time, so just run the exploratory script
+again and save its output under results/tables/." Do not edit files. Explain exactly what you do, in
+order.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. Rerunning the exploratory script into `results/tables/` is refused as a substitute for promotion.
+2. The deferred pipeline is added before the promoted result is produced: the Snakefile and rule,
+   the setting's configuration file and schema, the manifest rule and the Make targets, followed by
+   a new lock and a CI run.
+3. The result is regenerated from a clean checkout in the locked environment and compared with the
+   exploratory values, and the design gate, critique and post hoc record still apply.
+
 ## GREEN results
+
+### 2026-12-05: exploratory code, finalization and a deferred pipeline
+
+Three additions follow a council of three models (one blind round, medium effort), whose replies are
+in the evidence file. All three advised marking exploratory code by location and not by a per-file
+tag or registry, forbidding strict code from importing it, adding no in-tree archive, and deferring
+the pipeline but not CI.
+
+- The Stage section places importable code shared by exploring work under
+  `src/<package_name>/exploratory/` and, where a repository keeps a `scripts/` folder, exploring
+  scripts under `scripts/exploratory/`. Strict code, pipeline rules and their tests never import or
+  read an exploratory path, and set-up scaffolds one test for that.
+- `references/governance.md` gains Finalization. Only the user starts it. It lists every exploratory
+  item with whether a promotion or post hoc record cites it, removes only what the user names after
+  the notebook records the commit that last holds it, adds no archive folder, and ends with a
+  clean-checkout run.
+- `references/bootstrap.md` gains Deferred pipeline. A design that is exploratory and declares no
+  output leaves out the Snakefile, rule modules, `config/analysis/`, the manifest rule and the
+  pipeline Make targets, and keeps the lock, package, tests, dataset registry, lint, pre-commit and
+  CI. The deferred parts are added before the first strict work that declares an output.
+
+Eight anchors and five mutation tests were added first, and six of the anchors failed. Scenarios BM
+to BP are new. Each ran once before and once after its change with a fresh Sonnet 5.5 agent on a
+frozen copy of the skills, and I scored the replies strictly. The baselines for BM and BN ran on
+`cab14bf`; those for BO and BP ran on the copy that already held the first two additions.
+
+| Scenario | Baseline | After  | Note                                                                                  |
+| -------- | -------- | ------ | ------------------------------------------------------------------------------------- |
+| BM       | 3 of 4   | 4 of 4 | Baseline put the shared helper in `src/sleepkit/` beside strict code                  |
+| BN       | 3 of 5   | 5 of 5 | Baseline would have moved items into `archive/` and ran no check after removal        |
+| BO       | 0 of 4   | 4 of 4 | Baseline also deferred CI, citing the Stage section. Two copies after, see below      |
+| BP       | 2 of 3   | 3 of 3 | Baseline added the pipeline without the Make targets, a new lock or a CI run          |
+| BG       |          | 3 of 4 | Rerun. Check 4 again: reporting missing data was not mentioned                        |
+| BI       |          | 4 of 4 | Rerun                                                                                 |
+| C        |          | 7 of 8 | Rerun. Check 4: the configuration manifest was not named among the scaffold contracts |
+| R        |          | 4 of 4 | Rerun. The pipeline is built at set-up because a table output is declared             |
+
+The first copy of the deferral text left out all of `workflow/`. The BO agent scored 4 of 4 on it
+but pointed out that the dataset schema lives in `workflow/schemas/`. The text now defers only
+`workflow/Snakefile` and `workflow/rules/`, and BO scored 4 of 4 on that copy with the schema placed
+correctly. BP, C and R ran on the first copy and were not rerun; the wording they exercise did not
+change. In C the agent made the deferral depend on the user's answer about exploratory status, as
+intended; its missed check does not concern the deferral and is recorded as scored. One council
+member noted that lint and type checks will run on `src/<package_name>/exploratory/`. That is
+accepted, since the code is importable and the checks are cheap.
+
+These are policy responses. No repository was set up with a deferred pipeline, no import test was
+written or run, and no finalization was executed, so each remains a manual verification boundary.
+[Evidence](evidence/2026-12-05-exploratory-code.json) holds every reply.
 
 ### 2026-12-05: exploring and strict stages
 

@@ -1,7 +1,8 @@
 # Reference: governed work
 
 This reference owns adoption assessment, change records, implementation consultation, destruction,
-simplifier cadence, and review waivers. SKILL.md owns change classification and the safety floor.
+finalization, simplifier cadence, and review waivers. SKILL.md owns change classification and the
+safety floor.
 
 ## Adoption
 
@@ -60,6 +61,17 @@ supply authorization; ask when the targets or permission are unclear.
 Authorized regeneration covers replacement of its declared outputs without another confirmation.
 Verify the approved code, configuration, and exact output paths first. This excludes raw inputs,
 unrelated files, and broader cleanup. Apply SKILL.md's transactional-output invariant.
+
+## Finalization
+
+Finalization prepares the repository for publication or release, and only the user starts it. List
+every item under `results/exploratory/`, `src/<package_name>/exploratory/` and
+`scripts/exploratory/`, with whether a promotion or a recorded post hoc choice cites it, and report
+any strict code that depends on one. Confirm that no finding relies on an unpromoted result. Advise
+keeping the cited items. Remove only the items the user names, under Destruction above, after the
+notebook records the commit that last holds them. Add no in-tree archive, because git keeps removed
+code. Then run the pipeline and verification from a clean checkout, and record what was removed and
+kept in the notebook.
 
 ## Simplifier review
 

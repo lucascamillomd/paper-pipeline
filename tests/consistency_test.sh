@@ -328,6 +328,21 @@ require promotion references/promotion.md 'promote nothing from memory' \
   'compare the regenerated values' 'post hoc' 'never makes an analysis prespecified' \
   'independent critique' 'simplifier review' 'preserve the exploratory artifacts'
 owned promotion-owner references/promotion.md 'never copy a file out of'
+require stage-code-location SKILL.md 'src/<package_name>/exploratory/' 'scripts/exploratory/' \
+  'never import or read anything under an exploratory path'
+require stage-import-test references/bootstrap.md 'src/<package_name>/.{0,40}exploratory/' \
+  'test.{0,160}fails when.{0,200}<package_name>\.exploratory'
+require finalization references/governance.md 'only the user starts it' \
+  'whether a promotion or a recorded post hoc choice cites it' 'remove only the items the user names' \
+  'no in-tree archive' 'commit that last holds' 'clean checkout'
+owned finalization-owner references/governance.md 'no in-tree archive'
+require promotion-code references/promotion.md 'outside .exploratory/.' 'disposition at finalization'
+require deferred-pipeline references/bootstrap.md 'declares no output' 'defer the pipeline' \
+  'config/analysis/' 'manifest rule' 'lint, pre-commit and CI are created at set-up' \
+  'first strict work that declares an output' 'first promotion' 'lock again and run CI' \
+  'pipeline is not built yet'
+owned deferred-pipeline-owner references/bootstrap.md 'first strict work that declares an output'
+require promotion-deferred references/promotion.md 'where set-up deferred the pipeline'
 require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
   'retained scientific experiments follow'
 require stage-critique references/analysis.md 'exploring work.{0,80}needs no critique'

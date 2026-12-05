@@ -231,6 +231,37 @@ class ConsistencyMutations(unittest.TestCase):
         )
         self.assert_rejected_by("stage")
 
+    def test_stage_strict_import_ban_removal(self):
+        self.remove_phrase(
+            SKILL + "SKILL.md",
+            r"Strict\s+code,[^.]*never\s+import\s+or\s+read\s+anything\s+under\s+an\s+exploratory\s+path\.",
+        )
+        self.assert_rejected_by("stage-code-location")
+
+    def test_finalization_archive_ban_removal(self):
+        self.remove_phrase(SKILL + "references/governance.md", r"Add\s+no\s+in-tree\s+archive[^.]*\.")
+        self.assert_rejected_by("finalization")
+
+    def test_finalization_named_removal_only(self):
+        self.remove_phrase(
+            SKILL + "references/governance.md", r"Remove\s+only\s+the\s+items\s+the\s+user\s+names[^.]*\."
+        )
+        self.assert_rejected_by("finalization")
+
+    def test_deferred_pipeline_trigger_removal(self):
+        self.remove_phrase(
+            SKILL + "references/bootstrap.md",
+            r"Add\s+the\s+deferred\s+parts\s+before\s+the\s+first\s+strict\s+work[^.]*\.",
+        )
+        self.assert_rejected_by("deferred-pipeline")
+
+    def test_deferred_pipeline_keeps_ci(self):
+        self.remove_phrase(
+            SKILL + "references/bootstrap.md",
+            r"lint,\s+pre-commit\s+and\s+CI\s+are\s+created\s+at\s+set-up",
+        )
+        self.assert_rejected_by("deferred-pipeline")
+
     def test_promotion_copy_ban_removal(self):
         self.remove_phrase(
             SKILL + "references/promotion.md",
