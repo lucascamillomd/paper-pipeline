@@ -1,17 +1,17 @@
 ---
 name: research-promote
 description:
-  Use in a repository that follows `research-repo` when the user asks to rely on an exploratory
+  Use in a repository that follows `research-standard` when the user asks to rely on an exploratory
   result or a choice made from one, such as "use this for figure 2" or "put that number in the
   paper". Rebuilds it as strict, reproducible work. Not for an analysis with no saved exploratory
-  result (use `research-repo`), or for drawing the figure (use `multipanel-figure` afterward).
+  result (use `research-standard`), or for drawing the figure (use `multipanel-figure` afterward).
 ---
 
 # Promote an exploratory result
 
-This skill is an entry point. `research-repo` owns every rule, and nothing here replaces one.
+This skill is an entry point. `research-standard` owns every rule, and nothing here replaces one.
 
-Resolve and invoke `research-repo-standard:research-repo` before anything else, and read its
+Resolve and invoke `research-repo-standard:research-standard` before anything else, and read its
 SKILL.md in full. If it does not resolve, stop and tell the user. Never work from this page alone.
 
 Then follow its Stage section on promotion and its `references/promotion.md` from the first step.

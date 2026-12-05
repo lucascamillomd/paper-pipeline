@@ -17,7 +17,7 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
 CHECKER = SOURCE / "tests" / "consistency_test.sh"
-SKILL = "skills/research-repo/"
+SKILL = "skills/research-standard/"
 SCHEMATIC = "skills/nature-schematic/SKILL.md"
 COWRITE = "skills/cowrite-manuscript/SKILL.md"
 WRITING = "skills/cowrite-manuscript/references/writing.md"
@@ -266,7 +266,7 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("deferred-pipeline")
 
     def test_entry_invocation_removal(self):
-        self.remove_phrase(EXPLORE, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-repo`")
+        self.remove_phrase(EXPLORE, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-standard`")
         self.assert_rejected_by("entry-research-explore")
 
     def test_entry_rule_copied_into_entry(self):

@@ -3,7 +3,7 @@
 
 PYTHON ?= python3
 PRETTIER = npx --yes prettier@3.9.6
-SKILL_DIR = skills/research-repo
+SKILL_DIR = skills/research-standard
 SCHEMATIC_DIR = skills/nature-schematic
 COWRITE_DIR = skills/cowrite-manuscript
 REVISE_DIR = skills/revise-manuscript

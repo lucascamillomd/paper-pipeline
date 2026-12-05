@@ -7,7 +7,7 @@ FAILS=0
 pass() { printf 'ok: %s\n' "$1"; }
 fail() { printf 'FAIL: %s\n' "$1"; FAILS=$((FAILS + 1)); }
 # The plugin keeps the skill in its own directory; checks name its files as the skill does.
-SKILL_DIR=skills/research-repo
+SKILL_DIR=skills/research-standard
 SCHEMATIC=skills/nature-schematic
 COWRITE=skills/cowrite-manuscript
 REVISE=skills/revise-manuscript
@@ -57,7 +57,7 @@ owned() {
 cd "$ROOT" || exit 1
 
 # Structural checks pin identities and valid resources, never prose headings or line counts.
-require skill-identity SKILL.md 'name: research-repo' 'description:'
+require skill-identity SKILL.md 'name: research-standard' 'description:'
 require profile-identity agents/research-code-simplifier.md 'name: research-code-simplifier' 'description:'
 links_ok=1
 while IFS= read -r path; do
@@ -191,9 +191,9 @@ require legacy-detection references/prerequisites.md 'detect.*earlier integratio
   'resolves to.*customized' 'leave.*unchanged' 'legacy policy' 'alias' 'generic simplifier' \
   'Claude Code.{0,120}repository copy.{0,80}generic simplifier'
 require plugin-resolution references/prerequisites.md 'plugin' 'marketplace' \
-  'research-repo-standard:research-repo' 'lucascamillomd/research-repo-standard'
+  'research-repo-standard:research-standard' 'lucascamillomd/research-repo-standard'
 require real-host-proof references/prerequisites.md 'real smoke test' \
-  '`research-repo` from the expected provenance' 'research-code-simplifier.*profile path' \
+  '`research-standard` from the expected provenance' 'research-code-simplifier.*profile path' \
   'launch.*profile.*delegated.*resolved and invoked' \
   'unavailable.*manual.*boundar.*not.*simulat' 'unavailable.*recovery'
 require readonly-target-policy AGENTS.md '(never|not).*copies.*AGENTS\.md.*README\.md.*SKILL\.md' \
@@ -208,7 +208,7 @@ require readme-integration README.md 'research-repo-standard' 'references/prereq
 forbid host-neutral-profile agents/research-code-simplifier.md \
   'model:|\.claude/agents|Claude Code|Anthropic|Codex|OpenAI'
 require simplifier-supported-use agents/research-code-simplifier.md \
-  'explicitly delegates' '`research-repo` skill' 'supported' 'callers.*wrappers' 'private' 'unsupported' \
+  'explicitly delegates' '`research-standard` skill' 'supported' 'callers.*wrappers' 'private' 'unsupported' \
   'public' 'scientific' 'behavior difference' '(unknown|uncertain).*leave|leave.*(unknown|uncertain)' \
   'tests.*behavioral contract before editing' 'without weakening' 'rerun covering tests' 'no justified edit succeeds'
 require simplifier-host-command agents/research-code-simplifier.md \
@@ -348,12 +348,12 @@ require deferred-pipeline references/bootstrap.md 'declares no output' 'defer th
   'pipeline is not built yet'
 owned deferred-pipeline-owner references/bootstrap.md 'first strict work that declares an output'
 require promotion-deferred references/promotion.md 'where set-up deferred the pipeline'
-# Entry skills: each names a moment, invokes research-repo first and owns no rule.
+# Entry skills: each names a moment, invokes research-standard first and owns no rule.
 for entry in "$SETUP" "$EXPLORE" "$PROMOTE"; do
   name="${entry#skills/}"
   require "entry-$name" "$entry"/SKILL.md "name: $name" 'description:' \
     'entry point' 'owns every rule' \
-    'resolve and invoke `research-repo-standard:research-repo`' \
+    'resolve and invoke `research-repo-standard:research-standard`' \
     'does not resolve.{0,40}stop'
   forbid "entry-$name-no-rules" "$entry"/SKILL.md \
     '\.\./|data/raw|results/exploratory|lab_notebook|full gate|standard gate|light path|clean checkout|specification|simplifier'

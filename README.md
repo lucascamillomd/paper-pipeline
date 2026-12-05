@@ -1,8 +1,8 @@
 # research-repo-standard
 
 Could a colleague reproduce Figure 1 from your repository? Open the project in **Claude Code** or
-**Codex** and ask for a read-only assessment. The `research-repo` skill traces the evidence in your
-files and identifies gaps you can address before sharing the study.
+**Codex** and ask for a read-only assessment. The `research-standard` skill traces the evidence in
+your files and identifies gaps you can address before sharing the study.
 
 The plugin also helps you start a new study, draw an editable schematic, write a LaTeX paper and
 respond to reviewers. Start with the task at hand.
@@ -69,10 +69,10 @@ In the Claude Code prompt, type the command, press **Tab** to complete the highl
 add your question.
 
 ```text
-/research-repo-standard:research-repo Assess this repo. Can a colleague reproduce Figure 1?
+/research-repo-standard:research-standard Assess this repo. Can a colleague reproduce Figure 1?
 ```
 
-![Claude Code with the research-repo slash command and a question about reproducing Figure 1](docs/assets/claude-code.png)
+![Claude Code with the research-standard slash command and a question about reproducing Figure 1](docs/assets/claude-code.png)
 
 </details>
 
@@ -94,7 +94,7 @@ $research-repo-standard:nature-schematic Draw the cohort selection workflow from
 
 | When you want to…                                                         | Use                                                        |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Assess a study repository, or maintain one that follows the standard      | [`research-repo`](skills/research-repo/SKILL.md)           |
+| Assess a study repository, or maintain one that follows the standard      | [`research-standard`](skills/research-standard/SKILL.md)   |
 | Start a new study repository                                              | [`research-setup`](skills/research-setup/SKILL.md)         |
 | Take a quick look or run a sweep that no finding relies on yet            | [`research-explore`](skills/research-explore/SKILL.md)     |
 | Turn an exploratory result into reproducible work a finding can rely on   | [`research-promote`](skills/research-promote/SKILL.md)     |
@@ -129,24 +129,24 @@ revision skill helps prepare `response.tex` and a marked copy against the submit
 
 Each skill bundles its own reference guides and visual examples. Open any file directly:
 
-**`research-repo`**
+**`research-standard`**
 
-- [Bootstrap](skills/research-repo/references/bootstrap.md) — project scaffold, Python/`uv`,
+- [Bootstrap](skills/research-standard/references/bootstrap.md) — project scaffold, Python/`uv`,
   Snakemake, Make, CI, logging, generated README and the deferred pipeline
-- [Governance](skills/research-repo/references/governance.md) — adoption assessments, lab notebook
-  records, authorization, output replacement, finalization and code review
-- [Prerequisites](skills/research-repo/references/prerequisites.md) — companion skills, host profile
-  setup, legacy-artifact checks and smoke tests
-- [Configuration](skills/research-repo/references/configuration.md) — concern-split YAML, strict
+- [Governance](skills/research-standard/references/governance.md) — adoption assessments, lab
+  notebook records, authorization, output replacement, finalization and code review
+- [Prerequisites](skills/research-standard/references/prerequisites.md) — companion skills, host
+  profile setup, legacy-artifact checks and smoke tests
+- [Configuration](skills/research-standard/references/configuration.md) — concern-split YAML, strict
   schemas, override guards and provenance manifests
-- [Data](skills/research-repo/references/data.md) — dataset registry, validation boundaries and
+- [Data](skills/research-standard/references/data.md) — dataset registry, validation boundaries and
   machine-readable data dictionaries
-- [Analysis](skills/research-repo/references/analysis.md) — confirmatory plans, inference reporting,
-  leakage prevention and independent scientific critique
-- [Promotion](skills/research-repo/references/promotion.md) — turning an exploratory result into a
-  declared, regenerated one before a finding relies on it.
-- [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication scope, paths,
-  schematic records and exploratory QA
+- [Analysis](skills/research-standard/references/analysis.md) — confirmatory plans, inference
+  reporting, leakage prevention and independent scientific critique
+- [Promotion](skills/research-standard/references/promotion.md) — turning an exploratory result into
+  a declared, regenerated one before a finding relies on it.
+- [Figures](skills/research-standard/references/figures.md) — exploratory vs. publication scope,
+  paths, schematic records and exploratory QA
 
 **`multipanel-figure`**
 
@@ -187,7 +187,7 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 <summary><strong>Host integration and prerequisites</strong> · Companion skills and the code simplifier</summary>
 
 Some tasks call for companion skills, such as statistical review or citation checking. The
-[prerequisites guide](skills/research-repo/references/prerequisites.md) lists them by task and
+[prerequisites guide](skills/research-standard/references/prerequisites.md) lists them by task and
 explains how to check that the host can find and invoke the expected skill.
 
 Claude Code supplies the `research-repo-standard:research-code-simplifier` agent through the plugin.

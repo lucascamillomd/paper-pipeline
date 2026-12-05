@@ -13,16 +13,16 @@ Plan, draw, assemble and check a publication figure. This skill owns the figure 
 naming, figure data, assembly, publication exports and rendered-output QA.
 [references/style.md](references/style.md) owns visual style.
 
-In a repository that follows `research-repo`, its `references/figures.md` owns paths, code location
-and records, and its gates govern scientific choices. Elsewhere follow the project's layout. Where
-it has none, write exports to `figures/<figure_id>/<format>/`, figure data to
+In a repository that follows `research-standard`, its `references/figures.md` owns paths, code
+location and records, and its gates govern scientific choices. Elsewhere follow the project's
+layout. Where it has none, write exports to `figures/<figure_id>/<format>/`, figure data to
 `figure_data/<figure_id>/` and the contract to `docs/FIGURE_CONTRACT.md`.
 
 ## Before plotting
 
 Resolve `nature-figure` and `nature-schematic` by exact name when their step comes. If one is
 missing, say so and continue with every other step, the exemplars and the style reference included.
-In a repository that follows `research-repo`, follow its `references/prerequisites.md` instead.
+In a repository that follows `research-standard`, follow its `references/prerequisites.md` instead.
 
 Invoke `nature-figure` for figure strategy, backend and technical checks. After invoking
 `nature-figure`, view all [bundled exemplars](assets/figure-exemplars/) and infer their visual style

@@ -12,8 +12,9 @@ Build a schematic as editable vector art in the style recorded in
 [references/style.md](references/style.md). No image-generation model takes part. Every shape is
 drawn in code or comes from an asset whose source, licence and credit line you record.
 
-In a repository that follows `research-repo`, its `references/figures.md` owns paths and records. A
-schematic panel of a paper figure takes its names, export formats and cell from `multipanel-figure`.
+In a repository that follows `research-standard`, its `references/figures.md` owns paths and
+records. A schematic panel of a paper figure takes its names, export formats and cell from
+`multipanel-figure`.
 
 ## Brief
 

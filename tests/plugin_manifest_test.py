@@ -13,7 +13,7 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
 NAME = "research-repo-standard"
-SKILL = "research-repo"
+SKILL = "research-standard"
 
 
 def load(relative_path):
@@ -52,7 +52,7 @@ class PluginManifests(unittest.TestCase):
         for name in ("research-setup", "research-explore", "research-promote"):
             skill = (SOURCE / "skills" / name / "SKILL.md").read_text()
             self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
-            # An entry skill bundles nothing: research-repo owns the references.
+            # An entry skill bundles nothing: research-standard owns the references.
             self.assertEqual([path.name for path in (SOURCE / "skills" / name).iterdir()], ["SKILL.md"])
 
     def test_schematic_skill_ships_in_the_same_plugin(self):
