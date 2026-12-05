@@ -53,16 +53,6 @@ first.
 > me which steps another researcher could reproduce. Leave the files as they are.
 
 <details>
-<summary><strong>Watch the 12-second demo</strong> · Select a skill by name in either CLI</summary>
-
-![Terminal captures showing skill selection and prompt entry in Claude Code, then Codex](docs/assets/skill-selection.gif)
-
-The loop shows the skill picker and the prompt ready to send in each CLI. The stills below include
-copyable examples.
-
-</details>
-
-<details>
 <summary><strong>Claude Code example</strong> · Assess a repository with a slash command</summary>
 
 In the Claude Code prompt, type the command, press **Tab** to complete the highlighted skill, then
@@ -71,8 +61,6 @@ add your question.
 ```text
 /research-repo-standard:research-standard Assess this repo. Can a colleague reproduce Figure 1?
 ```
-
-![Claude Code with the research-standard slash command and a question about reproducing Figure 1](docs/assets/claude-code.png)
 
 </details>
 
@@ -85,8 +73,6 @@ to insert the skill, then describe the figure.
 ```text
 $research-repo-standard:nature-schematic Draw the cohort selection workflow from the Methods.
 ```
-
-![Codex with the nature-schematic skill selected and a request for a cohort selection diagram](docs/assets/codex.png)
 
 </details>
 
