@@ -13,6 +13,9 @@ COWRITE=skills/cowrite-manuscript
 REVISE=skills/revise-manuscript
 COUNCIL=skills/council
 FIGURE=skills/multipanel-figure
+SETUP=skills/research-setup
+EXPLORE=skills/research-explore
+PROMOTE=skills/research-promote
 src() {
   case "$1" in
     SKILL.md | references/*) printf '%s/%s\n' "$SKILL_DIR" "$1" ;;
@@ -43,7 +46,8 @@ owned() {
   for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md agents/*.md \
     "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
     "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
-    "$FIGURE"/SKILL.md "$FIGURE"/references/*.md; do
+    "$FIGURE"/SKILL.md "$FIGURE"/references/*.md \
+    "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md; do
     [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
@@ -63,7 +67,8 @@ done < <(grep -Eho 'references/[a-z-]+\.md|agents/research-code-simplifier\.md' 
 for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md \
   "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
   "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
-  "$FIGURE"/SKILL.md "$FIGURE"/references/*.md agents/*.md; do
+  "$FIGURE"/SKILL.md "$FIGURE"/references/*.md agents/*.md \
+  "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md; do
   [[ -f "$file" ]] || continue
   dir="$(dirname "$file")"
   while IFS= read -r target; do
@@ -343,6 +348,27 @@ require deferred-pipeline references/bootstrap.md 'declares no output' 'defer th
   'pipeline is not built yet'
 owned deferred-pipeline-owner references/bootstrap.md 'first strict work that declares an output'
 require promotion-deferred references/promotion.md 'where set-up deferred the pipeline'
+# Entry skills: each names a moment, invokes research-repo first and owns no rule.
+for entry in "$SETUP" "$EXPLORE" "$PROMOTE"; do
+  name="${entry#skills/}"
+  require "entry-$name" "$entry"/SKILL.md "name: $name" 'description:' \
+    'entry point' 'owns every rule' \
+    'resolve and invoke `research-repo-standard:research-repo`' \
+    'does not resolve.{0,40}stop'
+  forbid "entry-$name-no-rules" "$entry"/SKILL.md \
+    '\.\./|data/raw|results/exploratory|lab_notebook|full gate|standard gate|light path|clean checkout|specification|simplifier'
+done
+require entry-setup-owner "$SETUP"/SKILL.md 'references/bootstrap\.md' 'design and interview' \
+  'does not apply to an existing repository'
+require entry-explore-owner "$EXPLORE"/SKILL.md 'stage section' 'does not make (the )?work exploring' \
+  'does not follow the standard' 'own conventions' 'no adoption'
+require entry-promote-owner "$PROMOTE"/SKILL.md 'references/promotion\.md' \
+  'no strict work to promote into' 'adoption assessment'
+forbid entry-routing-one-way SKILL.md 'research-(setup|explore|promote)'
+require entry-readme README.md 'skills/research-setup/SKILL\.md' \
+  'skills/research-explore/SKILL\.md' 'skills/research-promote/SKILL\.md'
+require entry-source-ownership AGENTS.md \
+  'research-setup.{0,120}research-explore.{0,120}research-promote.{0,160}own no rule'
 require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
   'retained scientific experiments follow'
 require stage-critique references/analysis.md 'exploring work.{0,80}needs no critique'

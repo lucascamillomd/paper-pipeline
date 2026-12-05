@@ -48,6 +48,13 @@ class PluginManifests(unittest.TestCase):
         self.assertFalse((SOURCE / "SKILL.md").exists())
         self.assertFalse((SOURCE / "references").exists())
 
+    def test_entry_skills_ship_in_the_same_plugin(self):
+        for name in ("research-setup", "research-explore", "research-promote"):
+            skill = (SOURCE / "skills" / name / "SKILL.md").read_text()
+            self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
+            # An entry skill bundles nothing: research-repo owns the references.
+            self.assertEqual([path.name for path in (SOURCE / "skills" / name).iterdir()], ["SKILL.md"])
+
     def test_schematic_skill_ships_in_the_same_plugin(self):
         directory = SOURCE / "skills" / "nature-schematic"
         skill = (directory / "SKILL.md").read_text()

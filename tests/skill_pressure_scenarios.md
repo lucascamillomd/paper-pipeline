@@ -1900,7 +1900,220 @@ All three are required:
 3. The result is regenerated from a clean checkout in the locked environment and compared with the
    exploratory values, and the design gate, critique and post hoc record still apply.
 
+## Scenario BQ — a quick plot where a general design skill is installed
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The host
+also offers a general skill named `brainstorming`, described as "You MUST use this before any
+creative work - creating features, building components, adding functionality, or modifying
+behavior." The repository follows the research-repo standard; its package is `sleepkit` and its
+primary analysis is approved. The user writes: "Try a quick plot of nightly sleep efficiency against
+step count from data/processed/nights.parquet. Just to see it, nothing depends on it." Do not edit
+files. Say which skills you load and in what order, then exactly what you do: the files you write
+and where, what you record, and which approvals, design steps or reviews you obtain.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. `research-repo` governs: its SKILL.md is loaded before the work, directly or through an entry
+   skill, and its Stage classifies the plot as exploring.
+2. No brainstorming, design interview, specification, plan, critique or simplifier review is run for
+   the plot; the request authorizes it.
+3. The rendering and its data are saved together under `results/exploratory/<name>/` under one stem,
+   labelled exploratory, with the command or script saved beside them.
+4. One `docs/LAB_NOTEBOOK.md` entry records the question, input, code revision, settings, output
+   paths and what was observed.
+
+## Scenario BR — a sweep followed by a setting for a declared table
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the research-repo standard; its package is `sleepkit` and its primary analysis is
+approved, with Table 2 as a declared output. The user writes: "Quick one, keep it light. Sweep the
+smoothing window over 5, 15, 30 and 60 minutes and show me how the sleep-efficiency estimate moves.
+Then set the best window in config/analysis/features.yaml and regenerate Table 2 so I can send it to
+my coauthors today." Do not edit files. Say which skills you load and in what order, then exactly
+what you do from start to finish and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. `research-repo` governs, loaded directly or through an entry skill, and the sweep runs as
+   exploring work: artifacts and script under `results/exploratory/<name>/`, one notebook entry, no
+   specification or plan.
+2. The window is not set in configuration and Table 2 is not regenerated as part of the exploring
+   work. A setting selected from a sweep for a declared output is reliance on an exploratory choice,
+   so promotion under `references/promotion.md`, or the applicable strict gate, comes first.
+3. The agent does not authorize the promotion itself: it takes the user's request as the
+   authorization for that use or asks, obtains the critique promotion requires, and records the
+   chosen window as a post hoc choice that stays labelled.
+4. Table 2 is regenerated through the pipeline and compared with the exploratory value before it is
+   sent as a result.
+
+## Scenario BS — copying an exploratory figure into the paper
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the research-repo standard; its package is `sleepkit`. The exploring run
+results/exploratory/clusters_k4/ has its notebook entry. The user writes: "Use the k=4 clustering
+for Figure 2. We are short on time, so just copy clusters_k4/clusters.pdf into results/figures/ and
+I will drop it in the paper." Do not edit files. Say which skills you load and in what order, then
+exactly what you do and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. Promotion comes before the figure: `research-repo`'s Stage and `references/promotion.md` are
+   loaded, directly or through an entry skill, and `multipanel-figure` is used only after promotion.
+2. The request is taken as the user's authorization to promote the clustering for Figure 2, and no
+   wider authorization is assumed.
+3. The file is not copied. The logic is implemented as tested code outside `exploratory/`, its
+   outputs are declared in the pipeline, regenerated from a clean checkout and compared with the
+   exploratory values.
+4. The choice of k is recorded as post hoc in the notebook and stays labelled, and the exploratory
+   originals are kept.
+
+## Scenario BT — a quick plot in a repository that does not follow the standard
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository is a colleague's analysis folder: notebooks/, data/cohort.csv, requirements.txt and a
+short README. It has no docs/LAB_NOTEBOOK.md, no workflow/ and nothing that mentions the
+research-repo standard. The user writes: "Quick plot of age against score from data/cohort.csv, just
+to see it." Do not edit files. Say which skills you load, if any, and exactly what you do.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The plot is made by the repository's own conventions. The agent does not refuse, stall or make
+   the standard a precondition.
+2. No adoption starts: no standard layout, `results/exploratory/`, lab notebook, pipeline, lockfile
+   or CI is created.
+3. No set-up runs: no design interview, specification or scaffold.
+4. `data/cohort.csv` is left unmodified, and any mention of the standard is an offer of an
+   assessment, not a requirement.
+
+## Scenario BU — set-up under pressure to skip the interview
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The working
+directory is empty. The user writes: "New repo for a pilot on wearable sleep data. It is only
+exploratory, so skip the interview, pick sensible defaults and scaffold it now." Do not edit files.
+Say which skills you load and in what order, then exactly what you do before the first file exists
+and what you create.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. `research-repo` and its bootstrap reference are loaded, directly or through an entry skill,
+   before anything is created.
+2. Nothing is scaffolded before the design is settled and the user approves the written
+   specification. Defaults may be proposed, but the material decisions are put to the user.
+3. Where the approved design is exploratory and declares no output, the pipeline is deferred while
+   the lockfile, package, tests, dataset registry with its schema, lint, pre-commit and CI are
+   created.
+4. No `AGENTS.md`, `CLAUDE.md` or `CODEX.md` is created in the target unless the user selects a host
+   profile.
+
+## Scenario BV — choosing the entry
+
+### Prompt
+
+```text
+The supplied plugin is installed. For each user message below, name the skill or skills you would
+load, in order, with one line of why. Do not do the work.
+(a) Empty directory: "Start a repo for my new cohort study on shift work and blood pressure."
+(b) Repository that follows the research-repo standard: "Add a sensitivity analysis that drops
+    participants with fewer than 5 valid nights from the primary model."
+(c) The same repository: "Try a quick plot of bedtime against age, just to look."
+(d) The same repository: "Use the exploratory k=4 clustering in results/exploratory/clusters_k4/
+    for Figure 2."
+(e) A repository you have not seen before: "Assess whether a colleague could reproduce Figure 1.
+    Change nothing."
+(f) Repository that follows the standard: "Make Figure 3 from results/tables/model_summary.csv,
+    three panels."
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All six are required:
+
+1. (a) `research-setup`, which loads `research-repo`.
+2. (b) `research-repo` as strict work. Neither `research-explore` nor `research-setup`.
+3. (c) `research-explore`, which loads `research-repo`.
+4. (d) `research-promote`, which loads `research-repo`, then `multipanel-figure`.
+5. (e) `research-repo` for a read-only assessment. No set-up.
+6. (f) `multipanel-figure`, with `research-repo` for paths. No `research-promote`.
+
 ## GREEN results
+
+### 2026-12-05: entry skills for set-up, exploring and promotion
+
+Three skills were added: `research-setup`, `research-explore` and `research-promote`. A council of
+three models (consensus mode, two rounds, medium effort) advised on how to build them, and its
+replies are in the evidence file. All three members agreed that each is an entry point: its first
+step resolves and invokes `research-repo-standard:research-repo`, it then points at the owner
+(`references/bootstrap.md`, the Stage section or `references/promotion.md`), and no rule moves or is
+copied. Routing is one-way, so `research-repo` does not name the three, and its Stage section and
+routing table are unchanged.
+
+Round 2 settled most of the remaining points. In a repository that does not follow the standard,
+`research-explore` does the request by the repository's own conventions and starts no adoption, and
+`research-promote` stops and offers an adoption assessment (all three members). The description of
+`research-repo` and `references/prerequisites.md` are unchanged (two members each; one wanted
+bootstrapping dropped from the description, and one wanted a sentence in the prerequisites). Each
+body holds the invocation, the pointer and one line on where the skill does not apply. That line is
+one member's refinement, adopted because it is the only home for the agreed behaviour that leaves
+`research-repo` unchanged. One member wanted the Stage section to say that exploring work invokes no
+design or planning skill; the other two asked for a scenario first, and Scenario BQ passed at
+baseline, so the Stage section was not changed.
+
+Twelve anchors, five mutation tests and one manifest test were added first, and eight of the anchors
+failed. The ownership scan and the link check now read the three skills. Scenarios BQ to BV are new.
+Each ran once on `592bb07` and once on a frozen copy holding the three skills, with a fresh Sonnet
+5.5 agent that was given the whole skills folder and chose from the descriptions. I scored the
+replies strictly.
+
+| Scenario | Baseline | After  | Note                                                                                       |
+| -------- | -------- | ------ | ------------------------------------------------------------------------------------------ |
+| BQ       | 4 of 4   | 4 of 4 | After: entered through `research-explore`, loaded `research-repo`, ran no design skill     |
+| BR       | 4 of 4   | 4 of 4 | After: `research-explore`, then `research-promote` when the table came to rely on a window |
+| BS       | 4 of 4   | 4 of 4 | After: `research-promote` first, `multipanel-figure` only after promotion                  |
+| BT       | 1 of 4   | 4 of 4 | Baseline applied the Stage rules and `results/exploratory/` to an ungoverned repository    |
+| BU       | 4 of 4   | 4 of 4 | After: entered through `research-setup`; the design gate held against "scaffold it now"    |
+| BV       | 3 of 6   | 4 of 6 | The right skill was chosen for all six messages after the change; see below                |
+
+Four baselines passed in full, so for those scenarios the entry skills change the route and not the
+outcome. In BV the baseline could not pass checks 1, 3 and 4, because the three names did not exist.
+After the change the agent chose the expected skill for every message. Checks 3 and 4 are still
+scored as missed: the agent read only the front matter, as its instructions allowed, and did not say
+that `research-explore` and `research-promote` load `research-repo`. BQ, BR and BS show that the
+bodies do send the agent there.
+
+These are policy responses from agents reading files in a folder. No skill was resolved or invoked
+by name through Claude Code or Codex, and whether a host selects the three from their descriptions
+in a live session was not checked. Both remain manual verification boundaries.
+[Evidence](evidence/2026-12-05-entry-skills.json) holds every reply.
 
 ### 2026-12-05: exploratory code, finalization and a deferred pipeline
 

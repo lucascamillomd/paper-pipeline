@@ -94,7 +94,10 @@ $research-repo-standard:nature-schematic Draw the cohort selection workflow from
 
 | When you want to…                                                         | Use                                                        |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Start a study repository or assess an existing one                        | [`research-repo`](skills/research-repo/SKILL.md)           |
+| Assess a study repository, or maintain one that follows the standard      | [`research-repo`](skills/research-repo/SKILL.md)           |
+| Start a new study repository                                              | [`research-setup`](skills/research-setup/SKILL.md)         |
+| Take a quick look or run a sweep that no finding relies on yet            | [`research-explore`](skills/research-explore/SKILL.md)     |
+| Turn an exploratory result into reproducible work a finding can rely on   | [`research-promote`](skills/research-promote/SKILL.md)     |
 | Make a multi-panel figure for a paper, from contract to final-size checks | [`multipanel-figure`](skills/multipanel-figure/SKILL.md)   |
 | Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
 | Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |

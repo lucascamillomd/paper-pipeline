@@ -1,0 +1,21 @@
+---
+name: research-setup
+description:
+  Use when the user wants to start a new repository for a scientific analysis, study or paper, such
+  as "set up a repo for this study". Interviews, agrees the design, then scaffolds under
+  `research-repo`. Not for assessing or adopting an existing repository (use `research-repo`), for
+  starting one analysis inside a repository, or for general software.
+---
+
+# Set up a research repository
+
+This skill is an entry point. `research-repo` owns every rule, and nothing here replaces one.
+
+Resolve and invoke `research-repo-standard:research-repo` before anything else, and read its
+SKILL.md in full. If it does not resolve, stop and tell the user. Never work from this page alone.
+
+Then follow its routing for a new repository: its `references/bootstrap.md`, starting with design
+and interview.
+
+This skill does not apply to an existing repository. `research-repo` routes its assessment, adoption
+and changes.

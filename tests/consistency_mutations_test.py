@@ -25,6 +25,9 @@ REVISE = "skills/revise-manuscript/SKILL.md"
 COUNCIL = "skills/council/SKILL.md"
 FIGURE = "skills/multipanel-figure/SKILL.md"
 FIGURE_STYLE = "skills/multipanel-figure/references/style.md"
+SETUP = "skills/research-setup/SKILL.md"
+EXPLORE = "skills/research-explore/SKILL.md"
+PROMOTE = "skills/research-promote/SKILL.md"
 
 
 class ConsistencyMutations(unittest.TestCase):
@@ -261,6 +264,28 @@ class ConsistencyMutations(unittest.TestCase):
             r"lint,\s+pre-commit\s+and\s+CI\s+are\s+created\s+at\s+set-up",
         )
         self.assert_rejected_by("deferred-pipeline")
+
+    def test_entry_invocation_removal(self):
+        self.remove_phrase(EXPLORE, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-repo`")
+        self.assert_rejected_by("entry-research-explore")
+
+    def test_entry_rule_copied_into_entry(self):
+        path = self.snapshot / EXPLORE
+        path.write_text(path.read_text() + "\nWrite artifacts under `results/exploratory/<name>/`.\n")
+        self.assert_rejected_by("entry-research-explore-no-rules")
+
+    def test_entry_explore_ungoverned_removal(self):
+        self.remove_phrase(EXPLORE, r"create\s+no\s+layout\s+and\s+start\s+no\s+adoption")
+        self.assert_rejected_by("entry-explore-owner")
+
+    def test_entry_promote_ungoverned_removal(self):
+        self.remove_phrase(PROMOTE, r"there\s+is\s+no\s+strict\s+work\s+to\s+promote\s+into")
+        self.assert_rejected_by("entry-promote-owner")
+
+    def test_entry_routing_back_from_research_repo(self):
+        path = self.snapshot / (SKILL + "SKILL.md")
+        path.write_text(path.read_text() + "\nFor a quick look, invoke `research-explore`.\n")
+        self.assert_rejected_by("entry-routing-one-way")
 
     def test_promotion_copy_ban_removal(self):
         self.remove_phrase(
