@@ -1,17 +1,15 @@
 # Reference: plots and figures in the repository
 
-This contract owns figure delivery scope, exploratory plots, where figure code, exports, figure data
-and records live, and the records a schematic panel keeps. `multipanel-figure` owns how a
-publication figure is planned, styled, named, assembled, exported, and checked.
+This contract owns figure delivery scope, where figure code, exports, figure data and records live,
+and the records a schematic panel keeps. `research-explore` owns how an exploratory plot is made,
+saved and checked. `multipanel-figure` owns how a publication figure is planned, styled, named,
+assembled, exported, and checked.
 
 ## Scope
 
-**Exploratory delivery** produces the requested artifact, such as a single PNG for a lab meeting,
-with traceable source data, exploratory labeling, accurate units and statistics, and visual
-inspection of that actual rendering. Reuse the user's supplied axes, plot type, inputs, and output
-path. Record the figure identifier, inputs, transformation, units, output, and exploratory status in
-the existing figure record or notebook; a separate full figure contract and another approval are not
-required. Do not invent a conclusion or promote the plot to confirmatory evidence.
+**Exploratory delivery** is exploring work under SKILL.md's Stage. Resolve and invoke
+`research-explore` for it, using `references/prerequisites.md`. It needs no figure contract and no
+publication exports.
 
 **Publication delivery** requires the pre-plot contract, figure data, editable exports and
 publication QA of `multipanel-figure`. Resolve and invoke `multipanel-figure` for publication figure
@@ -40,12 +38,6 @@ The publication contract and its QA record live in `docs/FIGURE_CONTRACT.md`. Ex
 extension and never directly in `results/figures/<figure_id>/`. Figure data go to
 `results/figure_data/<figure_id>/`.
 
-An exploratory plot is exploring work under SKILL.md's Stage. Save the requested rendering and the
-data behind every quantitative mark, as tidy CSV or TSV with the individual observations behind any
-summary unless a data-use restriction forbids it, together in `results/exploratory/<name>/` under
-one stem. Export only the requested formats, and preserve an explicitly requested output path. Its
-script may stay beside its outputs.
-
 A figure without a manuscript slot, exploratory ones included, uses `fig_<short_descriptive_name>`
 as identifier and stem prefix. When it gets a slot, rename it in the figure record, the
 `src/<package_name>/figures/<figure_id>/` package, and the `results/figures/` and
@@ -71,10 +63,3 @@ publication schematic only after the user authorizes it for that panel. Check th
 current policy on generated images and tell the user what it says before they decide. Report
 submission eligibility separately from visual quality. Under image-integrity notes, record the
 image's origin, the shapes derived from it, and any use of it as a layout guide.
-
-## Exploratory QA
-
-Open and visually inspect the actual requested rendering and verify the data behind every
-quantitative mark. Check that units, labels, and statistics are accurate and that nothing overlaps
-or is clipped, and record the outcome in the figure record. An inaccessible renderer remains an
-explicit QA boundary, never an inferred pass.

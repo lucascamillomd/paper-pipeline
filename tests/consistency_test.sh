@@ -319,10 +319,9 @@ require independent-science references/analysis.md 'before deciding or implement
   'material finding.*recorded rationale' 'governance.md' 'guidance, not evidence'
 
 # Stage: exploring work is light, strict work keeps its gates, and promotion is explicit.
-require stage SKILL.md 'intended use determines the stage' 'results/exploratory/<name>/' \
-  'never a full gate' 'no specification, plan, independent critique, simplifier review' \
-  'save the command or runnable script' 'entry may cover a coherent sweep' \
-  'safety floor applies at both stages' 'takes the applicable strict gate' \
+require stage SKILL.md 'intended use determines the stage' \
+  'resolve and invoke `research-explore`' 'items 1, 2, 4, 5 and 6 bind exploring work' \
+  'takes the applicable strict gate' \
   'calling work exploring never moves it out of a gate' 'work as strict' \
   'choice made after inspecting results' 'settings selected from a sweep' 'reviewer replies' \
   'only the user authorizes promotion' 'references/promotion\.md' \
@@ -333,8 +332,37 @@ require promotion references/promotion.md 'promote nothing from memory' \
   'compare the regenerated values' 'post hoc' 'never makes an analysis prespecified' \
   'independent critique' 'simplifier review' 'preserve the exploratory artifacts'
 owned promotion-owner references/promotion.md 'never copy a file out of'
-require stage-code-location SKILL.md 'src/<package_name>/exploratory/' 'scripts/exploratory/' \
-  'never import or read anything under an exploratory path'
+require stage-code-location SKILL.md 'never import or read anything under an exploratory path'
+# The exploring skill owns how exploring work is done and restates the floor items that bind it.
+require explore-skill "$EXPLORE"/SKILL.md 'name: research-explore' 'description:' \
+  'results/exploratory/<name>/' 'no specification, plan, independent critique, simplifier review' \
+  'no design or planning skill' 'save the command or runnable script' \
+  'explicit arguments recorded with the run' 'entry may cover a coherent sweep' \
+  'src/<package_name>/exploratory/' 'scripts/exploratory/' 'calling work exploring does not make it so' \
+  'all exploring work needs' 'loaded only at the hand-over' 'label them exploratory'
+owned explore-owner "$EXPLORE"/SKILL.md 'save the command or runnable script'
+require explore-limits "$EXPLORE"/SKILL.md 'restate.{0,60}safety floor.{0,30}governs if they differ' \
+  'take precedence' 'never modify anything under .data/raw/' \
+  'never skip, disable or loosen a check' 'label every exploratory artifact and observation' \
+  'never state one as a finding' 'missingness before excluding or imputing' \
+  'seed whenever randomness is used'
+require explore-plots "$EXPLORE"/SKILL.md 'requested artifact' 'only the requested formats' \
+  'data behind every quantitative mark.{0,80}tidy CSV or TSV' 'starts with .fig_.' \
+  'visually inspect the actual rendering' 'QA boundary' 'invent a conclusion'
+require explore-handover "$EXPLORE"/SKILL.md \
+  'invoke `research-repo-standard:research-standard` before' 'strict work consumes' \
+  'choice made after inspecting results' 'exploring part still follows this page'
+require explore-ungoverned "$EXPLORE"/SKILL.md 'does not follow the standard' 'own conventions' \
+  'create no standard folders' 'no adoption' 'only if the user asked'
+require explore-capability references/prerequisites.md 'research-repo-standard:research-explore'
+# Light set-up: an exploratory project that declares no output scaffolds without the full gate.
+require light-setup references/bootstrap.md 'exploratory and declares no output.{0,40}not a full gate' \
+  'data-use limits' 'remote or to public CI' 'request and these answers authorize the scaffold' \
+  'README and the first .docs/LAB_NOTEBOOK\.md. entry' 'no specification, implementation plan' \
+  'profile and smoke test wait' \
+  'full gate comes before the first strict work that declares an output' \
+  'declares an output.{0,60}takes the full gate'
+owned light-setup-owner references/bootstrap.md 'request and these answers authorize the scaffold'
 require stage-import-test references/bootstrap.md 'src/<package_name>/.{0,40}exploratory/' \
   'test.{0,160}fails when.{0,200}<package_name>\.exploratory'
 require finalization references/governance.md 'only the user starts it' \
@@ -344,12 +372,13 @@ owned finalization-owner references/governance.md 'no in-tree archive'
 require promotion-code references/promotion.md 'outside .exploratory/.' 'disposition at finalization'
 require deferred-pipeline references/bootstrap.md 'declares no output' 'defer the pipeline' \
   'config/analysis/' 'manifest rule' 'lint, pre-commit and CI are created at set-up' \
-  'first strict work that declares an output' 'first promotion' 'lock again and run CI' \
+  'add the deferred parts before the first strict work that declares an output.{0,40}first promotion' \
+  'lock again and run CI' \
   'pipeline is not built yet'
 owned deferred-pipeline-owner references/bootstrap.md 'first strict work that declares an output'
 require promotion-deferred references/promotion.md 'where set-up deferred the pipeline'
 # Entry skills: each names a moment, invokes research-standard first and owns no rule.
-for entry in "$SETUP" "$EXPLORE" "$PROMOTE"; do
+for entry in "$SETUP" "$PROMOTE"; do
   name="${entry#skills/}"
   require "entry-$name" "$entry"/SKILL.md "name: $name" 'description:' \
     'entry point' 'owns every rule' \
@@ -360,27 +389,25 @@ for entry in "$SETUP" "$EXPLORE" "$PROMOTE"; do
 done
 require entry-setup-owner "$SETUP"/SKILL.md 'references/bootstrap\.md' 'design and interview' \
   'does not apply to an existing repository'
-require entry-explore-owner "$EXPLORE"/SKILL.md 'stage section' 'does not make (the )?work exploring' \
-  'does not follow the standard' 'own conventions' 'no adoption'
 require entry-promote-owner "$PROMOTE"/SKILL.md 'references/promotion\.md' \
   'no strict work to promote into' 'adoption assessment'
-forbid entry-routing-one-way SKILL.md 'research-(setup|explore|promote)'
+forbid entry-routing-one-way SKILL.md 'research-(setup|promote)'
 require entry-readme README.md 'skills/research-setup/SKILL\.md' \
   'skills/research-explore/SKILL\.md' 'skills/research-promote/SKILL\.md'
-require entry-source-ownership AGENTS.md \
-  'research-setup.{0,120}research-explore.{0,120}research-promote.{0,160}own no rule'
+require entry-source-ownership AGENTS.md 'research-explore.{0,40}owns exploring work' \
+  'research-setup.{0,60}research-promote.{0,160}own no rule'
 require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
   'retained scientific experiments follow'
 require stage-critique references/analysis.md 'exploring work.{0,80}needs no critique'
 require stage-manifest references/configuration.md 'exploring work writes no manifest'
-require stage-figure-path references/figures.md 'results/exploratory/<name>/'
+require stage-figure-path references/figures.md 'invoke `research-explore`'
 require stage-scaffold references/bootstrap.md 'exploratory/'
 require stage-manuscript "$COWRITE"/SKILL.md 'results/exploratory/.{0,160}promot'
 require stage-revision "$REVISE"/SKILL.md 'results/exploratory/.{0,160}promot'
 
 # Exploratory work keeps traceability and observed QA; publication keeps editable delivery.
 require scoped-figures references/figures.md 'exploratory' 'publication' \
-  'invoke `multipanel-figure`' 'PNG' 'requested format' 'traceab' 'visually inspect' \
+  'invoke `multipanel-figure`' 'PNG' \
   'Python.*default|default.*Python' 'approved.*backend|backend.*approved'
 require publication-figure-contract "$FIGURE"/SKILL.md 'docs/FIGURE_CONTRACT.md' 'core conclusion' \
   'evidence hierarchy' 'panel map' 'image-integrity' 'reviewer risk' 'required export formats' \
@@ -396,8 +423,7 @@ require figure-naming-and-assembly "$FIGURE"/SKILL.md 'main_figure_<n>' 'extende
 # The repository reference keeps the paths, the exploratory name and the code location.
 require figure-repository-paths references/figures.md 'fig_<short_descriptive_name>' 'slot.*rename' \
   'results/figures/<figure_id>/<format>/' 'results/figure_data/<figure_id>/' 'docs/FIGURE_CONTRACT.md' \
-  'thin orchestration' 'src/<package_name>/figures/<figure_id>/' \
-  'exploratory plot.{0,200}data behind every quantitative mark.{0,40}tidy CSV or TSV'
+  'thin orchestration' 'src/<package_name>/figures/<figure_id>/'
 owned figure-exploratory-name-owner references/figures.md 'fig_<short_descriptive_name>'
 require figure-encoding-and-qa "$FIGURE"/SKILL.md 'same.*color.*marker.*ordering' \
   'overlap or clip' 'defensible scales' 'replicate definitions' 'scale bars' 'gamma.*stitching.*reuse'

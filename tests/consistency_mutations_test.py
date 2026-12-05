@@ -212,10 +212,30 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_exploratory_figure_data_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
-            r"and\s+the\s+data\s+behind\s+every\s+quantitative\s+mark.*?forbids\s+it,",
+            EXPLORE, r"and\s+the\s+data\s+behind\s+every\s+quantitative\s+mark"
         )
-        self.assert_rejected_by("figure-repository-paths")
+        self.assert_rejected_by("explore-plots")
+
+    def test_explore_limit_removal(self):
+        self.remove_phrase(EXPLORE, r"Never\s+skip,\s+disable\s+or\s+loosen\s+a\s+check[^.]*\.")
+        self.assert_rejected_by("explore-limits")
+
+    def test_explore_handover_removal(self):
+        self.remove_phrase(
+            EXPLORE, r"invoke\s+`research-repo-standard:research-standard`\s+before"
+        )
+        self.assert_rejected_by("explore-handover")
+
+    def test_stage_route_to_explore_removal(self):
+        self.remove_phrase(SKILL + "SKILL.md", r"Resolve\s+and\s+invoke\s+`research-explore`")
+        self.assert_rejected_by("stage")
+
+    def test_light_setup_authorization_removal(self):
+        self.remove_phrase(
+            SKILL + "references/bootstrap.md",
+            r"The\s+request\s+and\s+these\s+answers\s+authorize\s+the\s+scaffold\.",
+        )
+        self.assert_rejected_by("light-setup")
 
     def test_stage_promotion_authority_removal(self):
         self.remove_phrase(SKILL + "SKILL.md", r"Only\s+the\s+user\s+authorizes\s+promotion\.")
@@ -266,25 +286,25 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("deferred-pipeline")
 
     def test_entry_invocation_removal(self):
-        self.remove_phrase(EXPLORE, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-standard`")
-        self.assert_rejected_by("entry-research-explore")
+        self.remove_phrase(SETUP, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-standard`")
+        self.assert_rejected_by("entry-research-setup")
 
     def test_entry_rule_copied_into_entry(self):
-        path = self.snapshot / EXPLORE
+        path = self.snapshot / SETUP
         path.write_text(path.read_text() + "\nWrite artifacts under `results/exploratory/<name>/`.\n")
-        self.assert_rejected_by("entry-research-explore-no-rules")
+        self.assert_rejected_by("entry-research-setup-no-rules")
 
-    def test_entry_explore_ungoverned_removal(self):
-        self.remove_phrase(EXPLORE, r"create\s+no\s+layout\s+and\s+start\s+no\s+adoption")
-        self.assert_rejected_by("entry-explore-owner")
+    def test_explore_ungoverned_removal(self):
+        self.remove_phrase(EXPLORE, r"create\s+no\s+standard\s+folders\s+or\s+notebook,")
+        self.assert_rejected_by("explore-ungoverned")
 
     def test_entry_promote_ungoverned_removal(self):
         self.remove_phrase(PROMOTE, r"there\s+is\s+no\s+strict\s+work\s+to\s+promote\s+into")
         self.assert_rejected_by("entry-promote-owner")
 
-    def test_entry_routing_back_from_research_repo(self):
+    def test_entry_routing_back_from_research_standard(self):
         path = self.snapshot / (SKILL + "SKILL.md")
-        path.write_text(path.read_text() + "\nFor a quick look, invoke `research-explore`.\n")
+        path.write_text(path.read_text() + "\nTo promote a result, invoke `research-promote`.\n")
         self.assert_rejected_by("entry-routing-one-way")
 
     def test_promotion_copy_ban_removal(self):

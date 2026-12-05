@@ -6,14 +6,14 @@ procedures, `skills/multipanel-figure/` owns publication figure contracts, style
 and QA, `skills/nature-schematic/` owns schematic design, drawing, and review,
 `skills/cowrite-manuscript/` owns manuscript co-writing and the `docs/manuscript/` layout,
 `skills/revise-manuscript/` owns manuscript revision and the response to reviewers,
-`skills/council/` owns the three-model council panel, `skills/research-setup/`,
-`skills/research-explore/` and `skills/research-promote/` are entry points that invoke
-`research-standard` and own no rule, `agents/` owns the canonical host-neutral simplifier profile,
-`.claude-plugin/` holds the plugin and marketplace manifests that both hosts read, and tests protect
-those contracts. Leave `version` out of both manifests so installed copies update on each new
-commit. Any source design specs or plans under `docs/superpowers/` are non-normative and never
-override SKILL.md, `references/`, or `agents/`. These instructions govern only this source
-repository and are never copied to a target.
+`skills/council/` owns the three-model council panel, `skills/research-explore/` owns exploring work
+and restates the safety-floor items that bind it, `skills/research-setup/` and
+`skills/research-promote/` are entry points that invoke `research-standard` and own no rule,
+`agents/` owns the canonical host-neutral simplifier profile, `.claude-plugin/` holds the plugin and
+marketplace manifests that both hosts read, and tests protect those contracts. Leave `version` out
+of both manifests so installed copies update on each new commit. Any source design specs or plans
+under `docs/superpowers/` are non-normative and never override SKILL.md, `references/`, or
+`agents/`. These instructions govern only this source repository and are never copied to a target.
 
 Use `README.md` for plugin installation and usage, `SKILL.md` for scope and shared constraints, and
 the affected reference or profile for its owned procedure. Read the consistency anchors and pressure

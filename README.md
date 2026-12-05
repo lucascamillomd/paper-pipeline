@@ -131,8 +131,8 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 
 **`research-standard`**
 
-- [Bootstrap](skills/research-standard/references/bootstrap.md) — project scaffold, Python/`uv`,
-  Snakemake, Make, CI, logging, generated README and the deferred pipeline
+- [Bootstrap](skills/research-standard/references/bootstrap.md) — light set-up, project scaffold,
+  Python/`uv`, Snakemake, Make, CI, logging, generated README and the deferred pipeline
 - [Governance](skills/research-standard/references/governance.md) — adoption assessments, lab
   notebook records, authorization, output replacement, finalization and code review
 - [Prerequisites](skills/research-standard/references/prerequisites.md) — companion skills, host
@@ -146,7 +146,12 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 - [Promotion](skills/research-standard/references/promotion.md) — turning an exploratory result into
   a declared, regenerated one before a finding relies on it.
 - [Figures](skills/research-standard/references/figures.md) — exploratory vs. publication scope,
-  paths, schematic records and exploratory QA
+  paths and schematic records
+
+**`research-explore`**
+
+- [Skill](skills/research-explore/SKILL.md) — quick looks and sweeps: where artifacts go, the safety
+  limits that still apply, exploratory plots, and when to hand over to `research-standard`
 
 **`multipanel-figure`**
 

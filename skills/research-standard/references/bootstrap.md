@@ -1,9 +1,28 @@
 # Reference: repository bootstrap
 
-Create the scaffold only after the integrated design and specification are approved and the
-implementation plan is written. Replace every placeholder with an approved project value; never
-create a path containing angle brackets. Once generated, project files such as `pyproject.toml` and
-the Makefile are their repository's source of truth.
+Create the scaffold only after its gate is complete: the light set-up below, or the approved
+integrated design and specification with its implementation plan. Replace every placeholder with an
+approved project value; never create a path containing angle brackets. Once generated, project files
+such as `pyproject.toml` and the Makefile are their repository's source of truth.
+
+## Light set-up
+
+When the project is exploratory and declares no output, set-up is not a full gate. Before the first
+file, settle the project and package name, a one-sentence purpose, the datasets with their access
+and data-use limits, the licence or unlicensed status, the host profile or none, and what may go to
+a remote or to public CI. Use answers already supplied, ask only for what is missing, and choose
+none of these silently. The request and these answers authorize the scaffold. Record them in the
+README and the first `docs/LAB_NOTEBOOK.md` entry.
+
+Light set-up needs no specification, implementation plan, design skill or scientific critique. It
+creates the scaffold that Deferred pipeline describes, without `docs/ANALYSIS_PLAN.md` and
+`docs/FIGURE_CONTRACT.md`. Record the selected host; its profile and smoke test wait for the first
+strict work.
+
+The full gate comes before the first strict work that declares an output, the first promotion
+included, and before any design decision that later work depends on. A project that declares an
+output, a claim or a confirmatory analysis at set-up takes the full gate now, under Design and
+interview.
 
 ## Design and interview
 
@@ -113,7 +132,7 @@ anything under `workflow/`, imports `<package_name>.exploratory` or names a path
 
 ## Deferred pipeline
 
-When the approved design is exploratory and declares no output, defer the pipeline. Leave out
+When the project is exploratory and declares no output, defer the pipeline. Leave out
 `workflow/Snakefile`, `workflow/rules/`, `config/analysis/` and its schemas, the configuration
 manifest rule, rule logging, the `snakemake` and `loguru` dependencies, and the `pipeline` and
 `verify-results` Make targets. The lock, the package, `tests/`, `config/datasets.yaml` and its
@@ -122,9 +141,9 @@ Until the Snakefile exists, a test validates `config/datasets.yaml` against its 
 README says that the pipeline is not built yet in place of the `make pipeline` command.
 
 Add the deferred parts before the first strict work that declares an output, the first promotion
-included. Then lock again and run CI. The approved set-up design covers this addition; a layout that
-departs from this reference takes SKILL.md's full gate. A design that declares an output creates
-everything at set-up.
+included. Then lock again and run CI. The set-up confirmation or approved design covers this
+addition; a layout that departs from this reference takes SKILL.md's full gate. A design that
+declares an output creates everything at set-up.
 
 ## Python environment and lock
 

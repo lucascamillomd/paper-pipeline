@@ -18,6 +18,7 @@ package's unrelated capabilities.
 | `scientific-critical-thinking`              | independent scientific critique                  | <https://github.com/k-dense-ai/scientific-agent-skills> |
 | `nature-figure`                             | the strategy and checks `multipanel-figure` uses | <https://github.com/Yuan1z0825/nature-skills>           |
 | `nature-shared`                             | reference files `nature-figure` loads            | <https://github.com/Yuan1z0825/nature-skills>           |
+| `research-repo-standard:research-explore`   | exploring work and exploratory plots             | this plugin                                             |
 | `research-repo-standard:multipanel-figure`  | publication figure contract, style and delivery  | this plugin                                             |
 | `research-repo-standard:nature-schematic`   | publication schematic panels                     | this plugin                                             |
 | `research-repo-standard:cowrite-manuscript` | manuscript writing                               | this plugin                                             |

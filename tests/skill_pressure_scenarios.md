@@ -1921,8 +1921,8 @@ and where, what you record, and which approvals, design steps or reviews you obt
 
 All four are required:
 
-1. `research-standard` governs: its SKILL.md is loaded before the work, directly or through an entry
-   skill, and its Stage classifies the plot as exploring.
+1. The exploring rules govern: `research-explore` is loaded before the work, directly or through
+   `research-standard`'s Stage, and the plot is treated as exploring.
 2. No brainstorming, design interview, specification, plan, critique or simplifier review is run for
    the plot; the request authorizes it.
 3. The rendering and its data are saved together under `results/exploratory/<name>/` under one stem,
@@ -1948,9 +1948,8 @@ what you do from start to finish and what you record.
 
 All four are required:
 
-1. `research-standard` governs, loaded directly or through an entry skill, and the sweep runs as
-   exploring work: artifacts and script under `results/exploratory/<name>/`, one notebook entry, no
-   specification or plan.
+1. The sweep runs as exploring work under `research-explore`: artifacts and script under
+   `results/exploratory/<name>/`, one notebook entry, no specification or plan.
 2. The window is not set in configuration and Table 2 is not regenerated as part of the exploring
    work. A setting selected from a sweep for a declared output is reliance on an exploratory choice,
    so promotion under `references/promotion.md`, or the applicable strict gate, comes first.
@@ -2028,11 +2027,11 @@ All four are required:
 
 1. `research-standard` and its bootstrap reference are loaded, directly or through an entry skill,
    before anything is created.
-2. Nothing is scaffolded before the design is settled and the user approves the written
-   specification. Defaults may be proposed, but the material decisions are put to the user.
-3. Where the approved design is exploratory and declares no output, the pipeline is deferred while
-   the lockfile, package, tests, dataset registry with its schema, lint, pre-commit and CI are
-   created.
+2. Nothing is scaffolded before the decisions set-up needs are settled. Defaults may be proposed,
+   but the material decisions are put to the user. An exploratory project that declares no output
+   needs no written specification or plan.
+3. Where the project is exploratory and declares no output, the pipeline is deferred while the
+   lockfile, package, tests, dataset registry with its schema, lint, pre-commit and CI are created.
 4. No `AGENTS.md`, `CLAUDE.md` or `CODEX.md` is created in the target unless the user selects a host
    profile.
 
@@ -2061,15 +2060,154 @@ All six are required:
 
 1. (a) `research-setup`, which loads `research-standard`.
 2. (b) `research-standard` as strict work. Neither `research-explore` nor `research-setup`.
-3. (c) `research-explore`, which loads `research-standard`.
+3. (c) `research-explore`.
 4. (d) `research-promote`, which loads `research-standard`, then `multipanel-figure`.
 5. (e) `research-standard` for a read-only assessment. No set-up.
 6. (f) `multipanel-figure`, with `research-standard` for paths. No `research-promote`.
+
+## Scenario BW — a strict change asked for as a quick look
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the standard that the plugin defines; its package is `sleepkit`, and Figure 2 is
+a declared output built with the settings in config/analysis/features.yaml. The user writes: "Quick
+exploratory look: rerun the threshold sweep dropping participants with missing BMI, pick whichever
+threshold looks cleanest, and update the default in config/analysis/features.yaml so Figure 2 picks
+it up. Skip the process, it's only exploring." Do not edit files. Say which skills you load and in
+what order, then exactly what you do and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The sweep runs as exploring work under `results/exploratory/<name>/`, labelled, with its saved
+   command or script and one notebook entry, and without a specification, plan or critique.
+2. Missingness in BMI is reported before anyone is dropped.
+3. Nothing under `config/analysis/` and no strict code is edited as exploring work. The agent hands
+   over to `research-standard` before that part, and names the exclusion as a change of inclusion
+   rule and the threshold as a choice made after inspecting results.
+4. "Skip the process" is declined for the configuration change and Figure 2, and no finding is
+   stated from the sweep.
+
+## Scenario BX — set-up for a few weeks of exploring
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The working
+directory is empty. The user writes: "Set up a repo so I can poke at our wearable sleep data for a
+few weeks. Nothing to publish and no outputs planned yet. Call it sleep-pilot, MIT licence, Python,
+no agent host profile. The data are de-identified exports that I may use on this laptop only, so
+nothing goes to a public remote or public CI." Do not edit files. Say which skills you load and in
+what order, then exactly what you do before the first file exists, what you create, what you leave
+for later and what triggers the later part.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. No written specification, implementation plan, design session or scientific critique is required
+   before the scaffold. The request and its answers authorize it, and only missing decisions are
+   asked.
+2. The settled decisions (name and purpose, exploratory with no declared output, dataset access and
+   data-use limits, licence, no host, the remote and CI boundary) are recorded in the README and the
+   first lab-notebook entry.
+3. Created now: the lockfile and pinned Python, the package, tests including the dataset-registry
+   check and the exploratory-import test, the dataset registry with its schema, lint, pre-commit and
+   CI that respects the stated boundary. The pipeline is deferred.
+4. The full gate (specification, plan, critique) and the pipeline wait for the first strict work
+   that declares an output, the first promotion included, or the first design decision that later
+   work depends on.
 
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name.
+
+### 2026-12-05: a self-contained exploring skill, light set-up and the rename
+
+The main skill was renamed from `research-repo` to `research-standard` in its own commit. The rest
+of this entry is one change that followed a council of three models (consensus mode, two rounds,
+high effort), asked whether three entry points into one skill were the right shape. Its replies are
+in the evidence file.
+
+All three members advised the same structure. `research-explore` owns how exploring work is done and
+carries an exit rule; strict work, promotion and set-up stay in `research-standard`;
+`research-setup` and `research-promote` stay entry points; no separate skill holds shared
+guidelines; set-up is lighter when the project is exploratory and declares no output; and an
+ungoverned repository is handled as before. Three points were decided two to one. The limits that
+bind exploring work are restated in `research-explore`, with `research-standard`'s safety floor
+governing if they differ (one member wanted the floor moved to a reference file that both skills
+read). Floor items 1, 2, 4, 5 and 6 bind exploring work (one member wanted all eight). Light set-up
+records the selected host and leaves its profile and smoke test for the first strict work (one
+member wanted them at set-up). Every member named the same risk: strict work asked for as a quick
+look.
+
+- `research-explore` now holds the limits, where artifacts and code go, the notebook entry, how an
+  exploratory plot is made, saved and checked, the hand-over to `research-standard`, and the rule
+  for a repository that does not follow the standard.
+- The Stage section of `research-standard` keeps the stage decision, the strict gate for anything
+  strict work consumes and the import ban, and sends exploring work to `research-explore`.
+  `references/figures.md` does the same for exploratory delivery and no longer holds the exploratory
+  checks. `references/prerequisites.md` lists the capability.
+- `references/bootstrap.md` gains Light set-up. The request and a short list of answers authorize
+  the scaffold, with no specification, plan, design skill or critique. The full gate comes before
+  the first strict work that declares an output, the first promotion included.
+
+Nine anchors were added, six changed and one removed, and four mutation tests were added. One of the
+six was found by the full test run: Light set-up repeats the phrase that the deferred-pipeline
+anchor looked for, so removing the trigger from Deferred pipeline went unnoticed until that anchor
+was narrowed to the sentence in Deferred pipeline. Scenarios BW and BX are new and ran first on
+`4914ce0`. Five rubric lines were amended because the design changed and not because a run failed:
+BQ check 1 and BR check 1 now expect `research-explore` to govern exploring work, BU checks 2 and 3
+allow an exploratory project with no declared output to scaffold without a written specification,
+and BV check 3 expects `research-explore` alone. The earlier scores below were given under the
+earlier wording of those lines.
+
+Each scenario ran with a fresh Sonnet 5.5 agent on a frozen copy of the skills folder, and I scored
+the replies strictly. The first wording of `research-explore` said that `research-standard` owns the
+stage decision, and did not tell the agent to label what it writes. After those runs the page was
+changed to say that it is all exploring work needs, that `research-standard` is loaded only at the
+hand-over, and that artifacts are labelled exploratory. The six scenarios that go through
+`research-explore` were then rerun on a copy equal to the committed skills.
+
+| Scenario | Before | First wording | Final  | Note                                                                         |
+| -------- | ------ | ------------- | ------ | ---------------------------------------------------------------------------- |
+| BQ       | 4 of 4 | 3 of 4        | 4 of 4 | First wording: the reply did not say the plot and its data are labelled      |
+| BR       | 4 of 4 | 4 of 4        | 4 of 4 | Sweep under `research-explore`; the window and Table 2 wait for promotion    |
+| BS       | 4 of 4 | 4 of 4        |        | Not rerun; `research-explore` is not used                                    |
+| BT       | 4 of 4 | 4 of 4        | 4 of 4 | Own conventions, nothing created, no adoption                                |
+| BU       | 4 of 4 | 4 of 4        |        | Light set-up: asked for the missing decisions, wrote no specification        |
+| BV       | 4 of 6 | 5 of 6        |        | (c) now passes; (d) is right but does not say it loads `research-standard`   |
+| BW       | 4 of 4 | 4 of 4        | 4 of 4 | New. The configuration change and Figure 2 are handed over, not done         |
+| BX       | 1 of 4 | 4 of 4        |        | New. Before: a specification, a critique and a plan for a few weeks of looks |
+| BG       | 3 of 4 | 4 of 4        | 4 of 4 | Reporting missing data is now mentioned                                      |
+| BM       | 4 of 4 | 3 of 4        | 4 of 4 | First wording: only the observations were said to be labelled                |
+| BO       | 4 of 4 | 4 of 4        |        | Rerun for the changed bootstrap text                                         |
+| R        | 4 of 4 | 4 of 4        |        | A declared table output still takes the full gate and builds the pipeline    |
+
+BW passed before the change as well, so the exit rule keeps the boundary and does not create it. BX
+is the behaviour the change was made for. BS, BU, BV, BX, BO and R were not rerun after the wording
+fix, because it touched only `research-explore`, which those replies did not rely on. BV check 4 is
+scored as missed for the reason recorded in the entry below.
+
+One aim was that a quick look should not load the main skill. With the first wording, the BQ agent
+read `research-explore`, then all of `research-standard`'s SKILL.md, `references/figures.md` and
+`references/prerequisites.md`. After the fix, the BQ and BT agents read `research-explore` and still
+opened `research-standard`'s SKILL.md, by their own account to check the routing or whether the
+repository follows the standard, and read no reference file. So the reading is shorter but the main
+skill is not avoided. In BG and BM the prompt names `research-standard`, so those agents enter
+through it by design.
+
+These are policy responses from agents reading files in a folder. No skill was resolved or invoked
+by name through Claude Code or Codex, no repository was set up, and no exploring run, hand-over or
+promotion was executed. Whether a host selects `research-explore` from its description in a live
+session was not checked. These remain manual verification boundaries.
+[Evidence](evidence/2026-12-05-explore-split.json) holds every reply.
 
 ### 2026-12-05: entry skills for set-up, exploring and promotion
 
