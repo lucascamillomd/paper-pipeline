@@ -23,6 +23,8 @@ COWRITE = "skills/cowrite-manuscript/SKILL.md"
 WRITING = "skills/cowrite-manuscript/references/writing.md"
 REVISE = "skills/revise-manuscript/SKILL.md"
 COUNCIL = "skills/council/SKILL.md"
+FIGURE = "skills/multipanel-figure/SKILL.md"
+FIGURE_STYLE = "skills/multipanel-figure/references/style.md"
 
 
 class ConsistencyMutations(unittest.TestCase):
@@ -177,25 +179,67 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("training-leakage")
 
     def test_publication_editable_delivery_removal(self):
-        self.remove_paragraph(SKILL + "references/figures.md", "export editable SVG and PDF")
+        self.remove_paragraph(FIGURE, "export editable SVG and PDF")
         self.assert_rejected_by("publication-figure-contract")
 
     def test_figure_exemplar_viewing_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"After\s+invoking\s+`nature-figure`,\s+view\s+all\s+\[bundled\s+exemplars\]"
-            r"\(\.\./assets/figure-exemplars/\)\s+and\s+infer\s+their\s+visual\s+style\s+as\s+"
+            r"\(assets/figure-exemplars/\)\s+and\s+infer\s+their\s+visual\s+style\s+as\s+"
             r"additional\s+guidance\.\s+",
         )
         self.assert_rejected_by("figure-exemplars")
 
     def test_figure_exemplar_disclosure_removal(self):
-        self.remove_phrase(SKILL + "references/figures.md", r"mention\s+that\s+and\s+")
+        self.remove_phrase(FIGURE, r"mention\s+that\s+and\s+")
         self.assert_rejected_by("figure-exemplars")
 
     def test_figure_exemplar_guidance_status_removal(self):
-        self.remove_phrase(SKILL + "references/figures.md", r"as\s+additional\s+guidance")
+        self.remove_phrase(FIGURE, r"as\s+additional\s+guidance")
         self.assert_rejected_by("figure-exemplars")
+
+    def test_publication_route_to_figure_skill_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md", r"Resolve\s+and\s+invoke\s+`multipanel-figure`"
+        )
+        self.assert_rejected_by("scoped-figures")
+
+    def test_exploratory_figure_data_removal(self):
+        self.remove_phrase(
+            SKILL + "references/figures.md",
+            r"An\s+exploratory\s+plot\s+exports\s+the\s+data.*?forbids\s+it\.",
+        )
+        self.assert_rejected_by("figure-repository-paths")
+
+    def test_figure_style_reading_removal(self):
+        self.remove_phrase(
+            FIGURE, r"Then\s+read\s+\[references/style\.md\]\(references/style\.md\)\s+in\s+full"
+        )
+        self.assert_rejected_by("figure-skill")
+
+    def test_figure_layout_proof_removal(self):
+        self.remove_paragraph(FIGURE, "Before polishing any panel")
+        self.assert_rejected_by("figure-skill")
+
+    def test_figure_unproofed_report_removal(self):
+        self.remove_phrase(
+            FIGURE, r"A\s+figure\s+with\s+no\s+recorded\s+mock-up.*?never\s+as\s+passing\."
+        )
+        self.assert_rejected_by("figure-skill")
+
+    def test_schematic_reviewer_style_sections_removal(self):
+        self.remove_phrase(FIGURE, r"Give\s+every\s+reviewer\s+it\s+starts.*?two\s+differ\.")
+        self.assert_rejected_by("figure-skill")
+
+    def test_figure_style_blank_limit_removal(self):
+        self.remove_phrase(FIGURE_STYLE, r"Limits:\s+20%\s+of\s+the\s+figure;")
+        self.assert_rejected_by("figure-style")
+
+    def test_figure_style_palette_has_one_owner(self):
+        path = self.snapshot / FIGURE
+        path.write_text(path.read_text() + "\nCohorts use blue `#175797` first.\n")
+        self.assert_rejected_by("figure-style-palette-owner")
 
     def test_generated_image_authorization_removal(self):
         self.remove_phrase(
@@ -296,14 +340,14 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_unit_order_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Where panels show the same individual units.*?across panels\.\s",
         )
         self.assert_rejected_by("figure-unit-link")
 
     def test_figure_example_selection_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Record in the contract how a displayed\s+example.*?another\s+panel\.",
         )
         self.assert_rejected_by("figure-unit-link")
@@ -341,46 +385,46 @@ class ConsistencyMutations(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_figure_schematic_per_main_figure_removal(self):
-        self.remove_phrase(SKILL + "references/figures.md", r"A main figure with more than one panel includes at\s+least\s+one\s+schematic\s+panel\.")
+        self.remove_phrase(FIGURE, r"A main figure with more than one panel includes at\s+least\s+one\s+schematic\s+panel\.")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_spanning_panels_removal(self):
-        self.remove_phrase(SKILL + "references/figures.md", r"Size\s+each\s+panel\s+to\s+its\s+content.*?needs\s+the\s+room\.")
+        self.remove_phrase(FIGURE, r"Size\s+each\s+panel\s+to\s+its\s+content.*?needs\s+the\s+room\.")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_no_explaining_sentence_removal(self):
-        self.remove_phrase(SKILL + "references/figures.md", r"Write no sentence on a panel.*?figure\s+legend\.")
+        self.remove_phrase(FIGURE, r"Write no sentence on a panel.*?figure\s+legend\.")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_schematic_made_optional_is_rejected(self):
-        self.replace_phrase(SKILL + "references/figures.md", r"includes(\s+at\s+least\s+one\s+schematic\s+panel)", r"may include\1")
+        self.replace_phrase(FIGURE, r"includes(\s+at\s+least\s+one\s+schematic\s+panel)", r"may include\1")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_sizing_by_content_removal(self):
-        self.replace_phrase(SKILL + "references/figures.md", r"Size\s+each\s+panel\s+to\s+its\s+content,\s+and\s+let", "Let")
+        self.replace_phrase(FIGURE, r"Size\s+each\s+panel\s+to\s+its\s+content,\s+and\s+let", "Let")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_span_removal(self):
-        self.replace_phrase(SKILL + "references/figures.md", r",\s+and\s+let\s+a\s+panel\s+span.*?needs\s+the\s+room\.", ".")
+        self.replace_phrase(FIGURE, r",\s+and\s+let\s+a\s+panel\s+span.*?needs\s+the\s+room\.", ".")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_span_forbidden_is_rejected(self):
-        self.replace_phrase(SKILL + "references/figures.md", r"and\s+let\s+a\s+panel\s+span", "and never let a panel span")
+        self.replace_phrase(FIGURE, r"and\s+let\s+a\s+panel\s+span", "and never let a panel span")
         self.assert_rejected_by("figure-composition-span-allowed")
 
     def test_figure_labelling_sentence_removal(self):
-        self.replace_phrase(SKILL + "references/figures.md", r"\s+or\s+says\s+what\s+is\s+labelled;", ";")
+        self.replace_phrase(FIGURE, r"\s+or\s+says\s+what\s+is\s+labelled;", ";")
         self.assert_rejected_by("figure-composition")
 
     def test_figure_composition_paraphrase_is_accepted(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"A main figure with more than one panel includes at\s+least\s+one\s+schematic\s+panel\..*?needs\s+the\s+room\.",
             "Every main figure of several panels has at least one schematic panel. Panels are sized by "
             "their content, and a panel may span rows or columns when its content calls for it.",
         )
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Write no sentence on a panel.*?figure\s+legend\.",
             "Put sentences explaining panel encodings or label selection in the figure legend only.",
         )
@@ -389,35 +433,35 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Vary\s+data\s+representations\s+across\s+figures\s+and\s+panels.*?mixed\s+with\s+plots\.",
         )
         self.assert_rejected_by("figure-representations")
 
     def test_figure_representations_bar_scatter_guard_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"\s+rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
         )
         self.assert_rejected_by("figure-representations")
 
     def test_figure_representations_data_fit_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"\s+suited\s+to\s+the\s+data",
         )
         self.assert_rejected_by("figure-representations")
 
     def test_figure_representations_diagrams_mixed_removal(self):
         self.remove_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r",\s+or\s+diagrams\s+mixed\s+with\s+plots",
         )
         self.assert_rejected_by("figure-representations")
 
     def test_figure_representations_uniform_bar_scatter_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
             "and stick to bar and scatter plots",
         )
@@ -425,7 +469,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_negated_vary_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Vary\s+data\s+representations",
             "Never vary data representations",
         )
@@ -433,7 +477,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_optional_vary_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Vary\s+data\s+representations",
             "Optionally vary data representations",
         )
@@ -441,7 +485,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_unsuited_data_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"suited\s+to\s+the\s+data",
             "unsuited to the data",
         )
@@ -449,7 +493,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_never_mixed_diagrams_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"diagrams\s+mixed\s+with\s+plots",
             "diagrams never mixed with plots",
         )
@@ -457,7 +501,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_bar_scatter_preferred_is_rejected(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"rather\s+than\s+defaulting\s+to\s+bar\s+and\s+scatter\s+plots",
             "rather than defaulting to bar and scatter plots, though bar and scatter plots are preferred",
         )
@@ -474,7 +518,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_figure_representations_paraphrase_is_accepted(self):
         self.replace_phrase(
-            SKILL + "references/figures.md",
+            FIGURE,
             r"Vary\s+data\s+representations\s+across\s+figures\s+and\s+panels.*?mixed\s+with\s+plots\.",
             "Use diverse data representations across panels and figures; do not use only "
             "scatter and bar plots, picking forms that fit the data such as butterflies, "

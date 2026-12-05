@@ -12,6 +12,7 @@ SCHEMATIC=skills/nature-schematic
 COWRITE=skills/cowrite-manuscript
 REVISE=skills/revise-manuscript
 COUNCIL=skills/council
+FIGURE=skills/multipanel-figure
 src() {
   case "$1" in
     SKILL.md | references/*) printf '%s/%s\n' "$SKILL_DIR" "$1" ;;
@@ -41,7 +42,8 @@ owned() {
   local id="$1" owner="$2" pattern="$3" file duplicates=0
   for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md agents/*.md \
     "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
-    "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md; do
+    "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
+    "$FIGURE"/SKILL.md "$FIGURE"/references/*.md; do
     [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
@@ -60,7 +62,8 @@ done < <(grep -Eho 'references/[a-z-]+\.md|agents/research-code-simplifier\.md' 
   "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md | sort -u)
 for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md \
   "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
-  "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md agents/*.md; do
+  "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
+  "$FIGURE"/SKILL.md "$FIGURE"/references/*.md agents/*.md; do
   [[ -f "$file" ]] || continue
   dir="$(dirname "$file")"
   while IFS= read -r target; do
@@ -312,57 +315,78 @@ require independent-science references/analysis.md 'before deciding or implement
 
 # Exploratory work keeps traceability and observed QA; publication keeps editable delivery.
 require scoped-figures references/figures.md 'exploratory' 'publication' \
-  'nature-figure' 'PNG' 'requested format' 'traceab' 'visually inspect' \
+  'invoke `multipanel-figure`' 'PNG' 'requested format' 'traceab' 'visually inspect' \
   'Python.*default|default.*Python' 'approved.*backend|backend.*approved'
-require publication-figure-contract references/figures.md 'docs/FIGURE_CONTRACT.md' 'core conclusion' \
+require publication-figure-contract "$FIGURE"/SKILL.md 'docs/FIGURE_CONTRACT.md' 'core conclusion' \
   'evidence hierarchy' 'panel map' 'image-integrity' 'reviewer risk' 'required export formats' \
   'editable SVG and PDF.*600 dpi TIFF.*PNG' 'journal.*never removes.*editable' \
   'visually inspect.*rendered SVG.*rendered PDF' 'file existence.*not evidence|existence.*not evidence'
-require figure-data references/figures.md 'results/figure_data/<figure_id>/' 'tidy CSV or TSV' \
+require figure-data "$FIGURE"/SKILL.md 'figure_data/<figure_id>/' 'tidy CSV or TSV' \
   'individual observations, not the summary alone' 'estimate.*uncertainty.*`n`' \
   'restriction.*finest permitted aggregate' 'every quantitative mark'
-require figure-naming-and-assembly references/figures.md 'main_figure_<n>' 'extended_data_figure_<n>' \
+require figure-naming-and-assembly "$FIGURE"/SKILL.md 'main_figure_<n>' 'extended_data_figure_<n>' \
   'supplementary_figure_<n>' 'mf1_\{short_descriptive_name\}' 'edf1_\{short_descriptive_name\}' \
-  'sf1_\{short_descriptive_name\}' 'fig_<short_descriptive_name>' 'slot.*rename' \
-  'results/figures/<figure_id>/<format>/' 'same atomic stem' 'after all atomic panel' \
+  'sf1_\{short_descriptive_name\}' '<figure_id>/<format>/' 'same atomic stem' 'after all atomic panel' \
   'never redraws' 'figure identifier as stem' 'panel letters are applied only at assembly'
-require figure-encoding-and-qa references/figures.md 'thin orchestration' 'same.*color.*marker.*ordering' \
-  'perceptually uniform' 'diverging.*scientifically meaningful midpoint' 'never use rainbow' \
+# The repository reference keeps the paths, the exploratory name and the code location.
+require figure-repository-paths references/figures.md 'fig_<short_descriptive_name>' 'slot.*rename' \
+  'results/figures/<figure_id>/<format>/' 'results/figure_data/<figure_id>/' 'docs/FIGURE_CONTRACT.md' \
+  'thin orchestration' 'src/<package_name>/figures/<figure_id>/' \
+  'exploratory plot exports the data behind every quantitative mark.{0,40}tidy CSV or TSV'
+owned figure-exploratory-name-owner references/figures.md 'fig_<short_descriptive_name>'
+require figure-encoding-and-qa "$FIGURE"/SKILL.md 'same.*color.*marker.*ordering' \
   'overlap or clip' 'defensible scales' 'replicate definitions' 'scale bars' 'gamma.*stitching.*reuse'
-owned figure-grammar-owner references/figures.md 'mf[0-9]+_|edf[0-9]+_|sf[0-9]+_|short_descriptive_name|hazard_ratio_distribution'
-require figure-exemplars references/figures.md 'after invoking `nature-figure`, view all' \
+owned figure-grammar-owner "$FIGURE"/SKILL.md 'mf[0-9]+_|edf[0-9]+_|sf[0-9]+_|\{short_descriptive_name\}|hazard_ratio_distribution'
+require figure-exemplars "$FIGURE"/SKILL.md 'after invoking `nature-figure`, view all' \
   'assets/figure-exemplars/' 'infer their visual style' 'as additional guidance' \
   'cannot view images, mention.*continue without the exemplars'
-owned figure-exemplar-owner references/figures.md 'infer their visual style'
-require figure-unit-link references/figures.md 'same individual units.{0,80}(order|identifier)' \
+owned figure-exemplar-owner "$FIGURE"/SKILL.md 'infer their visual style'
+require figure-unit-link "$FIGURE"/SKILL.md 'same individual units.{0,80}(order|identifier)' \
   'example.{0,45}(select|chos).{0,45}plotted data' \
   'identify (it|that example).{0,60}(unit|panel)'
-owned figure-unit-link-owner references/figures.md 'example.{0,45}(select|chos).{0,45}plotted data'
-require figure-composition references/figures.md \
+owned figure-unit-link-owner "$FIGURE"/SKILL.md 'example.{0,45}(select|chos).{0,45}plotted data'
+require figure-composition "$FIGURE"/SKILL.md \
   'main figure.{0,40}(more than one|several|multiple) panels? (includes|has|holds|needs|must (include|have)) at least one schematic' \
   'siz(e|ed|ing).{0,30}panels?.{0,20}(to|by) (its|their) content|panels?.{0,30}siz(e|ed).{0,20}(to|by) (its|their) content' \
   '(let|allow) a panel (to )?span.{0,20}rows or columns|panel may span.{0,20}rows or columns' \
   'sentences?.{0,80}(explain|describ).{0,40}encodings?' \
   'sentences?.{0,120}(what is labell?ed|which.{0,30}labell?ed|label selection)' \
   '(no|never) sentence.{0,160}legend|sentences?.{0,160}legend only'
-forbid figure-composition-span-allowed references/figures.md \
+forbid figure-composition-span-allowed "$FIGURE"/SKILL.md \
   '(never|not|do not) (let|allow) a panel (to )?span'
-owned figure-composition-owner references/figures.md 'at least one schematic panel'
-require figure-representations references/figures.md \
+owned figure-composition-owner "$FIGURE"/SKILL.md 'at least one schematic panel'
+require figure-representations "$FIGURE"/SKILL.md \
   '((vary|diversify).{0,25}(data )?representations?|(different|varied|diverse).{0,25}(data )?(representations?|plot types?)).{0,35}(figures?.{0,15}panels?|panels?.{0,15}figures?)' \
   '(rather than|instead of|not (just|only)|do not (default to|use only|stick to)|never (default to|use only|stick to)|avoid).{0,35}(bar.{0,20}scatter|scatter.{0,20}bar)' \
   '(^|[^[:alnum:]])(suit(ed)? to|fit(ting)?|match(ing)?).{0,15}(the )?data' \
   'butterfl(y|ies)' 'volcano(es|s)?' 'genotype' \
   '((mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?)[[:space:]]+diagrams?[[:space:]]+(with|and)[[:space:]]+plots?|diagrams?[[:space:]]+(mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?|alongside)[[:space:]]+(with[[:space:]]+)?plots?|plots?[[:space:]]+(mix(ed|ing)?|combin(ed|ing)?|integrat(ed|ing)?|pair(ed|ing)?|alongside)[[:space:]]+(with[[:space:]]+)?diagrams?)'
-if flat references/figures.md | tr '[:upper:]' '[:lower:]' | \
+if flat "$FIGURE"/SKILL.md | tr '[:upper:]' '[:lower:]' | \
   sed -E "s/(do not|never|not|don't)[[:space:]]+(stick to|limit to|use only)//g" | \
   grep -Eq -- '(stick to|limit to|use only).{0,25}(bar.{0,20}scatter|scatter.{0,20}bar)'; then
   fail figure-representations-not-uniform
 else pass figure-representations-not-uniform; fi
-forbid figure-representations-not-weakened references/figures.md \
+forbid figure-representations-not-weakened "$FIGURE"/SKILL.md \
   '(never|not|do not|don'\''t|avoid|optional(ly)?)[^.]{0,15}(vary|varying|diversify)|(never|not|do not|don'\''t|avoid)[[:space:]]+(mix|combin|integrat|pair)[[:alpha:]]*[[:space:]]+diagrams?|diagrams?[[:space:]]+(never|not)[[:space:]]+(mix|combin|integrat|pair)|(bar.{0,20}scatter|scatter.{0,20}bar).{0,25}(preferred|default|recommended|enough|sufficient)|(unsuited|not suited|even when decorative)'
-owned figure-representations-owner references/figures.md \
+owned figure-representations-owner "$FIGURE"/SKILL.md \
   '((vary|diversify).{0,25}(data )?representations?|(different|varied|diverse).{0,25}(data )?(representations?|plot types?)).{0,35}(figures?.{0,15}panels?|panels?.{0,15}figures?)|(rather than|instead of|not (just|only)|avoid).{0,35}(bar.{0,20}scatter|scatter.{0,20}bar)'
+
+# The figure skill: identity, what it owns, the style reference and the layout check.
+require figure-skill "$FIGURE"/SKILL.md 'name: multipanel-figure' 'description:' \
+  'not for a quick exploratory plot' 'references/figures\.md.{0,10} owns paths' \
+  'read \[references/style\.md\]\(references/style\.md\) in full' \
+  'size table' 'encoding table' 'final-size mock-up' 'scripts/layout_check\.py' \
+  'before polishing any panel' 'unproofed' \
+  'invoke `nature-schematic`' 'type and schematic panels sections' 'override its style record'
+owned figure-layout-proof-owner "$FIGURE"/SKILL.md 'reported as unproofed'
+require figure-style "$FIGURE"/references/style.md '183 mm' 'wins on visual style' 'size table' \
+  'mm per labelled row' 'final-size mock-up' 'never a placeholder box' '6 pt body' 'bold 8 pt' \
+  '#175797' '#B44F23' 'encoding table' 'never .jet., .rainbow.' 'icon beside its text label' \
+  'no measured, fitted, selected or tested value' 'morphological opening' '20% of the figure' \
+  '5% for blank area a 15 mm square fits'
+owned figure-style-palette-owner "$FIGURE"/references/style.md '#175797'
+owned figure-style-blank-owner "$FIGURE"/references/style.md 'morphological opening'
+require figure-capability references/prerequisites.md 'research-repo-standard:multipanel-figure'
 
 # Schematic panels: a relation table as figure data, code-drawn shapes, and gated generated imagery.
 require schematic-contract references/figures.md 'schematic panel.*plots no data' \

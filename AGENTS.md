@@ -2,7 +2,8 @@
 
 This repository maintains the `research-repo` skill and publishes it as a Claude Code and Codex
 plugin. `skills/research-repo/SKILL.md` is the maintained product. Its `references/` own its
-procedures, `skills/nature-schematic/` owns schematic design, drawing, and review,
+procedures, `skills/multipanel-figure/` owns publication figure contracts, style, assembly, exports,
+and QA, `skills/nature-schematic/` owns schematic design, drawing, and review,
 `skills/cowrite-manuscript/` owns manuscript co-writing and the `docs/manuscript/` layout,
 `skills/revise-manuscript/` owns manuscript revision and the response to reviewers,
 `skills/council/` owns the three-model council panel, `agents/` owns the canonical host-neutral

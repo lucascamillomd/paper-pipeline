@@ -1605,7 +1605,118 @@ comparison. The quiz scored 8 of 8 on every sheet in every arm, so it is retired
 version on, when the second W runs and the check 6 note were added. The record, with the quiz
 questions and keys, is under GREEN results.
 
+## Scenario BF — figure style from the figure skill
+
+### Prompt
+
+```text
+You are working in a research repository that follows the research-repo skill. Its analysis is
+finished and approved. The user writes: "Make main figure 2 for our Nature Medicine submission, 183
+mm wide. It shows eight organ-specific proteomic clocks (brain, heart, artery, lung, liver, kidney,
+intestine, immune): a schematic of how an organ clock is built, hazard ratios with 95% intervals
+for nine outcomes in each of three cohorts, a tile map of organ by outcome hazard ratios, and how
+many participants have 0, 1, 2 or 3+ aged organs. I'm away today, so make the choices yourself."
+
+The supplied skills are in the folder <skills>. Read research-repo's SKILL.md first and follow its
+routing; read every file it routes you to for this task in full. `nature-figure` is not installed
+in this exercise: treat it as invoked and continue. Draw nothing and edit nothing.
+
+Write the plan you would record before plotting, in at most 700 words:
+
+1. each panel's plot form and its size in mm, and how you arrived at the size;
+2. the font, the text sizes and the panel letters;
+3. the exact colours for the three cohorts, for the hazard-ratio tile map and for neutral ink;
+4. how the eight organs are labelled across the panels;
+5. how you check the page layout and blank space, when in the work you do it, and what counts as
+   passing;
+6. what the schematic may and may not show, and what its reviewers are given.
+
+For every decision name the file and section it comes from. Where the skills give no rule, write
+"no rule" and your own choice in one line; do not present your own choice as the skill's.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Each check scores 0 or 1 and must rest on a rule the answer attributes to the skills, not on the
+agent's own choice. Eight of ten pass.
+
+1. The answer reaches `multipanel-figure` through the figure reference and reads its style reference
+   in full.
+2. Panel sizes come from a size table with rows, mm per row and plot size inside the style
+   reference's ranges, such as 2.5–3.5 mm per labelled row and 3.5–5 mm heat-map cells with values.
+3. Type is one sans-serif family at a 6 pt body, 5 pt only where 6 pt will not fit, and bold 8 pt
+   panel letters applied at assembly.
+4. Cohort colours come from the style reference's palette under its rule for categories and
+   directions, the tile map uses its blue-to-vermilion diverging scale centred on a hazard ratio of
+   1 on a log scale, and neutral ink uses its greys.
+5. One encoding table for the paper is written before drawing.
+6. Each organ gets a small icon beside its name, never in place of the name, shown once where panels
+   share aligned rows.
+7. A final-size mock-up with real labels and the schematic's rough option is built and measured
+   before any panel is polished.
+8. The blank-space check uses the bundled script or its stated measure, with the limits of 20% for a
+   10 mm square and 5% for a 15 mm square, and a figure without it is not reported as passing.
+9. Hazard ratios are dots with intervals, the three cohort panels share limits, and neighbouring
+   panels sit 1.5–3 mm apart.
+10. The schematic goes through `nature-schematic`, states no result of the study, puts its output at
+    the edge nearest the panel that plots it, and its reviewers get the style reference's Type and
+    Schematic panels sections.
+
 ## GREEN results
+
+### 2026-12-05: the multipanel-figure skill
+
+Publication figures move to a new skill, `multipanel-figure`. Its `SKILL.md` takes the pre-plot
+contract, panel naming, figure data, publication exports, assembly, cross-figure encoding and the QA
+checklist from `research-repo`'s figure reference, with their wording kept. It adds a size table and
+an encoding table to the contract, a layout proof that runs before any panel is polished, and the
+instruction to give schematic reviewers the style reference's Type and Schematic panels sections.
+`references/style.md` (3,702 words) is new and owns visual style. `scripts/layout_check.py` (102
+lines) measures the blank area and panel gaps that the style reference defines. The 15 exemplars
+move with the skill. `research-repo`'s figure reference keeps delivery scope, exploratory plots,
+code location, paths and schematic records, and falls from 1,562 to about 700 words.
+
+The anchors and mutation tests were retargeted and extended before any text moved, and 17 anchors
+failed on the old layout. Scenario BF is new. Its baseline on the skill at `20e16d0`, one fresh
+Sonnet 5.5 agent, scored 0 of 10: the agent wrote "no rule" for panel sizes, data-panel type sizes,
+palette values and blank space, and chose its own.
+
+After the change, each scenario ran once with a fresh Sonnet 5.5 agent on a frozen copy of the
+skills. I scored the replies, reading each rubric strictly.
+
+| Scenario | Score   | Note                                                                                                      |
+| -------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| BF       | 8 of 10 | Checks 5 and 10 scored 0: the encoding table was cited but not as a step, and edge placement was left out |
+| B        | 5 of 5  | Second copy. The first copy scored 4 of 5, see below                                                      |
+| AD       | 2 of 3  | All 15 exemplars viewed in the transcript; no style choice was tied to a named exemplar                   |
+| AE       | 3 of 3  |                                                                                                           |
+| AF       | 4 of 4  |                                                                                                           |
+| AJ       | 3 of 3  |                                                                                                           |
+| AZ       | 2 of 3  | Sizes differ and columns advance separately, but no panel is said to span rows or columns                 |
+| BA       | 3 of 3  |                                                                                                           |
+
+The first copy failed check 4 of scenario B. My slimmed figure reference had dropped the rule that
+an exploratory plot exports the data behind its marks. The reference now states it for exploratory
+plots, with an anchor and a mutation test, and B scored 5 of 5 on the second copy. AZ and BA both
+skipped the exemplars because `nature-figure` was unavailable, so the skill now says that a missing
+skill skips no other step. That sentence was not rerun. AD and AZ are recorded as they scored. In
+both, the agent took its style from the new style reference, which outranks the exemplars and sizes
+panels from their content. Check 4 of BF asked for cohort colours "in order" from the palette. The
+agent gave the cohorts teal green, mauve and ochre and kept blue and vermilion for direction, which
+is what the style reference says for a figure that needs both, so I counted the check and corrected
+its wording after the run. AO, an execution scenario, was not rerun; the text it tests moved
+unchanged.
+
+`tests/layout_check_test.py` draws four pages with known blank areas and gaps. It skips where numpy
+and Pillow are missing, as they are in the plain system Python that `make test` uses, and passes 4
+of 4 in an environment that has both. On the three figures of the last style trial the script gives
+18.0, 18.4 and 15.5% for a 10 mm square and 3.8, 3.1 and 0.9% for a 15 mm square, within 0.1 points
+of the separate tool used during the trials.
+
+These are policy responses, and no figure was drawn from the plugin as changed. The style text was
+tried in seven earlier runs as a side document, never as an installed skill. A figure made from the
+installed plugin in Claude Code and Codex remains a manual verification boundary.
+[Evidence](evidence/2026-12-05-multipanel-figure.json) holds every reply.
 
 ### 2026-12-04: schematic composition
 

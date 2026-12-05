@@ -95,6 +95,7 @@ $research-repo-standard:nature-schematic Draw the cohort selection workflow from
 | When you want to…                                                         | Use                                                        |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Start a study repository or assess an existing one                        | [`research-repo`](skills/research-repo/SKILL.md)           |
+| Make a multi-panel figure for a paper, from contract to final-size checks | [`multipanel-figure`](skills/multipanel-figure/SKILL.md)   |
 | Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
 | Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |
 | Address reviewer comments and prepare a response letter and marked copy   | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)   |
@@ -139,10 +140,19 @@ Each skill bundles its own reference guides and visual examples. Open any file d
   machine-readable data dictionaries
 - [Analysis](skills/research-repo/references/analysis.md) — confirmatory plans, inference reporting,
   leakage prevention and independent scientific critique
-- [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication contracts,
-  source data, schematics, editable exports and QA
-- [Figure exemplars](skills/research-repo/assets/figure-exemplars/) — 15 bundled multi-panel
+- [Figures](skills/research-repo/references/figures.md) — exploratory vs. publication scope, paths,
+  schematic records and exploratory QA
+
+**`multipanel-figure`**
+
+- [Skill](skills/multipanel-figure/SKILL.md) — figure contract, size and encoding tables, figure
+  data, assembly, editable exports and QA
+- [Figure style](skills/multipanel-figure/references/style.md) — layout, plot forms, type, colour,
+  axes, labels, schematic panels and the empty-space check
+- [Figure exemplars](skills/multipanel-figure/assets/figure-exemplars/) — 15 bundled multi-panel
   reference figures
+- [Layout check](skills/multipanel-figure/scripts/layout_check.py) — measures blank area and panel
+  gaps at print size
 
 **`nature-schematic`**
 

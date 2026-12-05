@@ -86,8 +86,19 @@ class PluginManifests(unittest.TestCase):
         self.assertTrue(skill.startswith("---\nname: council\n"))
         # Members run through the host's delegation tool; a live panel is a manual host check.
 
+    def test_figure_skill_ships_in_the_same_plugin(self):
+        directory = SOURCE / "skills" / "multipanel-figure"
+        skill = (directory / "SKILL.md").read_text()
+        self.assertTrue(skill.startswith("---\nname: multipanel-figure\n"))
+        self.assertTrue((directory / "references" / "style.md").is_file())
+        self.assertIn("references/style.md", skill)
+        script = directory / "scripts" / "layout_check.py"
+        self.assertIn("scripts/layout_check.py", skill)
+        # Syntax only here; tests/layout_check_test.py runs it where numpy and Pillow exist.
+        compile(script.read_text(), str(script), "exec")
+
     def test_figure_exemplars_ship_with_the_skill(self):
-        directory = SOURCE / "skills" / SKILL / "assets" / "figure-exemplars"
+        directory = SOURCE / "skills" / "multipanel-figure" / "assets" / "figure-exemplars"
         names = sorted(path.name for path in directory.glob("*.webp"))
         self.assertEqual(names, sorted(f"fig{number}.webp" for number in range(1, 16)))
         for name in names:

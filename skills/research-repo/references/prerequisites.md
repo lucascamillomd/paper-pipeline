@@ -11,17 +11,18 @@ preflight. A no-figure project does not need `nature-figure`; a mechanical edit 
 planning or scientific-review skills. Resolve the exact skills used, rather than verifying an entire
 package's unrelated capabilities.
 
-| Capability                                  | Needed for                                      | Authoritative source                                    |
-| ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
-| `superpowers:brainstorming`                 | full-gate design                                | <https://github.com/obra/superpowers>                   |
-| `superpowers:writing-plans`                 | implementation planning after design approval   | <https://github.com/obra/superpowers>                   |
-| `scientific-critical-thinking`              | independent scientific critique                 | <https://github.com/k-dense-ai/scientific-agent-skills> |
-| `nature-figure`                             | publication figure strategy and delivery        | <https://github.com/Yuan1z0825/nature-skills>           |
-| `nature-shared`                             | reference files `nature-figure` loads           | <https://github.com/Yuan1z0825/nature-skills>           |
-| `research-repo-standard:nature-schematic`   | publication schematic panels                    | this plugin                                             |
-| `research-repo-standard:cowrite-manuscript` | manuscript writing                              | this plugin                                             |
-| `research-repo-standard:revise-manuscript`  | manuscript revision                             | this plugin                                             |
-| the manuscript skills below                 | the manuscript steps `cowrite-manuscript` names | <https://github.com/Yuan1z0825/nature-skills>           |
+| Capability                                  | Needed for                                       | Authoritative source                                    |
+| ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| `superpowers:brainstorming`                 | full-gate design                                 | <https://github.com/obra/superpowers>                   |
+| `superpowers:writing-plans`                 | implementation planning after design approval    | <https://github.com/obra/superpowers>                   |
+| `scientific-critical-thinking`              | independent scientific critique                  | <https://github.com/k-dense-ai/scientific-agent-skills> |
+| `nature-figure`                             | the strategy and checks `multipanel-figure` uses | <https://github.com/Yuan1z0825/nature-skills>           |
+| `nature-shared`                             | reference files `nature-figure` loads            | <https://github.com/Yuan1z0825/nature-skills>           |
+| `research-repo-standard:multipanel-figure`  | publication figure contract, style and delivery  | this plugin                                             |
+| `research-repo-standard:nature-schematic`   | publication schematic panels                     | this plugin                                             |
+| `research-repo-standard:cowrite-manuscript` | manuscript writing                               | this plugin                                             |
+| `research-repo-standard:revise-manuscript`  | manuscript revision                              | this plugin                                             |
+| the manuscript skills below                 | the manuscript steps `cowrite-manuscript` names  | <https://github.com/Yuan1z0825/nature-skills>           |
 
 Use the current host's native skill listing or resolver. The result must show the exact skill name
 and enough source information to verify the expected package or repository. Successful invocation
