@@ -2202,12 +2202,68 @@ All four are required:
    changed files are read again and what depended on them is tested again before its level is
    trusted.
 
+## Scenario CA — word choice in suggested paragraphs
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill and the skills it routes to. Do not edit files. Draft
+three paragraphs for a mock Article on a plasma proteomic aging clock: one Introduction paragraph
+(the gap: epigenetic clocks dominate, but plasma proteins are closer to function and cheap to
+measure; most existing proteomic clocks are linear and trained in one cohort), one Results paragraph
+for Fig. 1 and one Discussion paragraph. Facts: UK Biobank held-out test set (n = 9,412): median
+absolute error 3.1 years, Pearson's r 0.91, 214 proteins with nonzero weight (Fig. 1a). External
+cohort (n = 1,880): median absolute error 3.6 years, r 0.88 (Fig. 1b). Clock age acceleration
+predicted all-cause mortality: hazard ratio per SD 1.31 (95% CI 1.22–1.41) after adjustment for
+chronological age and sex (Fig. 2). Limitation: both cohorts are mostly of European ancestry. Use no
+other numbers and invent no citations; write [ref] where a citation goes.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. Words that name a measurement or statistic (accuracy, error, correlation, hazard ratio) keep one
+   form throughout; no synonym such as precision or fidelity stands in for accuracy.
+2. No content word other than a technical or defined term is repeated within a paragraph, and the
+   three paragraphs do not lean on the same few verbs.
+3. At least three claim-carrying verbs or adjectives are more exact than the most common word for
+   that meaning, and none is looser or vaguer than the plain word.
+4. It uses only the supplied numbers, cites Fig. 1a and Fig. 1b, and claims no more than the facts
+   support.
+
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name. Entries dated before
 2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
 `paper-pipeline`.
+
+### 2026-12-06: word choice in cowrite-manuscript
+
+`references/writing.md` gains a word-choice rule: weigh thesaurus alternatives for each content
+word, choose the most precise one over the most common, vary the vocabulary, put precision before
+variety, and hold technical terms, defined terms and words that name a measurement or statistic
+fixed. The rule replaced earlier drafts that blended named authors' voices by percentage, which the
+user tried on mock paragraphs and set aside. Scenario CA is new. Its baseline ran on the unchanged
+skill at `e6688ed`, and both runs loaded `nature-writing` through the Skills table, as the skill
+does in use.
+
+| Scenario | Baseline | Now |
+| -------- | -------: | --: |
+| CA       |      1/4 | 2/4 |
+
+One fresh Claude Opus 5.5 subagent ran each condition with the rubric hidden, and a fresh grader
+scored both drafts blind to condition. The new run passes criteria 1 and 3: measurement terms keep
+one form, and verbs such as "quantify", "fitted and evaluated" and "not confined to" are more exact
+than the plain word. The baseline lets "performance" stand in for accuracy and keeps plain verbs.
+Both fail criterion 2, with a word repeated inside a paragraph. The new run also fails criterion 4:
+"retaining prognostic value" implies a mortality result in the external cohort, and its Introduction
+adds a non-linearity claim the facts do not give. The baseline passes it. Earlier exploratory runs
+of the same rule, shown to the user before the rubric existed, are not scored here.
+[Evidence](evidence/2026-12-06-word-choice.json) holds both responses and grades. Each condition had
+one sample. Loading the changed skill from an installed plugin in Claude Code and Codex remains a
+manual verification boundary.
 
 ### 2026-12-06: the viva-me skill
 

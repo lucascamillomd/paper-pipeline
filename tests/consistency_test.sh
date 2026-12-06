@@ -517,6 +517,11 @@ require writing-rules-use "$COWRITE"/SKILL.md 'references/writing\.md\)?.{0,12}o
   'departure from the writing rules' 'each abbreviation.{0,60}defined' 'results section.{0,30}figure' \
   'panel and table.{0,40}cited' 'methods outcome.{0,40}(without|lacking|with no) a? ?result'
 owned writing-rules-owner "$COWRITE"/references/writing.md '(each|every) main figure.{0,40}one results section'
+require writing-word-choice "$COWRITE"/references/writing.md 'thesaurus' \
+  'most precise in this context' 'most common word' \
+  'vary the vocabulary' 'technical terms.{0,80}stay the same' \
+  'precision comes before variety' 'measurement or a statistic.{0,120}technical terms'
+owned writing-word-choice-owner "$COWRITE"/references/writing.md 'thesaurus'
 owned writing-abbreviation-owner "$COWRITE"/references/writing.md \
   'abstract[^.]{0,30}stands? alone|legends?[^.]{0,40}(may|can) (re)?use[^.]{0,50}abbreviations?[^.]{0,40}main[- ]text|legends?[^.]{0,40}(may|can) (re)?use[^.]{0,30}main[- ]text[^.]{0,30}abbreviations?'
 require revise-skill "$REVISE"/SKILL.md 'name: revise-manuscript' 'description:' \

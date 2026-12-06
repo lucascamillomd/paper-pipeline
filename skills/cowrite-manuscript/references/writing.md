@@ -17,3 +17,11 @@ the journal's requirements come first.
   abbreviations the journal treats as standard.
 - **Outcomes.** Report every outcome the Methods name, or say that a result is missing and why.
 - **Callouts.** Cite every panel of every figure, and every table, at least once in the text.
+- **Word choice.** For each noun, verb, adjective and adverb that carries meaning, weigh the
+  alternatives a thesaurus offers. Choose the word that is most precise in this context, and prefer
+  it over the most common word for that meaning when it is equally clear. Vary the vocabulary: do
+  not repeat a chosen word within a paragraph, and do not lean on the same few words across
+  sections. Precision comes before variety: repeat a word rather than use a looser synonym. Keep
+  technical terms and the terms the text has already defined, which stay the same every time. Words
+  that name a measurement or a statistic, such as accuracy, error, precision, correlation and
+  association, count as technical terms.
