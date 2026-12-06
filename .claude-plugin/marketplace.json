@@ -1,12 +1,12 @@
 {
-  "name": "research-repo-standard",
+  "name": "paper-pipeline",
   "description": "Reproducible scientific research repository standard for Claude Code and Codex.",
   "owner": {
     "name": "Lucas Camillo"
   },
   "plugins": [
     {
-      "name": "research-repo-standard",
+      "name": "paper-pipeline",
       "source": "./",
       "description": "Bootstrap, assess, and maintain reproducible scientific research repositories."
     }

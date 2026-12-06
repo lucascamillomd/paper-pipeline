@@ -135,8 +135,8 @@ An explanation that is recorded nowhere leaves the problem open.
 A fix is never part of the viva, even when the user asks to fix it and carry on. Keep the problem
 open and go on. If the user wants it fixed now, give the state block and stop; the fix is separate
 work. In a repository that follows `research-standard`, resolve and invoke
-`research-repo-standard:research-standard` for the change and its record, or
-`research-repo-standard:research-promote` to rely on an exploratory result. Elsewhere, follow the
+`paper-pipeline:research-standard` for the change and its record, or
+`paper-pipeline:research-promote` to rely on an exploratory result. Elsewhere, follow the
 repository's conventions. Afterward, resume from the block.
 
 ## Pause and resume

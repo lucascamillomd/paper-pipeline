@@ -12,7 +12,7 @@ import unittest
 
 
 SOURCE = Path(__file__).resolve().parents[1]
-NAME = "research-repo-standard"
+NAME = "paper-pipeline"
 SKILL = "research-standard"
 
 

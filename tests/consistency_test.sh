@@ -86,8 +86,8 @@ for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.
 done
 while IFS= read -r path; do
   if [[ ! -f "$ROOT/$path" ]]; then fail "missing-blob-target: $path"; links_ok=0; fi
-done < <(grep -Eho 'research-repo-standard/blob/main/[A-Za-z0-9/._-]+' \
-  ./*.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md | sed 's|research-repo-standard/blob/main/||' | sort -u)
+done < <(grep -Eho 'paper-pipeline/blob/main/[A-Za-z0-9/._-]+' \
+  ./*.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md | sed 's|paper-pipeline/blob/main/||' | sort -u)
 ((links_ok)) && pass valid-reference-targets
 for retired in vendor.sh adapters tests/vendor_test.sh tests/adapter_test.sh; do
   if [[ -e "$ROOT/$retired" ]]; then fail "retired-integration: $retired"; fi
@@ -183,7 +183,7 @@ require delegated-resolution references/prerequisites.md 'delegat.*resolv' \
   'parent.*(not|never).*infer|never infer.*parent' 'governance\.md'
 require canonical-installation references/prerequisites.md 'agent writes.*profile' \
   'provenance-verified.*(source|plugin)' 'agents/research-code-simplifier\.md' \
-  'plugin.{0,80}research-repo-standard:research-code-simplifier.{0,120}no (repository )?copy' \
+  'plugin.{0,80}paper-pipeline:research-code-simplifier.{0,120}no (repository )?copy' \
   '\.codex/agents/research-code-simplifier\.toml' \
   'same name, description, and body' 'only the selected host' 'none when no host' \
   'never.*(create|modify).*target.*AGENTS\.md.*CLAUDE\.md.*CODEX\.md' \
@@ -192,7 +192,7 @@ require legacy-detection references/prerequisites.md 'detect.*earlier integratio
   'resolves to.*customized' 'leave.*unchanged' 'legacy policy' 'alias' 'generic simplifier' \
   'Claude Code.{0,120}repository copy.{0,80}generic simplifier'
 require plugin-resolution references/prerequisites.md 'plugin' 'marketplace' \
-  'research-repo-standard:research-standard' 'lucascamillomd/research-repo-standard'
+  'paper-pipeline:research-standard' 'lucascamillomd/paper-pipeline'
 require real-host-proof references/prerequisites.md 'real smoke test' \
   '`research-standard` from the expected provenance' 'research-code-simplifier.*profile path' \
   'launch.*profile.*delegated.*resolved and invoked' \
@@ -200,11 +200,11 @@ require real-host-proof references/prerequisites.md 'real smoke test' \
 require readonly-target-policy AGENTS.md '(never|not).*copies.*AGENTS\.md.*README\.md.*SKILL\.md' \
   '(never|not).*creates or modifies.*target.*AGENTS\.md.*CLAUDE\.md.*CODEX\.md' \
   'host agent, never a shell script'
-require readme-integration README.md 'research-repo-standard' 'references/prerequisites\.md' \
-  '/plugin marketplace add lucascamillomd/research-repo-standard' \
-  '/plugin install research-repo-standard@research-repo-standard' 'Enable auto-update' \
-  'codex plugin marketplace add lucascamillomd/research-repo-standard' \
-  'research-repo-standard:research-code-simplifier' '\.codex/agents/research-code-simplifier\.toml' \
+require readme-integration README.md 'paper-pipeline' 'references/prerequisites\.md' \
+  '/plugin marketplace add lucascamillomd/paper-pipeline' \
+  '/plugin install paper-pipeline@paper-pipeline' 'Enable auto-update' \
+  'codex plugin marketplace add lucascamillomd/paper-pipeline' \
+  'paper-pipeline:research-code-simplifier' '\.codex/agents/research-code-simplifier\.toml' \
   'legacy' 'explicit authorization'
 forbid host-neutral-profile agents/research-code-simplifier.md \
   'model:|\.claude/agents|Claude Code|Anthropic|Codex|OpenAI'
@@ -351,11 +351,11 @@ require explore-plots "$EXPLORE"/SKILL.md 'requested artifact' 'only the request
   'data behind every quantitative mark.{0,80}tidy CSV or TSV' 'starts with .fig_.' \
   'visually inspect the actual rendering' 'QA boundary' 'invent a conclusion'
 require explore-handover "$EXPLORE"/SKILL.md \
-  'invoke `research-repo-standard:research-standard` before' 'strict work consumes' \
+  'invoke `paper-pipeline:research-standard` before' 'strict work consumes' \
   'choice made after inspecting results' 'exploring part still follows this page'
 require explore-ungoverned "$EXPLORE"/SKILL.md 'does not follow the standard' 'own conventions' \
   'create no standard folders' 'no adoption' 'only if the user asked'
-require explore-capability references/prerequisites.md 'research-repo-standard:research-explore'
+require explore-capability references/prerequisites.md 'paper-pipeline:research-explore'
 # Light set-up: an exploratory project that declares no output scaffolds without the full gate.
 require light-setup references/bootstrap.md 'exploratory and declares no output.{0,40}not a full gate' \
   'data-use limits' 'remote or to public CI' 'request and these answers authorize the scaffold' \
@@ -383,7 +383,7 @@ for entry in "$SETUP" "$PROMOTE"; do
   name="${entry#skills/}"
   require "entry-$name" "$entry"/SKILL.md "name: $name" 'description:' \
     'entry point' 'owns every rule' \
-    'resolve and invoke `research-repo-standard:research-standard`' \
+    'resolve and invoke `paper-pipeline:research-standard`' \
     'does not resolve.{0,40}stop'
   forbid "entry-$name-no-rules" "$entry"/SKILL.md \
     '\.\./|data/raw|results/exploratory|lab_notebook|full gate|standard gate|light path|clean checkout|specification|simplifier'
@@ -478,7 +478,7 @@ require figure-style "$FIGURE"/references/style.md '183 mm' 'wins on visual styl
   '5% for blank area a 15 mm square fits'
 owned figure-style-palette-owner "$FIGURE"/references/style.md '#175797'
 owned figure-style-blank-owner "$FIGURE"/references/style.md 'morphological opening'
-require figure-capability references/prerequisites.md 'research-repo-standard:multipanel-figure'
+require figure-capability references/prerequisites.md 'paper-pipeline:multipanel-figure'
 
 # Schematic panels: a relation table as figure data, code-drawn shapes, and gated generated imagery.
 require schematic-contract references/figures.md 'schematic panel.*plots no data' \
@@ -487,7 +487,7 @@ require schematic-contract references/figures.md 'schematic panel.*plots no data
   'drawn in code.*source, licen[cs]e, and credit line' \
   'generative model.*only after the user authorizes' 'eligibility separately from'
 owned generated-image-owner references/figures.md 'generative model.*only after the user authorizes'
-require schematic-capability references/prerequisites.md 'research-repo-standard:nature-schematic'
+require schematic-capability references/prerequisites.md 'paper-pipeline:nature-schematic'
 require figure-companion references/prerequisites.md '`nature-shared`' 'nature-figure nature-shared' \
   'nature-figure.{0,80} loads?|loads?.{0,60}nature-shared' 'never invoke'
 require cowrite-skill "$COWRITE"/SKILL.md 'name: cowrite-manuscript' 'description:' \
@@ -532,9 +532,9 @@ require revise-skill "$REVISE"/SKILL.md 'name: revise-manuscript' 'description:'
   'as-submitted.{0,60}changed-files.{0,80}(do|does) not go to the journal' \
   'cannot build the marked copy.{0,80}not built'
 owned revise-quote-owner "$REVISE"/SKILL.md 'quot.{0,60}current manuscript'
-require revise-capability references/prerequisites.md 'research-repo-standard:revise-manuscript'
+require revise-capability references/prerequisites.md 'paper-pipeline:revise-manuscript'
 require revise-routing SKILL.md 'reviewer.{0,80}revise-manuscript'
-require cowrite-capability references/prerequisites.md 'research-repo-standard:cowrite-manuscript' \
+require cowrite-capability references/prerequisites.md 'paper-pipeline:cowrite-manuscript' \
   'nature-writing' 'nature-polishing' 'nature-statistics' 'nature-citation' 'nature-ref-verifier' \
   'nature-data' 'nature-reviewer'
 require council-skill "$COUNCIL"/SKILL.md 'name: council' 'description:' 'explicitly invokes council' \
@@ -611,8 +611,8 @@ require viva-problems "$VIVA"/SKILL.md 'fault in the repository' 'never mark the
   'trick question' '(either|any) of two conflicting sources.{0,30}not wrong' \
   'void a claim in scope.{0,40}as soon as you find it' \
   '(hold back|withhold).{0,30}value.{0,30}under test' \
-  'fix is never part of the viva' 'invoke `research-repo-standard:research-standard`' \
-  '`research-repo-standard:research-promote`'
+  'fix is never part of the viva' 'invoke `paper-pipeline:research-standard`' \
+  '`paper-pipeline:research-promote`'
 require viva-state "$VIVA"/SKILL.md 'save state.{0,120}block in your reply' 'the commit' \
   'read again what changed' 'test again every topic the changes touch'
 # Catches an instruction at the start of a sentence, list item or clause only; viva-limits and

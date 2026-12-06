@@ -11,19 +11,19 @@ preflight. A no-figure project does not need `nature-figure`; a mechanical edit 
 planning or scientific-review skills. Resolve the exact skills used, rather than verifying an entire
 package's unrelated capabilities.
 
-| Capability                                  | Needed for                                       | Authoritative source                                    |
-| ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
-| `superpowers:brainstorming`                 | full-gate design                                 | <https://github.com/obra/superpowers>                   |
-| `superpowers:writing-plans`                 | implementation planning after design approval    | <https://github.com/obra/superpowers>                   |
-| `scientific-critical-thinking`              | independent scientific critique                  | <https://github.com/k-dense-ai/scientific-agent-skills> |
-| `nature-figure`                             | the strategy and checks `multipanel-figure` uses | <https://github.com/Yuan1z0825/nature-skills>           |
-| `nature-shared`                             | reference files `nature-figure` loads            | <https://github.com/Yuan1z0825/nature-skills>           |
-| `research-repo-standard:research-explore`   | exploring work and exploratory plots             | this plugin                                             |
-| `research-repo-standard:multipanel-figure`  | publication figure contract, style and delivery  | this plugin                                             |
-| `research-repo-standard:nature-schematic`   | publication schematic panels                     | this plugin                                             |
-| `research-repo-standard:cowrite-manuscript` | manuscript writing                               | this plugin                                             |
-| `research-repo-standard:revise-manuscript`  | manuscript revision                              | this plugin                                             |
-| the manuscript skills below                 | the manuscript steps `cowrite-manuscript` names  | <https://github.com/Yuan1z0825/nature-skills>           |
+| Capability                          | Needed for                                       | Authoritative source                                    |
+| ----------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| `superpowers:brainstorming`         | full-gate design                                 | <https://github.com/obra/superpowers>                   |
+| `superpowers:writing-plans`         | implementation planning after design approval    | <https://github.com/obra/superpowers>                   |
+| `scientific-critical-thinking`      | independent scientific critique                  | <https://github.com/k-dense-ai/scientific-agent-skills> |
+| `nature-figure`                     | the strategy and checks `multipanel-figure` uses | <https://github.com/Yuan1z0825/nature-skills>           |
+| `nature-shared`                     | reference files `nature-figure` loads            | <https://github.com/Yuan1z0825/nature-skills>           |
+| `paper-pipeline:research-explore`   | exploring work and exploratory plots             | this plugin                                             |
+| `paper-pipeline:multipanel-figure`  | publication figure contract, style and delivery  | this plugin                                             |
+| `paper-pipeline:nature-schematic`   | publication schematic panels                     | this plugin                                             |
+| `paper-pipeline:cowrite-manuscript` | manuscript writing                               | this plugin                                             |
+| `paper-pipeline:revise-manuscript`  | manuscript revision                              | this plugin                                             |
+| the manuscript skills below         | the manuscript steps `cowrite-manuscript` names  | <https://github.com/Yuan1z0825/nature-skills>           |
 
 Use the current host's native skill listing or resolver. The result must show the exact skill name
 and enough source information to verify the expected package or repository. Successful invocation
@@ -39,11 +39,11 @@ source is its resolution evidence.
 The manuscript skills are `nature-writing`, `nature-polishing`, `nature-statistics`,
 `nature-citation`, `nature-ref-verifier`, `nature-data` and `nature-reviewer`.
 
-Resolve this skill the same way. It installs as a plugin from the `research-repo-standard`
-marketplace at `github.com/lucascamillomd/research-repo-standard`, so its exact name is
-`research-repo-standard:research-standard`. Check that its reported provenance, the marketplace
-source and installed commit, matches the provenance the project README records under the checklist
-in `references/bootstrap.md`. When the README has no entry yet, match the source the user approved.
+Resolve this skill the same way. It installs as a plugin from the `paper-pipeline` marketplace at
+`github.com/lucascamillomd/paper-pipeline`, so its exact name is `paper-pipeline:research-standard`.
+Check that its reported provenance, the marketplace source and installed commit, matches the
+provenance the project README records under the checklist in `references/bootstrap.md`. When the
+README has no entry yet, match the source the user approved.
 
 Record the host, resolver, resolved source, and invocation evidence at first use. Reuse that record
 while the session and provenance are unchanged; report again if resolution fails or the source,
@@ -66,10 +66,10 @@ Superpowers installs from the host's plugin marketplace, not the Agent Skills in
 - In Claude Code, run `/plugin install superpowers@claude-plugins-official`.
 
 This skill installs the same way from its own marketplace. In Claude Code, run
-`/plugin marketplace add lucascamillomd/research-repo-standard` and
-`/plugin install research-repo-standard@research-repo-standard`. In Codex, run
-`codex plugin marketplace add lucascamillomd/research-repo-standard`, then install
-`research-repo-standard` from Plugins.
+`/plugin marketplace add lucascamillomd/paper-pipeline` and
+`/plugin install paper-pipeline@paper-pipeline`. In Codex, run
+`codex plugin marketplace add lucascamillomd/paper-pipeline`, then install `paper-pipeline` from
+Plugins.
 
 For Agent Skills packages, the documented portable form is:
 
@@ -129,7 +129,7 @@ copy such as `.claude/agents/research-code-simplifier.md` is a generic simplifie
 follows the destruction procedure in `references/governance.md` after that report.
 
 - For a Claude Code host, the plugin supplies the profile as
-  `research-repo-standard:research-code-simplifier`; write no repository copy.
+  `paper-pipeline:research-code-simplifier`; write no repository copy.
 - For a Codex host, whose plugins cannot supply agents, the agent writes
   `<target-repo>/.codex/agents/research-code-simplifier.toml` itself as a Codex custom-agent file
   with the same name, description, and body text: `name = "<frontmatter name>"`,
@@ -146,11 +146,10 @@ profile without explicit authorization. Then run the selected-host smoke test be
 After the core scaffold and the selected host integration are complete, run a real smoke test
 through that host. Writing the profile does not establish any skill's resolution. The result must:
 
-1. resolve the skill by its exact name, `research-repo-standard:research-standard`, and report its
+1. resolve the skill by its exact name, `paper-pipeline:research-standard`, and report its
    provenance;
-2. resolve the simplifier profile through the host,
-   `research-repo-standard:research-code-simplifier` on Claude Code or `research-code-simplifier` on
-   Codex, and report the installed profile path; and
+2. resolve the simplifier profile through the host, `paper-pipeline:research-code-simplifier` on
+   Claude Code or `research-code-simplifier` on Codex, and report the installed profile path; and
 3. launch the profile far enough that the delegated reviewer reports it resolved and invoked
    `research-standard` from the expected provenance, without requesting an implementation.
 

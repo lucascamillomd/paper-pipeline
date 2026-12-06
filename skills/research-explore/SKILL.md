@@ -56,11 +56,11 @@ conclusion.
 
 ## Hand over
 
-Stop and invoke `research-repo-standard:research-standard` before any part of the request that
-changes code, configuration, defaults or inputs that strict work consumes. Do the same before a
-declared output, stated finding, manuscript, supplement or reply relies on an exploratory value,
-artifact or choice made after inspecting results. That part follows its gates and its promotion
-rule. The exploring part still follows this page.
+Stop and invoke `paper-pipeline:research-standard` before any part of the request that changes code,
+configuration, defaults or inputs that strict work consumes. Do the same before a declared output,
+stated finding, manuscript, supplement or reply relies on an exploratory value, artifact or choice
+made after inspecting results. That part follows its gates and its promotion rule. The exploring
+part still follows this page.
 
 ## Other repositories
 

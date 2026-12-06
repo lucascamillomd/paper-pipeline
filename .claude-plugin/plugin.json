@@ -1,7 +1,7 @@
 {
-  "name": "research-repo-standard",
+  "name": "paper-pipeline",
   "description": "Bootstrap, assess, and maintain reproducible scientific research repositories, with an independent research-code simplifier.",
   "author": { "name": "Lucas Camillo" },
-  "homepage": "https://github.com/lucascamillomd/research-repo-standard",
-  "repository": "https://github.com/lucascamillomd/research-repo-standard"
+  "homepage": "https://github.com/lucascamillomd/paper-pipeline",
+  "repository": "https://github.com/lucascamillomd/paper-pipeline"
 }

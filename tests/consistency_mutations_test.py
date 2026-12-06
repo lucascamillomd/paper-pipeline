@@ -224,7 +224,7 @@ class ConsistencyMutations(unittest.TestCase):
 
     def test_explore_handover_removal(self):
         self.remove_phrase(
-            EXPLORE, r"invoke\s+`research-repo-standard:research-standard`\s+before"
+            EXPLORE, r"invoke\s+`paper-pipeline:research-standard`\s+before"
         )
         self.assert_rejected_by("explore-handover")
 
@@ -288,7 +288,7 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("deferred-pipeline")
 
     def test_entry_invocation_removal(self):
-        self.remove_phrase(SETUP, r"Resolve\s+and\s+invoke\s+`research-repo-standard:research-standard`")
+        self.remove_phrase(SETUP, r"Resolve\s+and\s+invoke\s+`paper-pipeline:research-standard`")
         self.assert_rejected_by("entry-research-setup")
 
     def test_entry_rule_copied_into_entry(self):
@@ -484,7 +484,7 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("cowrite-skill")
 
     def test_cowrite_capability_removal(self):
-        self.remove_phrase(SKILL + "references/prerequisites.md", r"\| `research-repo-standard:cowrite-manuscript`[^\n]*\n")
+        self.remove_phrase(SKILL + "references/prerequisites.md", r"\| `paper-pipeline:cowrite-manuscript`[^\n]*\n")
         self.assert_rejected_by("cowrite-capability")
 
     def test_unavailable_host_boundary_removal(self):

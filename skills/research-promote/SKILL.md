@@ -11,8 +11,8 @@ description:
 
 This skill is an entry point. `research-standard` owns every rule, and nothing here replaces one.
 
-Resolve and invoke `research-repo-standard:research-standard` before anything else, and read its
-SKILL.md in full. If it does not resolve, stop and tell the user. Never work from this page alone.
+Resolve and invoke `paper-pipeline:research-standard` before anything else, and read its SKILL.md in
+full. If it does not resolve, stop and tell the user. Never work from this page alone.
 
 Then follow its Stage section on promotion and its `references/promotion.md` from the first step.
 Afterward, resume the figure, manuscript or reply that needed the result.
