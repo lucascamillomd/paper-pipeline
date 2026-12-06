@@ -1,4 +1,4 @@
-# research-repo-standard
+# paper-pipeline
 
 Could a colleague reproduce Figure 1 from your repository? Open the project in **Claude Code** or
 **Codex** and ask for a read-only assessment. The `research-standard` skill traces the evidence in
@@ -15,16 +15,15 @@ respond to reviewers. Start with the task at hand.
 Run these commands **inside Claude Code**, one at a time.
 
 ```text
-/plugin marketplace add lucascamillomd/research-repo-standard
-/plugin install research-repo-standard@research-repo-standard
+/plugin marketplace add lucascamillomd/paper-pipeline
+/plugin install paper-pipeline@paper-pipeline
 ```
 
-Run `/reload-plugins` or start a new session. Type `/research-repo-standard:` to see the plugin's
-skills.
+Run `/reload-plugins` or start a new session. Type `/paper-pipeline:` to see the plugin's skills.
 
-For automatic updates, open `/plugin`, choose **Marketplaces**, select **research-repo-standard**
-and choose **Enable auto-update**. To update manually, run
-`/plugin marketplace update research-repo-standard` and reload the plugins.
+For automatic updates, open `/plugin`, choose **Marketplaces**, select **paper-pipeline** and choose
+**Enable auto-update**. To update manually, run `/plugin marketplace update paper-pipeline` and
+reload the plugins.
 
 </details>
 
@@ -34,13 +33,13 @@ and choose **Enable auto-update**. To update manually, run
 Run these commands **in your shell**, then start `codex` from the study directory.
 
 ```bash
-codex plugin marketplace add lucascamillomd/research-repo-standard
-codex plugin add research-repo-standard@research-repo-standard
+codex plugin marketplace add lucascamillomd/paper-pipeline
+codex plugin add paper-pipeline@paper-pipeline
 ```
 
-Type `$research-repo-standard:` in the Codex prompt to filter the skill picker, or open `/skills`
-and choose **List skills**. Codex refreshes Git marketplaces on startup. To refresh this one
-immediately, run `codex plugin marketplace upgrade research-repo-standard` in your shell.
+Type `$paper-pipeline:` in the Codex prompt to filter the skill picker, or open `/skills` and choose
+**List skills**. Codex refreshes Git marketplaces on startup. To refresh this one immediately, run
+`codex plugin marketplace upgrade paper-pipeline` in your shell.
 
 </details>
 
@@ -49,8 +48,8 @@ immediately, run `codex plugin marketplace upgrade research-repo-standard` in yo
 In either CLI, describe what you want in ordinary language. For an existing repository, try this
 first.
 
-> Assess this repository against research-repo-standard. Trace Figure 1 back to its inputs and tell
-> me which steps another researcher could reproduce. Leave the files as they are.
+> Assess this repository against paper-pipeline. Trace Figure 1 back to its inputs and tell me which
+> steps another researcher could reproduce. Leave the files as they are.
 
 <details>
 <summary><strong>Claude Code example</strong> · Assess a repository with a slash command</summary>
@@ -59,7 +58,7 @@ In the Claude Code prompt, type the command, press **Tab** to complete the highl
 add your question.
 
 ```text
-/research-repo-standard:research-standard Assess this repo. Can a colleague reproduce Figure 1?
+/paper-pipeline:research-standard Assess this repo. Can a colleague reproduce Figure 1?
 ```
 
 </details>
@@ -67,11 +66,11 @@ add your question.
 <details>
 <summary><strong>Codex example</strong> · Turn the Methods into a schematic</summary>
 
-In the Codex prompt, type `$research-repo-standard:nature-schematic`. Press **Enter** in the picker
-to insert the skill, then describe the figure.
+In the Codex prompt, type `$paper-pipeline:nature-schematic`. Press **Enter** in the picker to
+insert the skill, then describe the figure.
 
 ```text
-$research-repo-standard:nature-schematic Draw the cohort selection workflow from the Methods.
+$paper-pipeline:nature-schematic Draw the cohort selection workflow from the Methods.
 ```
 
 </details>
@@ -191,8 +190,8 @@ Some tasks call for companion skills, such as statistical review or citation che
 [prerequisites guide](skills/research-standard/references/prerequisites.md) lists them by task and
 explains how to check that the host can find and invoke the expected skill.
 
-Claude Code supplies the `research-repo-standard:research-code-simplifier` agent through the plugin.
-For Codex, the host agent derives `.codex/agents/research-code-simplifier.toml` in the governed
+Claude Code supplies the `paper-pipeline:research-code-simplifier` agent through the plugin. For
+Codex, the host agent derives `.codex/agents/research-code-simplifier.toml` in the governed
 repository from the plugin's [canonical profile](agents/research-code-simplifier.md). The guide also
 covers legacy artifact detection and the explicit authorization needed to change existing customized
 files.

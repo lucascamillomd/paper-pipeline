@@ -1,4 +1,4 @@
-# research-repo-standard source instructions
+# paper-pipeline source instructions
 
 This repository maintains the `research-standard` skill and publishes it as a Claude Code and Codex
 plugin. `skills/research-standard/SKILL.md` is the maintained product. Its `references/` own its

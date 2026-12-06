@@ -11,8 +11,8 @@ description:
 
 This skill is an entry point. `research-standard` owns every rule, and nothing here replaces one.
 
-Resolve and invoke `research-repo-standard:research-standard` before anything else, and read its
-SKILL.md in full. If it does not resolve, stop and tell the user. Never work from this page alone.
+Resolve and invoke `paper-pipeline:research-standard` before anything else, and read its SKILL.md in
+full. If it does not resolve, stop and tell the user. Never work from this page alone.
 
 Then follow its routing for a new repository: its `references/bootstrap.md`, starting with light
 set-up or design and interview, whichever the project needs.

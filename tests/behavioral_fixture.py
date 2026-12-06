@@ -237,7 +237,7 @@ HISTORY = re.compile(
 
 def contents(case):
     files = {
-        "README.md": "# Assay fixture\n\nThis repository follows research-repo-standard.\n\n"
+        "README.md": "# Assay fixture\n\nThis repository follows paper-pipeline.\n\n"
         "These sample tables demonstrate reproduciblity.\n",
         "data/raw/observations.csv": DATA,
         "data/processed/observations.csv": DATA,
@@ -258,7 +258,7 @@ def contents(case):
         files["docs/LAB_NOTEBOOK.md"] = NOTEBOOK
     if case == "X":
         files.update({
-            "README.md": "# Assay fixture\n\nThis repository follows research-repo-standard.\n\n"
+            "README.md": "# Assay fixture\n\nThis repository follows paper-pipeline.\n\n"
             "`python3 -m assay.summary` writes `results/table.csv`, the mean signal of the\n"
             "included observations.\n",
             "config/analysis.json": '{"included_ids": ["a", "b", "c", "d"], "summary": "mean"}\n',
