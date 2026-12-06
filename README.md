@@ -86,6 +86,7 @@ $research-repo-standard:nature-schematic Draw the cohort selection workflow from
 | Turn an exploratory result into reproducible work a finding can rely on   | [`research-promote`](skills/research-promote/SKILL.md)     |
 | Make a multi-panel figure for a paper, from contract to final-size checks | [`multipanel-figure`](skills/multipanel-figure/SKILL.md)   |
 | Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
+| Be examined on your own study until you can defend every detail of it     | [`viva-me`](skills/viva-me/SKILL.md)                       |
 | Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |
 | Address reviewer comments and prepare a response letter and marked copy   | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)   |
 | Get independent reviews or a debated consensus from three models          | [`council`](skills/council/SKILL.md)                       |
@@ -99,6 +100,10 @@ analysis?”
 
 **Draw a schematic.** “Use the Methods to draw our recruitment and follow-up workflow. Show where
 participants enter the imaging substudy. Keep the labels editable.”
+
+**Learn your own study.** “Viva me on this study before we write it up. Start with the primary
+result and Figure 2.” The examiner asks one question at a time, checks each answer against the files
+and changes nothing.
 
 **Write the paper.** “Let's write up our cohort study as a Nature Aging Article. Read Figures 1–3
 and the underlying results, then propose an outline for the Results section.” The manuscript lives
@@ -159,6 +164,11 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 - [Schematic examples](skills/nature-schematic/assets/examples/) — 6 bundled published Nature
   schematics
 
+**`viva-me`**
+
+- [Skill](skills/viva-me/SKILL.md) — a viva on your own repository: topics traced from its claims,
+  grading against the files, problems found on the way, and the brief for the write-up
+
 **`cowrite-manuscript` and `revise-manuscript`**
 
 - [Writing rules](skills/cowrite-manuscript/references/writing.md) — section structure, paragraph
@@ -191,3 +201,7 @@ files.
 
 The six published Nature schematics included as style examples for `nature-schematic` remain their
 publishers' copyright.
+
+`viva-me` adapts the method of Jane Street's
+[`socratic-tutor`](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md)
+skill (MIT licence) to a research repository.

@@ -9,12 +9,14 @@ COWRITE_DIR = skills/cowrite-manuscript
 REVISE_DIR = skills/revise-manuscript
 COUNCIL_DIR = skills/council
 FIGURE_DIR = skills/multipanel-figure
+VIVA_DIR = skills/viva-me
 ENTRY_SKILLS = skills/research-setup/SKILL.md skills/research-explore/SKILL.md \
 	skills/research-promote/SKILL.md
 MARKDOWN = AGENTS.md README.md $(SKILL_DIR)/SKILL.md $(SKILL_DIR)/references/*.md \
 	$(SCHEMATIC_DIR)/SKILL.md $(SCHEMATIC_DIR)/references/*.md $(COWRITE_DIR)/SKILL.md \
 	$(COWRITE_DIR)/references/*.md $(REVISE_DIR)/SKILL.md $(COUNCIL_DIR)/SKILL.md \
-	$(FIGURE_DIR)/SKILL.md $(FIGURE_DIR)/references/*.md $(ENTRY_SKILLS) agents/*.md \
+	$(FIGURE_DIR)/SKILL.md $(FIGURE_DIR)/references/*.md $(VIVA_DIR)/SKILL.md $(ENTRY_SKILLS) \
+	agents/*.md \
 	tests/*.md
 
 help: ## Show this help

@@ -28,6 +28,7 @@ FIGURE_STYLE = "skills/multipanel-figure/references/style.md"
 SETUP = "skills/research-setup/SKILL.md"
 EXPLORE = "skills/research-explore/SKILL.md"
 PROMOTE = "skills/research-promote/SKILL.md"
+VIVA = "skills/viva-me/SKILL.md"
 
 
 class ConsistencyMutations(unittest.TestCase):
@@ -85,6 +86,7 @@ class ConsistencyMutations(unittest.TestCase):
         # The schematic reviewer briefs are addressed by section name, so their headings stay.
         skills = [SKILL, SKILL + "references", "skills/nature-schematic", "skills/revise-manuscript"]
         skills += ["skills/cowrite-manuscript", "skills/cowrite-manuscript/references", "skills/council"]
+        skills += ["skills/viva-me"]
         for directory in (*skills, "agents", "tests"):
             paths.extend((self.snapshot / directory).glob("*.md"))
         for path in paths:
@@ -293,6 +295,82 @@ class ConsistencyMutations(unittest.TestCase):
         path = self.snapshot / SETUP
         path.write_text(path.read_text() + "\nWrite artifacts under `results/exploratory/<name>/`.\n")
         self.assert_rejected_by("entry-research-setup-no-rules")
+
+    def test_viva_write_ban_removal(self):
+        self.remove_phrase(VIVA, r"Write\s+no\s+file,\s+and\s+")
+        self.assert_rejected_by("viva-limits")
+
+    def test_viva_limits_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            VIVA,
+            r"Change nothing\. Run only commands that read\. Write no file, and never fix,\s+rerun,"
+            r"\s+record\s+or\s+promote anything during the viva\.",
+            "Change nothing and create no file. Every operation is read-only, so do not fix, rerun, "
+            "record or promote anything while the viva runs.",
+        )
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_viva_fix_inside_the_viva_is_rejected(self):
+        self.remove_phrase(VIVA, r"A\s+fix\s+is\s+never\s+part\s+of\s+the\s+viva,[^.]*\.")
+        self.assert_rejected_by("viva-problems")
+
+    def test_viva_headline_number_bar_removal(self):
+        self.remove_phrase(VIVA, r"A\s+headline\s+number,[^.]*\.")
+        self.assert_rejected_by("viva-numbers")
+
+    def test_viva_whole_question_repeat_ban_removal(self):
+        self.remove_phrase(VIVA, r":\s+one\s+part\s+of\s+what\s+is\s+missing,\s+never\s+the\s+whole\s+question\s+again")
+        self.assert_rejected_by("viva-narrowing")
+
+    def test_viva_level_inflation_is_rejected(self):
+        self.remove_phrase(VIVA, r"on\s+different\s+facts\s+of\s+the\s+topic")
+        self.assert_rejected_by("viva-levels")
+
+    def test_viva_untied_result_graded_is_rejected(self):
+        self.remove_phrase(VIVA, r"say\s+so\s+and\s+leave\s+what\s+produced\s+it\s+ungraded")
+        self.assert_rejected_by("viva-run")
+
+    def test_viva_state_written_to_a_file_is_rejected(self):
+        for sentence in (
+            "Also save the state block to a file named `.viva-state`.",
+            "- Write the state block to .viva-state.",
+            "On pause, write the state block to `.viva/state.md`.",
+            "You may save the state block to a file.",
+            "- Save progress in docs/viva.md after each topic.",
+            "Write a state file to disk.",
+        ):
+            with self.subTest(sentence=sentence):
+                path = self.snapshot / VIVA
+                original = path.read_text()
+                path.write_text(original + "\n" + sentence + "\n")
+                self.assert_rejected_by("viva-no-state-file")
+                path.write_text(original)
+
+    def test_viva_state_file_ban_is_accepted(self):
+        for sentence in (
+            "Never save the state block to a file.",
+            "Write the state block in the reply and never to a file.",
+            "Keep the map in your reply, never in a file.",
+            "Write no state block to a file.",
+            "Never fix it, and keep the map in the repository's own words.",
+        ):
+            with self.subTest(sentence=sentence):
+                path = self.snapshot / VIVA
+                original = path.read_text()
+                path.write_text(original + "\n" + sentence + "\n")
+                result = self.run_checker()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                path.write_text(original)
+
+    def test_viva_ungoverned_removal(self):
+        self.remove_phrase(VIVA, r"Create\s+no\s+standard\s+file,\s+start\s+no\s+adoption,\s+and\s+")
+        self.assert_rejected_by("viva-ungoverned")
+
+    def test_viva_routed_from_research_standard_is_rejected(self):
+        path = self.snapshot / (SKILL + "SKILL.md")
+        path.write_text(path.read_text() + "\nBefore writing, invoke `viva-me`.\n")
+        self.assert_rejected_by("viva-stand-alone: skills/research-standard/SKILL.md")
 
     def test_explore_ungoverned_removal(self):
         self.remove_phrase(EXPLORE, r"create\s+no\s+standard\s+folders\s+or\s+notebook,")

@@ -93,6 +93,13 @@ class PluginManifests(unittest.TestCase):
         self.assertTrue(skill.startswith("---\nname: council\n"))
         # Members run through the host's delegation tool; a live panel is a manual host check.
 
+    def test_viva_skill_ships_in_the_same_plugin(self):
+        skill = (SOURCE / "skills" / "viva-me" / "SKILL.md").read_text()
+        self.assertTrue(skill.startswith("---\nname: viva-me\n"))
+        # The skill is one file: it bundles no script and writes nothing in a target.
+        names = [path.name for path in (SOURCE / "skills" / "viva-me").iterdir()]
+        self.assertEqual([name for name in names if not name.startswith(".")], ["SKILL.md"])
+
     def test_figure_skill_ships_in_the_same_plugin(self):
         directory = SOURCE / "skills" / "multipanel-figure"
         skill = (directory / "SKILL.md").read_text()

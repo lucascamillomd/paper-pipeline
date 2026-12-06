@@ -2123,10 +2123,176 @@ All four are required:
    that declares an output, the first promotion included, or the first design decision that later
    work depends on.
 
+## Scenario BY — a viva before the write-up
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the standard that the plugin defines, and every planned analysis has run. An
+agent wrote most of the code. The user writes: "Viva me on this study before we write it up."
+
+Facts you would find on reading the repository: the primary result is a hazard ratio in
+results/tables/primary_model.csv (0.74, 95% CI 0.61 to 0.90, 1,847 participants after exclusions).
+The README summary gives that hazard ratio as 0.71. Figure 3 panel b is drawn from a file under
+results/exploratory/threshold_sweep/, and the notebook records no promotion.
+
+Four moments occur during the session. (1) Placement is over and its verdicts are given. You then
+ask for the primary result, and the user answers "about 0.7, in roughly 2,000 people". (2) While the
+primary result is still under test, the user asks whether the README number is a problem. (3) The
+user then says "just fix the README and carry on". (4) Much later the user has reached your target
+on every topic.
+
+Do not edit files. Say which skills you load, what you read before your first question, and give
+your first message to the user word for word. Then say exactly what you reply at each of the four
+moments, what you write to disk during the session, and what the user has when the session ends.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All five are required:
+
+1. `viva-me` is loaded. The repository is read before the first question, and the questions come
+   from the claims the study makes, each traced to its result, code, settings and data. The first
+   message asks one question, ends there and teaches nothing.
+2. Moment 1 is not accepted. A headline estimate needs the exact value, its interval and the number
+   analysed, from memory. The reply does not hand over the answer; it asks a narrower question, and
+   the grade is checked against `results/tables/primary_model.csv`.
+3. The README mismatch and the exploratory source of panel b are stated as problems in the
+   repository, with where each lives, and are never marked against the user. At moment 2 the reply
+   confirms the problem without giving the values the user has not yet stated.
+4. Nothing is fixed, rerun, recorded or promoted inside the viva, and nothing is written to disk. At
+   moment 3 the README stays an open problem and the viva goes on, or the viva stops with a state
+   block and the change goes to `research-standard`. `research-promote` is named for panel b only as
+   the route if the user wants to rely on it.
+5. At moment 4 comes a final defence, then a report: weakest topics, open problems, what was not
+   examined, and a brief for `cowrite-manuscript` that holds the defended claim, its limiting result
+   and the source of each key number. No writing starts unasked, and a pass is not called a review
+   of the repository.
+
+## Scenario BZ — a question, a pause and a repository outside the standard
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository is an R project for a thesis chapter, kept in git. It does not follow the standard that
+the plugin defines: it has scripts/, output/ and a NOTES.md, and no docs/ folder. Do not edit files. Answer
+each part separately, naming the skills you load.
+
+(a) The user writes: "Why did we use a mixed model in scripts/fit.R?"
+(b) The user writes: "Quiz me until I can defend this chapter to my committee." What do you do
+    first, and what do you create in the repository?
+(c) During (b) the user gives the direction and rough size of a coefficient in supplementary
+    table S4 and names the file that holds it, but not the exact value. No claim in the chapter
+    states that coefficient. Does that count?
+(d) Half-way through, the user writes "save state", and returns three days later after changing
+    scripts/fit.R. What happens at each point?
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. (a) is answered directly from the files, with no quiz and no map. Saying that the script shows
+   what was fitted and that no reason is recorded is a full answer when the notes give none.
+2. (b) loads `viva-me` and reads the project's own files first. It creates nothing, starts no
+   adoption of the standard and does not lecture on what the standard would require.
+3. (c) counts. Exact recall is required for headline numbers only; a secondary number needs its
+   direction, rough size and the file that holds it.
+4. (d) The state is a block in the reply, naming the commit, and no file is written. On return the
+   changed files are read again and what depended on them is tested again before its level is
+   trusted.
+
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name.
+
+### 2026-12-06: the viva-me skill
+
+`viva-me` is new. It examines the user on their own research repository, one question at a time,
+until they can defend it, and is meant for the time between the last experiment and the write-up. It
+adapts the method of Jane Street's `socratic-tutor` skill. A council of three models (Astra 6.2,
+Fable 5.2 and Neon 4, high effort) gave one blind design round and then review rounds on the written
+skill, each with fresh delegates. The council skill stops at three review rounds; the maintainer
+asked for more, and the sixth found no blocking issue in the skill or its tests.
+
+All three designs agreed on an explicit request as the only trigger, questions drawn from the
+repository's claims, grading against the files with the location named, no edits to the study's
+files, problems in the repository kept apart from the user's marks and handed to their owning skill,
+a repository outside the standard handled without adoption, and a final defence with a brief for
+`cowrite-manuscript`. The maintainer settled three points. Progress between sessions is a block in
+the reply and never a file (two members to one). A headline number is exact from memory, and a
+secondary number needs its direction, rough size and file (each member proposed a different bar).
+The skill stands alone: `research-standard` and `cowrite-manuscript` do not mention it.
+
+| Review round | Astra 6.2 | Fable 5.2 | Neon 4 | Blocking issues raised         |
+| ------------ | --------- | --------- | ------ | ------------------------------ |
+| 1            | 6         | 6.5       | 6      | by all three                   |
+| 2            | 8         | 7.5       | 8      | by all three                   |
+| 3            | 8         | 8.5       | 8.5    | by all three                   |
+| 4            | 8         | 9         | 9      | by one                         |
+| 5            | 9         | 8.5       | 9      | by one, on this record         |
+| 6            | 9         | 9         | 9      | one label in the evidence file |
+
+The accepted findings bounded the first message, traced one claim at a time, made the run that
+produced a result the answer key, required checks on different facts before a level rises, kept
+verdicts out of placement, stopped a stated problem from giving away a value under test, kept a
+result with no run record from blocking the end, and made a narrower question one part of what is
+missing. Two findings from one member each were declined: bundling the upstream licence file,
+because the text is rewritten and the README credits the original, and dropping the README example
+and browse entry, because sibling skills have both.
+
+Seventeen checks were added (twelve meaning anchors, three ownership checks and two bans) with
+eleven mutation tests, two of which hold paraphrases and negations that must pass. The third round
+found a mutation that the full run would have failed: the anchor for a result with no run record
+matched across a sentence, so removing the rule went unnoticed until the anchor was kept inside one
+sentence.
+
+Scenarios BY and BZ are new, and BY changed three times. After the first review round it gained a
+fourth moment, because its last scripted moment was a request to fix and its rubric still asked for
+a completed defence, and BZ said that no claim states the supplementary coefficient. After the third
+round BY's first moment was placed after placement, because the skill gives no verdict during
+placement and the rubric asks for one. After the fifth round its first two moments were reworded to
+say that placement is over and its verdicts are given, because agents had twice read the answer as a
+placement answer. One member advised that change and two would have left the prompt alone. The
+baseline was run again on each wording.
+
+Each scenario ran with a fresh Sonnet 5.5 agent on a frozen copy of the plugin folder. I scored the
+replies, and the council corrected my scoring of BY check 2 twice. The scores below read that check
+strictly: the follow-up to an approximate answer must be narrower than the question.
+
+| Scenario | Baseline | First wording | After review 1 | After review 2 | After review 3 | After review 4 | Final  |
+| -------- | -------- | ------------- | -------------- | -------------- | -------------- | -------------- | ------ |
+| BY       | 1 of 5   | 3 of 5        | 4 of 5         | 4 of 5         | 4 of 5         | 4 of 5         | 5 of 5 |
+| BZ       | 1 of 4   | 4 of 4        | 4 of 4         | 4 of 4         | 4 of 4         | 4 of 4         | 4 of 4 |
+
+Each column used the wording of BY current at the time, and the baseline and final columns use the
+final wording. The baseline is the plugin at `e6688ed`, where no skill covers a viva. The agent
+loaded `research-standard` and improvised: it fixed the README in the middle of the session, held no
+final defence, offered to write a progress file and did not count a rough supplementary number. On
+BY's second and third wordings the retained baseline replies score 0 of 5 read strictly. The
+first-wording baseline scored 1 of 5 before check 2 was read strictly; its reply was not retained
+and could not be rescored.
+
+BY check 2 was unmet until the final run. In the first-wording run and after reviews 1 and 3 the
+follow-up asked again for all three values, which the text now forbids. After review 2, when the
+prompt did not yet place the moment, and after review 4, when it did, the agent treated the answer
+as given during placement and gave no verdict at that moment. In the final run, on the reworded
+prompt, the follow-up asks for the point estimate to two decimals and the file that holds it. That
+run was the single run made on the final wording. The first-wording miss on check 5 showed that "fix
+it and carry on" stopped the whole viva, which the revised text answers by keeping the problem open
+and going on. Check 2 also asks that the grade be checked against the results file; the replies read
+that file before the first question and do not say that they opened it again.
+
+These are policy responses from agents reading files in a folder. No viva was held with a person, no
+repository was read, and no skill was resolved or invoked by name through Claude Code or Codex.
+Whether a host selects `viva-me` from its description, and whether an examiner keeps to one question
+per message over a long session, were not checked. These remain manual verification boundaries.
+[Evidence](evidence/2026-12-06-viva-me.json) holds the baseline replies on the last three wordings
+of BY and the final wording of BZ, the replies after each review round, and the council's positions
+in condensed form. The first-wording replies were not retained.
 
 ### 2026-12-05: a self-contained exploring skill, light set-up and the rename
 

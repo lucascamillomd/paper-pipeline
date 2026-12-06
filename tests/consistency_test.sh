@@ -16,6 +16,7 @@ FIGURE=skills/multipanel-figure
 SETUP=skills/research-setup
 EXPLORE=skills/research-explore
 PROMOTE=skills/research-promote
+VIVA=skills/viva-me
 src() {
   case "$1" in
     SKILL.md | references/*) printf '%s/%s\n' "$SKILL_DIR" "$1" ;;
@@ -47,7 +48,7 @@ owned() {
     "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
     "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
     "$FIGURE"/SKILL.md "$FIGURE"/references/*.md \
-    "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md; do
+    "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md "$VIVA"/SKILL.md; do
     [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
@@ -68,7 +69,7 @@ for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.
   "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
   "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
   "$FIGURE"/SKILL.md "$FIGURE"/references/*.md agents/*.md \
-  "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md; do
+  "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md "$VIVA"/SKILL.md; do
   [[ -f "$file" ]] || continue
   dir="$(dirname "$file")"
   while IFS= read -r target; do
@@ -578,6 +579,54 @@ for file in SKILL.md references/style.md references/reviewer.md; do
   forbid "schematic-no-image-generation: $file" "$SCHEMATIC/$file" \
     'imagegen|image_gen|gpt-image|OPENAI_API_KEY|vtracer'
 done
+
+# Viva: an examiner that reads the repository, changes nothing and hands problems to their owners.
+require viva-skill "$VIVA"/SKILL.md 'name: viva-me' 'description:' 'viva me' \
+  '(explain|answer).{0,80}no viva' 'trace.{0,40}backward' \
+  '(ask|test) nothing you have not (located|found)' 'one question (per|each|a) (message|turn)' \
+  'teach nothing until' 'false statement.{0,80}say so' '(do not|never) flatter' 'final defence' \
+  'not a review of the repository' 'brief the user can take to .cowrite-manuscript.' 'start writing only when the user asks'
+require viva-limits "$VIVA"/SKILL.md 'change nothing' 'only commands that read|read-only' \
+  '(write|create) no file' '(never|not).{0,20}fix.{0,40}promote' \
+  'grade from the files.{0,20}(never|not) from (your own )?memory' 'again before you grade' 'take precedence' \
+  'individual-level'
+owned viva-limits-owner "$VIVA"/SKILL.md \
+  'grade from the files.{0,20}(never|not) from (your own )?memory'
+require viva-opening "$VIVA"/SKILL.md 'first message.{0,200}asks the first' \
+  'ask about scope only when' 'during placement.{0,80}(no|without) verdict'
+require viva-run "$VIVA"/SKILL.md 'run that produced the result' \
+  'cannot tie a result to its run[^.]{0,60}ungraded' \
+  'does not hold its topic below (4|the target)'
+require viva-levels "$VIVA"/SKILL.md 'placement.{0,30}(at most|no more than) 3' \
+  'two checks on different facts.{0,80}from memory in a later turn' \
+  'every fact.{0,40}(asked|examined)' 'lower the level'
+owned viva-levels-owner "$VIVA"/SKILL.md 'placement.{0,30}(at most|no more than) 3'
+require viva-narrowing "$VIVA"/SKILL.md 'without giving the answer' \
+  'narrower question[^.]{0,60}(never|not) the whole question'
+require viva-numbers "$VIVA"/SKILL.md \
+  'headline number.{0,120}from memory.{0,40}exact.{0,80}interval.{0,40}number analysed' \
+  'secondary or supplementary number.{0,80}direction.{0,40}rough size.{0,40}file that holds it'
+owned viva-numbers-owner "$VIVA"/SKILL.md 'headline number.{0,120}from memory.{0,40}exact'
+require viva-problems "$VIVA"/SKILL.md 'fault in the repository' 'never mark the user down' \
+  'trick question' '(either|any) of two conflicting sources.{0,30}not wrong' \
+  'void a claim in scope.{0,40}as soon as you find it' \
+  '(hold back|withhold).{0,30}value.{0,30}under test' \
+  'fix is never part of the viva' 'invoke `research-repo-standard:research-standard`' \
+  '`research-repo-standard:research-promote`'
+require viva-state "$VIVA"/SKILL.md 'save state.{0,120}block in your reply' 'the commit' \
+  'read again what changed' 'test again every topic the changes touch'
+# Catches an instruction at the start of a sentence, list item or clause only; viva-limits and
+# viva-state carry the invariant.
+forbid viva-no-state-file "$VIVA"/SKILL.md \
+  '(^|[.:;,-] )((you )?(may|can|should|must) )?(also |then |and )?(save|write|store|keep)( (a|the|this|its|your|viva(-me)?|current|paused|session))* (state|progress|block|map)( block| file)? (to|in|into|on) (a |the )?(local )?((file|disk|repository)([ .,;:)]|$)|`?[./a-z_-]*[./][a-z_./-]+)'
+require viva-ungoverned "$VIVA"/SKILL.md 'project.s equivalents' 'create no standard file' \
+  'start no adoption' 'do not say what the standard would require'
+for file in "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.md "$COWRITE"/SKILL.md \
+  "$COWRITE"/references/*.md; do
+  forbid "viva-stand-alone: $file" "$file" 'viva-me'
+done
+require viva-readme README.md 'skills/viva-me/SKILL\.md'
+require viva-source-ownership AGENTS.md 'viva-me.{0,20}owns the viva'
 
 # Evidence provenance stays inspectable; scenario names, numbering, and record layout may evolve.
 require pressure-evidence tests/skill_pressure_scenarios.md 'rubric.*hidden|hidden.*rubric' \
