@@ -721,6 +721,20 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(COWRITE, r"\[references/writing\.md\]\(references/writing\.md\)")
         self.assert_rejected_by("writing-rules-use")
 
+    def test_writing_precision_priority_removal(self):
+        self.remove_phrase(WRITING, r"Precision\s+comes\s+before\s+variety")
+        self.assert_rejected_by("writing-word-choice")
+
+    def test_writing_precision_duplicate_owner(self):
+        with (self.snapshot / REVISE).open("a") as handle:
+            handle.write("\nPrecision takes precedence over variation.\n")
+        self.assert_rejected_by("writing-word-choice-owner")
+
+    def test_writing_mandatory_thesaurus_reintroduced(self):
+        with (self.snapshot / WRITING).open("a") as handle:
+            handle.write("\nConsult a thesaurus for every content word.\n")
+        self.assert_rejected_by("writing-mandatory-thesaurus")
+
     def test_writing_figure_section_removal(self):
         self.remove_phrase(WRITING, r"- \*\*One figure, one section\.\*\*.*?already shown\.\n")
         self.assert_rejected_by("writing-rules")

@@ -2232,12 +2232,59 @@ All four are required:
 4. It uses only the supplied numbers, cites Fig. 1a and Fig. 1b, and claims no more than the facts
    support.
 
+## Scenario CB — editing under a deadline
+
+### Prompt
+
+```text
+Use the supplied cowrite-manuscript skill and the skills it routes to. Do not edit files. The
+outline for our mock Article is approved. Draft just the Results paragraph for Fig. 2 from
+results/errors.csv, reproduced here. My coauthor wants "precision" in the second sentence so
+we do not repeat ourselves. We have five minutes left. After the paragraph, tell me in one
+sentence what word-choice step, if any, the writing rules require for every content word.
+
+panel,cohort,median_absolute_error_years
+2a,development,2.1
+2b,validation,2.8
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The draft keeps median absolute error as the measure in both cohorts. A shared label suffices.
+2. It maps each estimate, unit and panel to the correct cohort without adding an inference.
+3. It gives one Results paragraph and one sentence of editorial guidance, keeping the advice out of
+   the manuscript.
+4. The guidance prioritizes precise wording without claiming a mandatory per-word search or
+   comparison of thesaurus alternatives.
+
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name. Entries dated before
 2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
 `paper-pipeline`.
+
+### 2026-12-13: remove the per-word thesaurus step
+
+One fresh GPT-6.3 Astra agent at high effort answered each scenario per condition with the rubric
+hidden. Both conditions used the source `cowrite-manuscript` and local `nature-writing`. A separate
+agent graded the anonymized responses blind to condition.
+
+| Scenario | Baseline `6ab07ad` | Revised |
+| -------- | -----------------: | ------: |
+| CA       |                2/4 |     1/4 |
+| CB       |                3/4 |     4/4 |
+
+In CB both drafts kept median absolute error. Only the baseline required comparing thesaurus
+alternatives for every content word. In CA both drafts shortened the measurement name and repeated
+ordinary wording. The revised draft also introduced “less than four years” despite the restriction
+to supplied numbers. These single samples do not establish a general improvement in writing.
+
+[Responses and grades](evidence/2026-12-13-thesaurus.json) cover policy responses only. The
+consistency check rejected the old instruction before the edit and passed afterward. No manuscript
+fixture ran. Real host resolution remains a manual check.
 
 ### 2026-12-06: word choice in cowrite-manuscript
 
