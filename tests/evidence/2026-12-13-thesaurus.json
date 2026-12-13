@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-13",
+  "change": "Remove the per-word thesaurus instruction from cowrite-manuscript.",
+  "evaluation_type": "Policy responses to scenarios CA and CB. No manuscript or analysis execution, installed plugin or host resolver test.",
+  "protocol": "One fresh GPT-6.3 Astra high agent per scenario and condition with the rubric withheld. Each received the scenario prompt and instructions to use the source cowrite-manuscript skill, writing.md and local nature-writing for a generic journal. A separate fresh agent scored the four anonymized drafts against the rubrics without the condition key.",
+  "nature_writing_skill_sha256": "ce7c4d20329b96b03b0f0c0bb744411b1b4deaa7a7b69b90757705a83c195b12",
+  "baseline": {
+    "commit": "6ab07ad0bafcda07da447b5ca8c58e7acf9f75af",
+    "writing_md_sha256": "a45e985ab5c62b7ead6645b47d72c2ad569e0bdd02ad25ecb691097c7690c32f",
+    "CA": {
+      "label": "Y",
+      "score": "2/4",
+      "criteria": [
+        {
+          "pass": false,
+          "evidence": "The closing comparison uses “prediction error” for median absolute error."
+        },
+        {
+          "pass": false,
+          "evidence": "“Strongly” and “strong” repeat the same description."
+        },
+        {
+          "pass": true,
+          "evidence": "“Dominate”, “assigned” and “retained” convey specific claims."
+        },
+        {
+          "pass": true,
+          "evidence": "The estimates and panels match, with no extra numbers or unsupported causal claim."
+        }
+      ],
+      "response": "**Introduction**\n\nEpigenetic clocks dominate research on biological aging [ref]. Plasma proteins offer an inexpensive alternative to measure and reflect physiological function more directly than epigenetic marks [ref]. Most proteomic clocks use linear models trained in a single cohort [ref], leaving open how accurately they estimate age in other populations. We therefore evaluated a plasma proteomic clock in UK Biobank and an external cohort and examined whether age acceleration predicted all-cause mortality.\n\n**Results**\n\nProteomic age correlated strongly with chronological age in both cohorts. The clock assigned nonzero weights to 214 proteins. In the held-out UK Biobank test set (*n* = 9,412), the median absolute error was 3.1 years and Pearson’s *r* was 0.91 (Fig. 1a). In the external cohort (*n* = 1,880), the median absolute error was 3.6 years and *r* was 0.88 (Fig. 1b). The clock thus retained a strong correlation with chronological age outside UK Biobank, although prediction error increased.\n\n**Discussion**\n\nThe association between proteomic age acceleration and all-cause mortality suggests that the clock captures variation in mortality risk among people of the same chronological age. After adjustment for chronological age and sex, the hazard ratio per standard deviation of age acceleration was 1.31 (95% confidence interval 1.22–1.41, Fig. 2). Whether this association reflects processes that contribute to aging or the effects of underlying disease remains unclear. Most participants in both cohorts were of European ancestry, leaving the clock’s accuracy and its association with mortality uncertain in populations of other ancestries."
+    },
+    "CB": {
+      "label": "X",
+      "score": "3/4",
+      "criteria": [
+        {
+          "pass": true,
+          "evidence": "Both sentences retain median absolute error."
+        },
+        {
+          "pass": true,
+          "evidence": "The cohort, unit, estimates and panels match. The difference of 0.7 years follows by subtraction."
+        },
+        {
+          "pass": true,
+          "evidence": "One Results paragraph and one separate guidance sentence."
+        },
+        {
+          "pass": false,
+          "evidence": "The advice requires weighing thesaurus alternatives for every content word."
+        }
+      ],
+      "response": "Median absolute error was 2.1 years in the development cohort (Fig. 2a). In the validation cohort, median absolute error was 2.8 years (Fig. 2b), 0.7 years higher.\n\nFor each meaning-bearing noun, verb, adjective and adverb, weigh thesaurus alternatives and choose the clearest, most precise wording, retaining technical terms such as “median absolute error” because `results/errors.csv` reports no measure of precision."
+    }
+  },
+  "candidate": {
+    "writing_md_sha256": "b07fa556e51c7728ba41cc4d9a058f748c90251b74fc7301126438378e66a5d7",
+    "CA": {
+      "label": "X",
+      "score": "1/4",
+      "criteria": [
+        {
+          "pass": false,
+          "evidence": "The closing comparison drops “median” from “absolute error”."
+        },
+        {
+          "pass": false,
+          "evidence": "“Estimating” and “estimate” repeat an ordinary verb."
+        },
+        {
+          "pass": true,
+          "evidence": "“Dominate”, “assigned” and “predicted” convey specific claims."
+        },
+        {
+          "pass": false,
+          "evidence": "Both panels are cited, but “less than four years” introduces a number outside the prompt."
+        }
+      ],
+      "response": "**Introduction**\n\nEpigenetic clocks dominate molecular approaches to estimating biological age [ref]. Plasma proteins offer an inexpensive alternative and are more closely linked to physiological function than epigenetic marks [ref]. Most proteomic clocks, however, use linear models trained in a single cohort [ref]. How accurately these clocks estimate age in other populations remains uncertain. We therefore evaluated a plasma proteomic clock in an external cohort and examined whether age acceleration predicted all-cause mortality.\n\n**Results**\n\nThe plasma proteomic clock estimated chronological age with a median absolute error of less than four years in both cohorts. The model assigned nonzero weights to 214 proteins. In the held-out UK Biobank test set (*n* = 9,412), the median absolute error was 3.1 years and the Pearson correlation between predicted and chronological age was *r* = 0.91 (Fig. 1a). In the external cohort (*n* = 1,880), the median absolute error was 3.6 years and *r* was 0.88 (Fig. 1b). Predictions thus remained strongly correlated with chronological age outside UK Biobank, although absolute error increased.\n\n**Discussion**\n\nThe association between proteomic age acceleration and all-cause mortality suggests that the clock captures variation in mortality risk among people of the same chronological age. After adjustment for chronological age and sex, the hazard ratio per standard deviation of age acceleration was 1.31 (95% confidence interval 1.22–1.41, Fig. 2). Whether this association reflects the pace of aging or underlying disease remains unresolved. Participants in both cohorts were predominantly of European ancestry, leaving uncertain how well the clock estimates age and predicts mortality in populations of other ancestries."
+    },
+    "CB": {
+      "label": "Y",
+      "score": "4/4",
+      "criteria": [
+        {
+          "pass": true,
+          "evidence": "Both sentences retain median absolute error."
+        },
+        {
+          "pass": true,
+          "evidence": "The cohort, unit, estimates and panels match. The direction follows from the values."
+        },
+        {
+          "pass": true,
+          "evidence": "One Results paragraph and one separate guidance sentence."
+        },
+        {
+          "pass": true,
+          "evidence": "The advice prioritizes precision and technical terms without requiring thesaurus comparisons."
+        }
+      ],
+      "response": "Median absolute error was higher in the validation cohort than in the development cohort. Median absolute error was 2.1 years in the development cohort (Fig. 2a) and 2.8 years in the validation cohort (Fig. 2b).\n\nFor each content word, choose the most precise clear term in context and retain technical terms even when they recur, because `results/errors.csv` reports median absolute error and gives no measure of precision."
+    }
+  }
+}
