@@ -114,7 +114,7 @@ class ConsistencyMutations(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_council_member_substitution_is_rejected(self):
-        self.remove_phrase(COUNCIL, r"Never substitute any other unavailable member;\s+")
+        self.remove_phrase(COUNCIL, r"Never\s+substitute any other unavailable member;\s+")
         self.assert_rejected_by("council-skill")
 
     def test_council_fallback_sol_removal_is_rejected(self):
@@ -129,12 +129,16 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(COUNCIL, r"and Hydrogen for Neon")
         self.assert_rejected_by("council-fallbacks")
 
+    def test_council_runtime_fallback_removal_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"\s+or\s+its\s+run\s+fails")
+        self.assert_rejected_by("council-runtime-fallback")
+
     def test_council_fallbacks_paraphrase_is_accepted(self):
         self.replace_phrase(
             COUNCIL,
-            r"If a default family is unavailable,.*?same exclusions\.",
-            "When Astra is unavailable use Sol, when Fable is unavailable use Opus, "
-            "and when Neon is unavailable use Hydrogen, applying the same exclusions.",
+            r"If a default family is unavailable.*?same\s+exclusions, and report the swap\.",
+            "When a default member is missing or errors, fall back: Sol replaces Astra, Opus "
+            "replaces Fable, and Hydrogen replaces Neon, applying the same exclusions.",
         )
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

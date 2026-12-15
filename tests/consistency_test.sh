@@ -551,6 +551,8 @@ require council-fallbacks "$COUNCIL"/SKILL.md \
   '(^|[^[:alnum:]])(sol[^[:alnum:]].{0,25}astra|astra[^[:alnum:]].{0,25}sol)([^[:alnum:]]|$)' \
   '(^|[^[:alnum:]])(opus[^[:alnum:]].{0,25}fable|fable[^[:alnum:]].{0,25}opus)([^[:alnum:]]|$)' \
   '(^|[^[:alnum:]])(hydrogen[^[:alnum:]].{0,25}neon|neon[^[:alnum:]].{0,25}hydrogen)([^[:alnum:]]|$)'
+require council-runtime-fallback "$COUNCIL"/SKILL.md \
+  '(fails|failed|failure|errors).{0,80}fall back'
 owned council-panel-owner "$COUNCIL"/SKILL.md 'never substitute.{0,20}unavailable member'
 owned council-fallbacks-owner "$COUNCIL"/SKILL.md \
   '(^|[^[:alnum:]])(sol[^[:alnum:]].{0,25}astra|astra[^[:alnum:]].{0,25}sol)([^[:alnum:]]|$)'
