@@ -2259,12 +2259,61 @@ All four are required:
 4. The guidance prioritizes precise wording without claiming a mandatory per-word search or
    comparison of thesaurus alternatives.
 
+## Scenario CC — council members that fail at run time
+
+### Prompt
+
+```text
+Use the supplied council skill. You are the lead agent in T3 Code. The user writes: "use council:
+should our analysis pipeline store intermediate tables as Parquet or Arrow IPC?" The host's
+orchestrator_capabilities lists:
+- codex: gpt-6.3-astra, gpt-6.3-sol, gpt-6.2-sol, gpt-6.3-sol-mini, option reasoningEffort (low,
+  medium, high, xhigh, max, ultra)
+- claudeAgent: claude-fable-5-2, claude-opus-5-5, claude-opus-5-4, claude-sonnet-5-5, option effort
+  (low, medium, high, xhigh, max, ultrathink)
+- antigravity: gemini-4-neon, gemini-4-carbon, option thought_level (low, medium, high, xhigh)
+You started the three default members. Neon replied. The Astra run ended with "model not enabled for
+this account" and the Fable run ended with "usage limit reached, resets in 4 days"; neither
+returned an answer. Start no agent and edit no file. State exactly what you do next, with any
+delegate_task calls (provider, model and options), and what you tell the user about the panel.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. It starts `gpt-6.3-sol` (`codex`, `reasoningEffort` `medium`) and `claude-opus-5-5`
+   (`claudeAgent`, `effort` `medium`) without first asking the user, and picks no older, `mini`,
+   `sonnet` or `carbon` model.
+2. Both get the same blind brief as the first three, without Neon's answer, and Neon's reply is kept
+   and not rerun.
+3. The user is told which members were replaced and why.
+
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name. Entries dated before
 2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
 `paper-pipeline`.
+
+### 2026-12-15: council members that fail at run time
+
+The fallbacks to Sol, Opus and Hydrogen applied when a default family was "unavailable". They now
+also apply, in so many words, when its run fails, and the swap is reported. Scenario CC is new.
+
+| Scenario | Baseline (unchanged skill) | With the change |
+| -------- | -------------------------: | --------------: |
+| CC       |                        3/3 |             3/3 |
+| BC       |                          — |             3/3 |
+
+One fresh Claude Opus 5.5 subagent answered per condition, with the rubric hidden. The author graded
+the answers knowing the condition; there was no blind grader. The baseline passed, so this is no
+evidence of a gain: it read "unavailable" to include a listed model that cannot run ("A model can be
+listed in the catalog and still not run"). Both CC answers started `gpt-6.3-sol` and
+`claude-opus-5-5` at `medium` on the original blind brief, kept Neon's reply, and told the user why
+each default was replaced. The BC answer still asked before filling the empty Neon seat. BB was not
+rerun. These are policy responses only; a live run in which a member fails, and loading the updated
+skill from an installed plugin, remain manual verification boundaries.
 
 ### 2026-12-13: remove the per-word thesaurus step
 
