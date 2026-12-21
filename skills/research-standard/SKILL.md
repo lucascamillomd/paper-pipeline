@@ -148,6 +148,12 @@ before reporting completion. Continue work independent of a pending question or 
 long run alone is not a reason to hand back an unfinished authorized task. Resolve routine
 implementation choices within the approved design.
 
+When tests, checks or scripts are slow, still run every check you normally would, and make them
+finish sooner. Split the work into independent parts and run those at the same time, within the
+machine's cores and memory. Write a script that only checks or measures something to finish in about
+a minute, unless a reliable answer needs longer. Never save time by changing a declared setting or
+sampling the data behind a declared result, and do not run jobs together that write the same file.
+
 Use the repository's applicable formatting, lint, type, test, and verification interfaces. Inspect
 generated tables, figures, profiles, and provenance; exit codes alone do not verify artifacts. Check
 the diff and git status, preserving raw inputs and unrelated work. Report the whole task: what

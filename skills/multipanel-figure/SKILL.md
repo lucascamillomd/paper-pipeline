@@ -86,6 +86,11 @@ limit. `panels.json` lists each panel's ink bounds in mm. It needs numpy and Pil
 the first assembly and on the final figure, and record each output in the figure record. A figure
 with no recorded mock-up measurement is reported as unproofed, never as passing.
 
+Once the mock-up passes, make every panel look better than a plain correct plot: refine alignment,
+spacing, line weights, color and labels to the finish of the exemplars, within
+`references/style.md`. Polish adds no mark, text or decoration that the data or the contract does
+not support.
+
 ## Atomic panels and naming
 
 Figure identifiers are `main_figure_<n>`, `extended_data_figure_<n>`, and

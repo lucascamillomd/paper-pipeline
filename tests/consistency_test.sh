@@ -410,6 +410,14 @@ require stage-revision "$REVISE"/SKILL.md 'results/exploratory/.{0,160}promot'
 require scoped-figures references/figures.md 'exploratory' 'publication' \
   'invoke `multipanel-figure`' 'PNG' \
   'Python.*default|default.*Python' 'approved.*backend|backend.*approved'
+require slow-commands SKILL.md 'run every (test|check).{0,60}(normally|usually)' \
+  '(parts|pieces) (that are )?independent|independent parts' 'at the same time|in parallel' \
+  'never.{0,60}(changing|change|reducing|reduce).{0,30}declared setting' \
+  '(never|do not|not).{0,160}write the same (file|output)'
+owned slow-commands-owner "$SKILL_DIR"/SKILL.md 'about a minute.{0,60}reliable'
+require figure-polish "$FIGURE"/SKILL.md 'look better' 'polish.{0,60}(adds|add) no (mark|text)'
+require schematic-polish "$SCHEMATIC"/SKILL.md 'look better' \
+  'polish.{0,60}(adds|add) no (entity|label|mark)' 'options stay rough'
 require publication-figure-contract "$FIGURE"/SKILL.md 'docs/FIGURE_CONTRACT.md' 'core conclusion' \
   'evidence hierarchy' 'panel map' 'image-integrity' 'reviewer risk' 'required export formats' \
   'editable SVG and PDF.*600 dpi TIFF.*PNG' 'journal.*never removes.*editable' \
@@ -547,9 +555,11 @@ require cowrite-capability references/prerequisites.md 'paper-pipeline:cowrite-m
 require council-skill "$COUNCIL"/SKILL.md 'name: council' 'description:' 'explicitly invokes council' \
   'never substitute' 'orchestrator' 'own name for the level.{0,40}ultrathink' 'same blind.{0,40}brief' \
   'omit your verdict' 'read-only' 'anonymized positions' 'after 3 rounds' 'fixed snapshot' 'council review'
+require council-default-panel "$COUNCIL"/SKILL.md \
+  'latest astra, opus,? and neon by default' 'resolve the latest general astra, opus,? and neon'
 require council-fallbacks "$COUNCIL"/SKILL.md \
   '(^|[^[:alnum:]])(sol[^[:alnum:]].{0,25}astra|astra[^[:alnum:]].{0,25}sol)([^[:alnum:]]|$)' \
-  '(^|[^[:alnum:]])(opus[^[:alnum:]].{0,25}fable|fable[^[:alnum:]].{0,25}opus)([^[:alnum:]]|$)' \
+  '(^|[^[:alnum:]])(fable (for|replaces|in place of) opus|opus (falls back )?to fable)([^[:alnum:]]|$)' \
   '(^|[^[:alnum:]])(hydrogen[^[:alnum:]].{0,25}neon|neon[^[:alnum:]].{0,25}hydrogen)([^[:alnum:]]|$)'
 require council-runtime-fallback "$COUNCIL"/SKILL.md \
   '(fails|failed|failure|errors).{0,80}fall back'

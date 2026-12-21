@@ -47,6 +47,10 @@ Write Python that outputs SVG, with text as text, and one function per drawn obj
 that object recurs. If the content does not fit at the style record's object sizes, cut content in
 the brief, never the sizes.
 
+Make the visuals look better than a plain correct drawing: from the Objects step on, refine each
+object's outline, tones, landmarks and spacing to the finish of the examples, within the style
+record. The options stay rough. Polish adds no entity, label or mark that the brief lacks.
+
 A box marks a group or boundary the source defines, never every step. Each line style, tint and mark
 has one meaning, labelled in place where it can be, and a key in the figure names the rest.
 
