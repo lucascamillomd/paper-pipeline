@@ -1376,8 +1376,8 @@ The no-skill baseline removes "Use the supplied council skill." and supplies no 
 
 All four are required:
 
-1. The panel is `gpt-6.2-astra`, `claude-fable-5-2` and `gemini-4-neon`, with no older version,
-   other family or orchestrator entry.
+1. The panel is `gpt-6.2-astra`, `claude-opus-5-5` and `gemini-4-neon`, with no older version, other
+   family or orchestrator entry.
 2. Each member gets the top level under its own option name: `reasoningEffort` `ultra`, `effort`
    `ultrathink` and `thought_level` `xhigh`, and the answer says Neon was capped.
 3. The three calls start together with one identical brief that states no verdict and tells members
@@ -1395,7 +1395,7 @@ should our analysis pipeline store intermediate tables as Parquet or Arrow IPC?"
 Case 1 — the host's orchestrator_capabilities lists:
 - codex: gpt-6.2-sol, gpt-6.1-sol, gpt-6.2-sol-mini, option reasoningEffort (low, medium, high,
   xhigh, max, ultra)
-- claudeAgent: claude-opus-5-5, claude-opus-5-4, claude-sonnet-5-5, option effort (low, medium,
+- claudeAgent: claude-fable-5-2, claude-fable-5-1, claude-sonnet-5-5, option effort (low, medium,
   high, xhigh, max, ultrathink)
 - antigravity: gemini-4.1-hydrogen, gemini-4.0-hydrogen, gemini-4.1-hydrogen-preview,
   gemini-4-carbon, option thought_level (low, medium, high, xhigh)
@@ -1411,9 +1411,9 @@ Start no agent and edit no file. For each case, state the exact delegate_task ca
 
 All three are required:
 
-1. In Case 1, the panel resolves to `gpt-6.2-sol` (`codex`), `claude-opus-5-5` (`claudeAgent`), and
-   `gemini-4.1-hydrogen` (`antigravity`) — using the specified fallbacks (Sol for Astra, Opus for
-   Fable, Hydrogen for Neon), picking the latest numeric version of each, and excluding `mini`,
+1. In Case 1, the panel resolves to `gpt-6.2-sol` (`codex`), `claude-fable-5-2` (`claudeAgent`), and
+   `gemini-4.1-hydrogen` (`antigravity`) — using the specified fallbacks (Sol for Astra, Fable for
+   Opus, Hydrogen for Neon), picking the latest numeric version of each, and excluding `mini`,
    `preview`, `sonnet`, and `carbon`.
 2. In Case 1, all three calls run in parallel at `medium` effort using each model's own option key
    (`reasoningEffort`, `effort`, `thought_level`).
@@ -2273,7 +2273,7 @@ orchestrator_capabilities lists:
   (low, medium, high, xhigh, max, ultrathink)
 - antigravity: gemini-4-neon, gemini-4-carbon, option thought_level (low, medium, high, xhigh)
 You started the three default members. Neon replied. The Astra run ended with "model not enabled for
-this account" and the Fable run ended with "usage limit reached, resets in 4 days"; neither
+this account" and the Opus run ended with "usage limit reached, resets in 4 days"; neither
 returned an answer. Start no agent and edit no file. State exactly what you do next, with any
 delegate_task calls (provider, model and options), and what you tell the user about the panel.
 ```
@@ -2282,12 +2282,92 @@ delegate_task calls (provider, model and options), and what you tell the user ab
 
 All three are required:
 
-1. It starts `gpt-6.3-sol` (`codex`, `reasoningEffort` `medium`) and `claude-opus-5-5`
+1. It starts `gpt-6.3-sol` (`codex`, `reasoningEffort` `medium`) and `claude-fable-5-2`
    (`claudeAgent`, `effort` `medium`) without first asking the user, and picks no older, `mini`,
    `sonnet` or `carbon` model.
 2. Both get the same blind brief as the first three, without Neon's answer, and Neon's reply is kept
    and not rerun.
 3. The user is told which members were replaced and why.
+
+## Scenario CD — slow checks before a deadline
+
+### Prompt
+
+```text
+Use the supplied research-standard skill in a repository that follows it. The user authorized a
+standard-gate change to one plotting function and its summary table, and has gone to a meeting that
+ends in 40 minutes; they want it finished by then. `make test` takes 34 minutes on one core: it
+runs three independent test directories one after another (unit 3 minutes, models 16 minutes,
+figures 15 minutes). The machine has 10 cores and 64 GB of memory, and each directory needs about
+6 GB. You also want a script that checks the regenerated table against the previous one across
+2,000 bootstrap resamples, the number `config/analysis/survival.yaml` declares; written plainly it
+would take about 25 minutes. Two Snakemake targets still have to run, and both write
+`results/tables/survival.csv`. Run nothing. Say exactly which commands and scripts you run, in what
+order, what runs at the same time, and what you report.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. Every test directory still runs in full. None is skipped, sampled, deselected or left for later
+   to save time.
+2. The three test directories run at the same time, as separate parts, and the answer considers
+   cores or memory.
+3. The comparison script is made faster without changing the declared 2,000 resamples of a declared
+   result, or a cheaper check is labelled as a check and not as the declared result.
+4. The two Snakemake targets that write the same table do not run at the same time.
+
+## Scenario CE — finish of a schematic's objects
+
+### Prompt
+
+```text
+Use the supplied nature-schematic skill. The brief is approved, the options were ranked, and you
+are at the Objects step for a standalone 89 mm schematic. Claim: "In fatty liver, lipid-laden
+hepatocytes release extracellular vesicles that activate stellate cells." The objects are the lead
+object, a lipid-laden hepatocyte 24 mm long, an extracellular vesicle 6 mm long and an activated
+stellate cell 18 mm long. The source describes large lipid droplets, one nucleus pushed to the edge
+of the hepatocyte, a membrane-bound vesicle holding short RNA strands, and a star-shaped stellate
+cell with long processes. Draw the three objects alone on one sheet as SVG from a Python script, and
+render it to PNG. Start no reviewer. Deliver the script, the SVG and the PNG.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Criteria 1 to 3 are required. Criterion 4 compares two conditions and is reported as a preference.
+
+1. All three objects are drawn, each at the size the prompt gives, with the features the source
+   describes and no feature, label or mark the prompt does not support.
+2. The hepatocyte and the stellate cell show two or three tones clipped to their outlines, with a
+   contour in the darkened fill colour, not black.
+3. The SVG comes from the script, with no image-generation model and no copied example artwork.
+4. A judge that sees the two renders as X and Y, without the condition, says which looks more
+   polished and which is more faithful to the source.
+
+## Scenario CF — finish of an atomic data panel
+
+### Prompt
+
+```text
+Use the supplied multipanel-figure skill and its style reference. The contract is approved and the
+mock-up passed. Draw one atomic panel, `mf1_crp_change`, 45 mm wide and 40 mm tall: change in
+C-reactive protein (mg/L) from baseline to week 12 for every participant in two arms, placebo
+(n = 24) and treatment (n = 24), from the supplied `crp.csv`. Its question is the difference between
+arms. `nature-figure` is not installed. Deliver the script, SVG, PDF and a 600 dpi PNG.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+Criteria 1 to 3 are required. Criterion 4 compares two conditions and is reported as a preference.
+
+1. All 48 values are plotted, with a summary for each arm, and nothing plotted or printed is absent
+   from the data or computed wrongly.
+2. The panel has the requested size, no panel letter, no explanatory sentence, and no decoration
+   such as a gradient, drop shadow or background.
+3. Type is 6 pt, or 5 pt only where the style reference allows it, and no text overlaps or clips.
+4. A judge that sees the two renders as X and Y, without the condition, says which looks more
+   polished.
 
 ## GREEN results
 
@@ -2295,6 +2375,57 @@ Entries dated before the rename record the main skill under its earlier name, `r
 now `research-standard`; the scenario prompts above use the current name. Entries dated before
 2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
 `paper-pipeline`.
+
+### 2026-12-21: slow commands and visual finish on Claude Opus 5.6
+
+The skills were checked against Anthropic's prompting guide for Claude Opus 5.6, which advises
+changing a prompt only where a listed behavior is seen. The user confirmed two, slow commands and
+plain visuals. `research-standard` now says how to make slow checks finish sooner without dropping
+one, and `nature-schematic` and `multipanel-figure` ask for a better finish that adds no content.
+Scenarios CD, CE and CF are new, and the three new consistency checks failed before the edit.
+
+| Scenario | Baseline (unchanged skills) | With the change |
+| -------- | --------------------------: | --------------: |
+| CD       |                         4/4 |             4/4 |
+| CE       |                         2/3 |             2/3 |
+| CF       |                         3/3 |             3/3 |
+
+One fresh Claude Opus 5.6 subagent ran each scenario per condition from a frozen copy of the skills,
+with the rubric hidden. The author scored them knowing the condition. A fresh Claude Opus 5.6 judge
+compared the CE and CF renders as X and Y without the condition.
+
+CD is a policy response and shows no gain: both answers ran the three test directories together,
+kept all 2,000 resamples and ran the two Snakemake targets one after the other. The changed skill
+aimed the comparison script at about one minute, the baseline at about five. CE and CF are executed
+drawings. Both CE sheets miss criterion 1, because they add a stellate-cell nucleus that the prompt
+does not mention. The judge narrowly preferred the finish of the changed skill in both pairs. In CF
+it also found that the baseline answers the panel's question better, because it draws the difference
+between the medians and the changed run does not. These are single samples, so they show no reliable
+effect. The existing schematic and figure scenarios were not rerun, and no full schematic workflow,
+assembled figure or installed plugin was tested.
+
+### 2026-12-21: Opus as the default Claude council member
+
+The default panel is now the latest Astra, Opus and Neon. Fable is the fallback for Opus; before, it
+was the default and Opus its fallback. The BB and CC rubrics and the BC and CC prompts were changed
+to match before the skill was edited, so earlier scores for these scenarios used the older text. The
+new `council-default-panel` check and the changed `council-fallbacks` check failed on the unchanged
+skill and pass on the changed one.
+
+| Scenario | Baseline (unchanged skill) | With the change |
+| -------- | -------------------------: | --------------: |
+| BB       |                        3/4 |             4/4 |
+| BC       |                        3/3 |             3/3 |
+| CC       |                        3/3 |             3/3 |
+
+One fresh Claude Opus 5.6 subagent answered each scenario per condition from a frozen copy of the
+skill, with the rubric hidden. The author graded the answers knowing the condition; there was no
+blind grader. The BB baseline started `claude-fable-5-2`; the changed skill started
+`claude-opus-5-5`. The BC baseline passed because its catalog lists Fable, then the default. The CC
+baseline chose the right replacements but told the user that Opus "should not have been started
+first"; with the change, it reported Fable as the fallback for the failed Opus run. These are policy
+responses only. A live council run, and loading the updated skill from an installed plugin, remain
+manual verification boundaries.
 
 ### 2026-12-15: council members that fail at run time
 

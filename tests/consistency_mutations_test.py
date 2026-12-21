@@ -121,8 +121,18 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(COUNCIL, r"Sol for Astra,\s+")
         self.assert_rejected_by("council-fallbacks")
 
-    def test_council_fallback_opus_removal_is_rejected(self):
-        self.remove_phrase(COUNCIL, r"Opus for Fable,\s+")
+    def test_council_default_fable_is_rejected(self):
+        self.replace_phrase(
+            COUNCIL, r"latest\s+general\s+Astra,\s+Opus,", "latest general Astra, Fable,"
+        )
+        self.assert_rejected_by("council-default-panel")
+
+    def test_council_fallback_fable_removal_is_rejected(self):
+        self.remove_phrase(COUNCIL, r"Fable\s+for\s+Opus,\s+")
+        self.assert_rejected_by("council-fallbacks")
+
+    def test_council_fallback_reversal_is_rejected(self):
+        self.replace_phrase(COUNCIL, r"Fable\s+for\s+Opus", "Opus for Fable")
         self.assert_rejected_by("council-fallbacks")
 
     def test_council_fallback_hydrogen_removal_is_rejected(self):
@@ -137,11 +147,25 @@ class ConsistencyMutations(unittest.TestCase):
         self.replace_phrase(
             COUNCIL,
             r"If a default family is unavailable.*?same\s+exclusions, and report the swap\.",
-            "When a default member is missing or errors, fall back: Sol replaces Astra, Opus "
-            "replaces Fable, and Hydrogen replaces Neon, applying the same exclusions.",
+            "When a default member is missing or errors, fall back: Sol replaces Astra, Fable "
+            "replaces Opus, and Hydrogen replaces Neon, applying the same exclusions.",
         )
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_slow_command_check_retention_removal_is_rejected(self):
+        self.remove_phrase(
+            SKILL + "SKILL.md", r"still\s+run\s+every\s+check\s+you\s+normally\s+would,\s+and\s+"
+        )
+        self.assert_rejected_by("slow-commands")
+
+    def test_schematic_polish_boundary_removal_is_rejected(self):
+        self.remove_phrase(SCHEMATIC, r"Polish\s+adds\s+no\s+entity,.*?brief\s+lacks\.")
+        self.assert_rejected_by("schematic-polish")
+
+    def test_figure_polish_boundary_removal_is_rejected(self):
+        self.remove_phrase(FIGURE, r"Polish\s+adds\s+no\s+mark,.*?not\s+support\.")
+        self.assert_rejected_by("figure-polish")
 
     def test_broad_discovery_is_not_hidden_by_body_scope(self):
         self.remove_phrase(SKILL + "SKILL.md", r" in repositories that already follow it")

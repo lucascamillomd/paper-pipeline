@@ -1,17 +1,17 @@
 ---
 name: council
 description:
-  Convene a three-model panel (latest Astra, Fable, and Neon by default) for independent review,
+  Convene a three-model panel (latest Astra, Opus, and Neon by default) for independent review,
   ideas, or consensus debate on any task. Use only when the user explicitly invokes council, such as
   "use council", "use council high", or "use council consensus".
 ---
 
 # Council
 
-**Panel.** Use models the user names. Otherwise resolve the latest general Astra, Fable, and Neon
+**Panel.** Use models the user names. Otherwise resolve the latest general Astra, Opus, and Neon
 from the host's model catalog (`orchestrator_capabilities` in T3 Code) by numeric version, excluding
 mini, lite, preview, or orchestrator variants. If a default family is unavailable or its run fails,
-fall back to the latest general Sol for Astra, Opus for Fable, and Hydrogen for Neon under the same
+fall back to the latest general Sol for Astra, Fable for Opus, and Hydrogen for Neon under the same
 exclusions, and report the swap. Pin resolved IDs across rounds. Run all three in parallel via
 `delegate_task` in T3 Code, or the host subagent tool elsewhere, even if you run one of them. Never
 substitute any other unavailable member; report the gap and confirm before changing the panel.
