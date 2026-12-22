@@ -7,15 +7,14 @@ FAILS=0
 pass() { printf 'ok: %s\n' "$1"; }
 fail() { printf 'FAIL: %s\n' "$1"; FAILS=$((FAILS + 1)); }
 # The plugin keeps the skill in its own directory; checks name its files as the skill does.
-SKILL_DIR=skills/research-standard
+SKILL_DIR=skills/reproducible-analysis
 SCHEMATIC=skills/nature-schematic
 COWRITE=skills/cowrite-manuscript
 REVISE=skills/revise-manuscript
 COUNCIL=skills/council
 FIGURE=skills/multipanel-figure
 SETUP=skills/research-setup
-EXPLORE=skills/research-explore
-PROMOTE=skills/research-promote
+SCRATCH=skills/scratch-analysis
 VIVA=skills/viva-me
 src() {
   case "$1" in
@@ -48,7 +47,7 @@ owned() {
     "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
     "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
     "$FIGURE"/SKILL.md "$FIGURE"/references/*.md \
-    "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md "$VIVA"/SKILL.md; do
+    "$SETUP"/SKILL.md "$SCRATCH"/SKILL.md "$VIVA"/SKILL.md; do
     [[ -f "$file" ]] || continue
     [[ "$file" == "$(src "$owner")" ]] && continue
     if grep -Eqi -- "$pattern" <<< "$(flat "$file")"; then duplicates=1; fi
@@ -58,7 +57,7 @@ owned() {
 cd "$ROOT" || exit 1
 
 # Structural checks pin identities and valid resources, never prose headings or line counts.
-require skill-identity SKILL.md 'name: research-standard' 'description:'
+require skill-identity SKILL.md 'name: reproducible-analysis' 'description:'
 require profile-identity agents/research-code-simplifier.md 'name: research-code-simplifier' 'description:'
 links_ok=1
 while IFS= read -r path; do
@@ -69,7 +68,7 @@ for file in AGENTS.md README.md "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/*.
   "$SCHEMATIC"/SKILL.md "$SCHEMATIC"/references/*.md "$COWRITE"/SKILL.md \
   "$COWRITE"/references/*.md "$REVISE"/SKILL.md "$COUNCIL"/SKILL.md \
   "$FIGURE"/SKILL.md "$FIGURE"/references/*.md agents/*.md \
-  "$SETUP"/SKILL.md "$EXPLORE"/SKILL.md "$PROMOTE"/SKILL.md "$VIVA"/SKILL.md; do
+  "$SETUP"/SKILL.md "$SCRATCH"/SKILL.md "$VIVA"/SKILL.md; do
   [[ -f "$file" ]] || continue
   dir="$(dirname "$file")"
   while IFS= read -r target; do
@@ -96,18 +95,45 @@ if grep -ERqi 'post-vendor|standard_version|adapters/|profile-installer|agents/c
   AGENTS.md README.md Makefile skills agents; then
   fail retired-production-integration
 else pass retired-production-integration; fi
+if grep -ERqi 'research-(standard|explore|promote)([^a-z]|$)' AGENTS.md README.md Makefile skills agents \
+  .claude-plugin; then
+  fail retired-skill-names
+else pass retired-skill-names; fi
 
 # Discovery and routing; the references own detailed procedures.
-description="$(awk '
-  /^description:/ { capture = 1; sub(/^description:[[:space:]]*/, ""); print; next }
-  capture && (/^---$/ || /^[a-zA-Z_]+:/) { exit }
-  capture { print }
-' "$SKILL_DIR"/SKILL.md | tr '\n' ' ' | tr -s '[:space:]' ' ')"
-if grep -Eqi 'bootstrap' <<< "$description" &&
-  grep -Eqi 'adopt' <<< "$description" &&
-  grep -Eqi 'repositories that (already )?follow' <<< "$description"; then
-  pass selective-discovery
-else fail selective-discovery; fi
+describes() {
+  local id="$1" dir="$2" text pattern matched=1
+  shift 2
+  text="$(awk '
+    /^description:/ { capture = 1; sub(/^description:[[:space:]]*/, ""); print; next }
+    capture && (/^---$/ || /^[a-zA-Z_]+:/) { exit }
+    capture { print }
+  ' "$dir"/SKILL.md | tr '\n' ' ' | tr -s '[:space:]' ' ')"
+  for pattern in "$@"; do
+    if ! grep -Eqi -- "$pattern" <<< "$text"; then
+      printf '  missing from the description of %s: %s\n' "$dir" "$pattern"
+      matched=0
+    fi
+  done
+  if ((matched)); then pass "$id"; else fail "$id"; fi
+}
+# One question divides the two analysis skills: does anything reported or declared rely on the work?
+# A reported analysis stays strict when it is exploratory, in the descriptions and in both pages.
+describes strict-discovery "$SKILL_DIR" 'follows the paper-pipeline standard' \
+  '(that|which) (a|any) (paper|manuscript)[^.]{0,40}declared (pipeline )?outputs? rel(y|ies) on' \
+  'includ(es|ing)[^.]{0,20}(exploratory|post hoc)[^.]{0,40}reported' \
+  '(and|or|for|,) (using|promoting) a scratch result[^.]{0,20}choice[^.]{0,40}(paper|reported|declared)' \
+  'maintain[^.]{0,60}(code|dependencies|tests)[^.]{0,30}[ ,]CI[ ,.]' 'clean[^.]{0,30}release' 'assess[^.]{0,60}reproducib' 'adopt' \
+  'not for[^.]{0,60}`scratch-analysis`'
+describes scratch-discovery "$SCRATCH" 'follows the paper-pipeline standard' \
+  'no (paper|manuscript)[^.]{0,40}declared (pipeline )?outputs? rel(y|ies) on' \
+  'includ(es|ing)[^.]{0,30}only[^.]{0,30}(talk|poster)' \
+  'not for[^.]{0,40}(reported[^.]{0,40}(exploratory|post hoc)|(exploratory|post hoc)[^.]{0,40}reported)' \
+  'not for[^.]{0,160}scratch result[^.]{0,20}choice[^.]{0,40}(paper|reported|declared)[^.]{0,80}`reproducible-analysis`'
+for file in SKILL.md "$SCRATCH"/SKILL.md; do
+  require "reported-is-strict: $file" "$file" \
+    '((exploratory|post hoc)[^.]{0,40}reported|reported[^.]{0,20}(exploratory|post hoc)[^.]{0,20}) (is|are) strict'
+done
 require scope-boundary SKILL.md 'ordinary task.*ungoverned.*does not.*adoption' \
   'user instructions|explicit user' 'precedence|take precedence'
 require proactive-questions SKILL.md '(ask|question).*understand' '(assum|overlook|blind spot)' \
@@ -160,7 +186,7 @@ require destruction-boundary references/governance.md 'explicit authorization' \
 require coherent-review references/governance.md 'research-code-simplifier' \
   'coherent (unit|batch|change)' 'profile.*(owns|limits|supported)' 're-?run.*covering (tests|checks)' \
   'self-(pass|review).*(never|not|cannot).*substitut' \
-  'adds or rewrites about 50 lines of logic or more' 'promotes exploratory code' \
+  'adds or rewrites about 50 lines of logic or more' 'promotes scratch code' \
   'need none.{0,60}small fixes' 'tests alone' 'related plan tasks count as one change'
 forbid no-per-task-ceremony references/governance.md 'after (each|every) (completed )?plan task.*before.*next'
 require scoped-waiver references/governance.md 'scientific critique' 'simplifier' \
@@ -169,7 +195,7 @@ require scoped-waiver references/governance.md 'scientific critique' 'simplifier
   'explicit' 'scope' 'completion report' \
   'docs/LAB_NOTEBOOK\.md' 'smoke test' '(never|not).*validation'
 require bounded-cleanup references/governance.md '(pre-existing|unrelated) (bug|defect)' 'follow-up' \
-  'scratch' 'commit' 'tests.*(only|where|risk|behavior|contract)'
+  'temporary checks' 'commit' 'tests.*(only|where|risk|behavior|contract)'
 owned notebook-field-owner references/governance.md 'decision, rationale,.*authorization.*superseded'
 
 # Host contracts: first-use provenance, conditional capabilities, and actual endpoint evidence.
@@ -196,9 +222,9 @@ require legacy-detection references/prerequisites.md 'detect.*earlier integratio
   'resolves to.*customized' 'leave.*unchanged' 'legacy policy' 'alias' 'generic simplifier' \
   'Claude Code.{0,120}repository copy.{0,80}generic simplifier'
 require plugin-resolution references/prerequisites.md 'plugin' 'marketplace' \
-  'paper-pipeline:research-standard' 'lucascamillomd/paper-pipeline'
+  'paper-pipeline:reproducible-analysis' 'lucascamillomd/paper-pipeline'
 require real-host-proof references/prerequisites.md 'real smoke test' \
-  '`research-standard` from the expected provenance' 'research-code-simplifier.*profile path' \
+  '`reproducible-analysis` from the expected provenance' 'research-code-simplifier.*profile path' \
   'launch.*profile.*delegated.*resolved and invoked' \
   'unavailable.*manual.*boundar.*not.*simulat' 'unavailable.*recovery'
 require readonly-target-policy AGENTS.md '(never|not).*copies.*AGENTS\.md.*README\.md.*SKILL\.md' \
@@ -213,7 +239,7 @@ require readme-integration README.md 'paper-pipeline' 'references/prerequisites\
 forbid host-neutral-profile agents/research-code-simplifier.md \
   'model:|\.claude/agents|Claude Code|Anthropic|Codex|OpenAI'
 require simplifier-supported-use agents/research-code-simplifier.md \
-  'explicitly delegates' '`research-standard` skill' 'supported' 'callers.*wrappers' 'private' 'unsupported' \
+  'explicitly delegates' '`reproducible-analysis` skill' 'supported' 'callers.*wrappers' 'private' 'unsupported' \
   'public' 'scientific' 'behavior difference' '(unknown|uncertain).*leave|leave.*(unknown|uncertain)' \
   'tests.*behavioral contract before editing' 'without weakening' 'rerun covering tests' 'no justified edit succeeds'
 forbid simplifier-single-pass agents/research-code-simplifier.md '/simplify|built-in simplification'
@@ -308,7 +334,8 @@ require correction-free-validation references/data.md 'validate every dataset be
   'validation makes no implicit correction' 'downstream stages.*new outputs'
 require shared-data-dictionary references/data.md 'every analysis-ready dataset.*machine-readable' \
   'scientific meaning.*type.*unit.*missing-value.*provenance.*derivation' 'validation read the same.*definitions'
-require confirmatory-plan references/analysis.md 'before implementing a confirmatory analysis' \
+require analysis-plan references/analysis.md \
+  'before implementing a confirmatory analysis,? or an? (exploratory (one|analysis) at the full gate|full-gate exploratory (one|analysis))' \
   'docs/ANALYSIS_PLAN.md' 'estimand and unit' 'inclusion and exclusion' 'missing-data policy' \
   'multiplicity' 'sensitivity and subgroup' 'post hoc.*before presenting'
 require inference-reporting references/analysis.md 'effect estimate and unit.*uncertainty.*sample size' \
@@ -335,54 +362,64 @@ require critique-gates SKILL.md 'commit the specification, obtain the critique t
 require critique-record references/governance.md \
   'whether results had been inspected and why the choice changes no full-gate item'
 
-# Stage: exploring work is light, strict work keeps its gates, and promotion is explicit.
-require stage SKILL.md 'intended use determines the stage' \
-  'resolve and invoke `research-explore`' 'items 1, 2, 4, 5 and 6 bind exploring work' \
+# Stage: scratch work is light, strict work keeps its gates, and promotion is explicit.
+NOT_RELIED_ON='scratch[* a-z]{0,10} is [^.]{0,40}that no [^.]{0,40}declared output[^.]{0,50}rel(y|ies) on'
+# A talk or poster shows scratch work without making it strict; a paper relies on it.
+SHOWN='(talk|poster)[^.]{0,60}(not make it strict|(is|are|stays?)( still)? scratch)'
+require stage SKILL.md 'intended use determines the stage' "$NOT_RELIED_ON" "$SHOWN" \
+  'resolve and invoke `scratch-analysis`' 'items 1, 2, 4, 5 and 6 bind scratch work' \
   'takes the applicable strict gate' \
-  'calling work exploring never moves it out of a gate' 'work as strict' \
+  'calling work scratch or exploratory never moves it out of a gate' 'work as strict' \
   'choice made after inspecting results' 'settings selected from a sweep' 'reviewer replies' \
   'only the user authorizes promotion' 'references/promotion\.md' \
-  'complete promotion before relying on them as findings'
+  'complete promotion of scratch results before relying on them as findings' \
+  '(keep|retain)[^.]{0,40}post hoc status[^.]{0,20}(reported[^.]{0,15}promoted|promoted[^.]{0,15}reported)'
 owned stage-owner SKILL.md 'intended use determines the stage'
 require promotion references/promotion.md 'promote nothing from memory' \
   'never copy a file out of .results/exploratory/' 'clean checkout in the locked environment' \
   'compare the regenerated values' 'post hoc' 'never makes an analysis prespecified' \
   'independent critique' 'simplifier review that .references/governance\.md. requires' \
-  'preserve the exploratory artifacts'
+  'preserve the scratch artifacts' 'turns scratch work into strict work' \
+  'resume[^.]{0,40}(figure|manuscript|reply)'
+require promotion-ungoverned references/promotion.md 'does not follow the standard' \
+  'no strict work to promote into' 'stop[^.]{0,40}offer an adoption assessment'
 owned promotion-owner references/promotion.md 'never copy a file out of'
-require stage-code-location SKILL.md 'never import or read anything under an exploratory path'
-# The exploring skill owns how exploring work is done and restates the floor items that bind it.
-require explore-skill "$EXPLORE"/SKILL.md 'name: research-explore' 'description:' \
-  'results/exploratory/<name>/' 'no specification, plan, independent critique, simplifier review' \
+require stage-code-location SKILL.md 'never import or read anything under an exploratory path' 'holds scratch work only'
+# The scratch skill owns how scratch work is done and restates the floor items that bind it.
+require scratch-skill "$SCRATCH"/SKILL.md 'name: scratch-analysis' 'description:' "$NOT_RELIED_ON" "$SHOWN" \
+  '(write|save|keep)[^.]{0,30}results/exploratory/<name>/' \
+  'no specification, plan, independent critique, simplifier review' \
   'no design or planning skill' 'save the command or runnable script' \
   'explicit arguments recorded with the run' 'entry may cover a coherent sweep' \
-  'src/<package_name>/exploratory/' 'calling work exploring does not make it so' \
-  'all exploring work needs' 'loaded only at the hand-over' 'label them exploratory'
-owned explore-owner "$EXPLORE"/SKILL.md 'save the command or runnable script'
+  'src/<package_name>/exploratory/' 'calling work scratch or exploratory does not make it so' \
+  'all scratch work needs' 'loaded only at the hand-over' 'label them exploratory' \
+  'unavailable,? treat[^.]{0,20}strict'
+owned scratch-owner "$SCRATCH"/SKILL.md 'save the command or runnable script'
 # Naming a scripts/ folder makes agents create one; only finalization still looks for old files there.
 for file in "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/{analysis,configuration,data,figures,promotion}.md \
-  "$EXPLORE"/SKILL.md "$SETUP"/SKILL.md "$PROMOTE"/SKILL.md; do
+  "$SCRATCH"/SKILL.md "$SETUP"/SKILL.md; do
   forbid "no-scripts-folder: $file" "$file" '(^|[^a-z/_])scripts/'
 done
 require scripts-placement references/bootstrap.md \
   'standalone Python tools.{0,80}live there too' 'do not create a top-level .scripts/. folder'
 require scripts-finalization references/governance.md 'scripts/exploratory/. where'
-require explore-limits "$EXPLORE"/SKILL.md 'restate.{0,60}safety floor.{0,30}governs if they differ' \
+require scratch-limits "$SCRATCH"/SKILL.md 'restate.{0,60}safety floor.{0,30}governs if they differ' \
   'take precedence' 'never modify anything under .data/raw/' \
-  'never skip, disable or loosen a check' 'label every exploratory artifact and observation' \
+  'never skip, disable or loosen a check' 'label every artifact and observation exploratory' \
   'never state one as a finding' 'missingness before excluding or imputing' \
   'seed whenever randomness is used'
-require explore-plots "$EXPLORE"/SKILL.md 'requested artifact' 'only the requested formats' \
+require scratch-plots "$SCRATCH"/SKILL.md 'requested artifact' 'only the requested formats' \
   'data behind every quantitative mark.{0,80}tidy CSV or TSV' 'starts with .fig_.' \
   'visually inspect the actual rendering' 'QA boundary' 'invent a conclusion'
-require explore-handover "$EXPLORE"/SKILL.md \
-  'invoke `paper-pipeline:research-standard` before' 'strict work consumes' \
-  'choice made after inspecting results' 'exploring part still follows this page'
-require explore-ungoverned "$EXPLORE"/SKILL.md 'does not follow the standard' 'own conventions' \
+require scratch-handover "$SCRATCH"/SKILL.md \
+  'invoke `paper-pipeline:reproducible-analysis` before[^.]*analysis that will be reported' \
+  'strict work consumes' \
+  'choice made after inspecting results' 'scratch part still follows this page'
+require scratch-ungoverned "$SCRATCH"/SKILL.md 'does not follow the standard' 'own conventions' \
   'create no standard folders' 'no adoption' 'only if the user asked'
-require explore-capability references/prerequisites.md 'paper-pipeline:research-explore'
+require scratch-capability references/prerequisites.md 'paper-pipeline:scratch-analysis'
 # Light set-up: an exploratory project that declares no output scaffolds without the full gate.
-require light-setup references/bootstrap.md 'exploratory and declares no output.{0,40}not a full gate' \
+require light-setup references/bootstrap.md 'scratch work and declares no output.{0,40}not a full gate' \
   'data-use limits' 'remote or to public CI' 'request and these answers authorize the scaffold' \
   'README and the first .docs/LAB_NOTEBOOK\.md. entry' 'no specification, implementation plan' \
   'profile and smoke test wait' \
@@ -396,43 +433,49 @@ require finalization references/governance.md 'only the user starts it' \
   'no in-tree archive' 'commit that last holds' 'clean checkout'
 owned finalization-owner references/governance.md 'no in-tree archive'
 require promotion-code references/promotion.md 'outside .exploratory/.' 'disposition at finalization'
-require deferred-pipeline references/bootstrap.md 'declares no output' 'defer the pipeline' \
+require deferred-pipeline references/bootstrap.md 'scratch work and declares no output.{0,20}defer the pipeline' \
   'config/analysis/' 'manifest rule' 'lint, pre-commit and CI are created at set-up' \
   'add the deferred parts before the first strict work that declares an output.{0,40}first promotion' \
   'lock again and run CI' \
   'pipeline is not built yet'
 owned deferred-pipeline-owner references/bootstrap.md 'first strict work that declares an output'
 require promotion-deferred references/promotion.md 'where set-up deferred the pipeline'
-# Entry skills: each names a moment, invokes research-standard first and owns no rule.
-for entry in "$SETUP" "$PROMOTE"; do
-  name="${entry#skills/}"
-  require "entry-$name" "$entry"/SKILL.md "name: $name" 'description:' \
-    'entry point' 'owns every rule' \
-    'resolve and invoke `paper-pipeline:research-standard`' \
-    'does not resolve.{0,40}stop'
-  forbid "entry-$name-no-rules" "$entry"/SKILL.md \
-    '\.\./|data/raw|results/exploratory|lab_notebook|full gate|standard gate|light path|clean checkout|specification|simplifier'
-done
+# The entry skill names a moment, invokes reproducible-analysis first and owns no rule.
+require entry-setup "$SETUP"/SKILL.md 'name: research-setup' 'description:' \
+  'entry point' 'owns every rule' \
+  'resolve and invoke `paper-pipeline:reproducible-analysis`' \
+  'does not resolve.{0,40}stop'
+forbid entry-setup-no-rules "$SETUP"/SKILL.md \
+  '\.\./|data/raw|results/exploratory|lab_notebook|full gate|standard gate|light path|clean checkout|specification|simplifier'
 require entry-setup-owner "$SETUP"/SKILL.md 'references/bootstrap\.md' 'design and interview' \
   'does not apply to an existing repository'
-require entry-promote-owner "$PROMOTE"/SKILL.md 'references/promotion\.md' \
-  'no strict work to promote into' 'adoption assessment'
-forbid entry-routing-one-way SKILL.md 'research-(setup|promote)'
-require entry-readme README.md 'skills/research-setup/SKILL\.md' \
-  'skills/research-explore/SKILL\.md' 'skills/research-promote/SKILL\.md'
-require entry-source-ownership AGENTS.md 'research-explore.{0,40}owns exploring work' \
-  'research-setup.{0,60}research-promote.{0,160}own no rule'
-require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
+forbid entry-routing-one-way SKILL.md 'research-setup'
+require entry-readme README.md 'skills/reproducible-analysis/SKILL\.md' 'skills/scratch-analysis/SKILL\.md' \
+  'skills/research-setup/SKILL\.md' 'no:[*]* use `scratch-analysis`' 'promotes? a scratch result' \
+  '(talk|poster)[^.]{0,40}(counts? as|is|are) scratch' \
+  'yes:[*]* use `reproducible-analysis`,? even for[^.]{0,40}(exploratory|post hoc)' \
+  'will (a|any) (paper|manuscript)[^.?]{0,40}declared (pipeline )?outputs? rely on [^.?]+[?]'
+require entry-source-ownership AGENTS.md 'scratch-analysis.{0,40}owns scratch work' \
+  'research-setup.{0,120}owns no rule'
+require stage-pointers references/governance.md 'scratch work.{0,60}needs no simplifier review' \
   'retained scientific experiments follow'
-require stage-critique references/analysis.md 'needs none.{0,80}exploring work under SKILL\.md'
-require stage-manifest references/configuration.md 'exploring work writes no manifest'
-require stage-figure-path references/figures.md 'invoke `research-explore`'
+require stage-critique references/analysis.md 'needs none.{0,80}scratch work under SKILL\.md'
+require stage-manifest references/configuration.md 'scratch work writes no manifest'
+require stage-figure-path references/figures.md 'invoke `scratch-analysis`'
 require stage-scaffold references/bootstrap.md 'exploratory/'
-require stage-manuscript "$COWRITE"/SKILL.md 'results/exploratory/.{0,160}promot'
-require stage-revision "$REVISE"/SKILL.md 'results/exploratory/.{0,160}promot'
+require standard-name SKILL.md 'holds the paper-pipeline standard'
+for file in "$SCRATCH" "$COWRITE" "$REVISE" "$FIGURE" "$SCHEMATIC" "$VIVA"; do
+  require "standard-name: $file" "$file"/SKILL.md 'follows the paper-pipeline standard' '`(paper-pipeline:)?reproducible-analysis`'
+done
+# Stage alone says when a request already authorizes promotion, so the manuscript skill points there.
+require stage-manuscript "$COWRITE"/SKILL.md 'results/exploratory/[^.]{0,20} (is|must be) promoted[^.]{0,40}before the manuscript' \
+  'stage section[^.]{0,60}authoriz'
+require stage-revision "$REVISE"/SKILL.md 'results/exploratory/[^.]{0,20} (is|must be) promoted[^.]{0,40}before a reply'
+require stage-publication-figure "$FIGURE"/SKILL.md \
+  'results/exploratory/[^.]{0,40} (is|must be) promoted[^.]{0,60}before'
 
-# Exploratory work keeps traceability and observed QA; publication keeps editable delivery.
-require scoped-figures references/figures.md 'exploratory' 'publication' \
+# Scratch work keeps traceability and observed QA; publication keeps editable delivery.
+require scoped-figures references/figures.md 'scratch delivery' 'publication delivery' \
   'invoke `multipanel-figure`' 'PNG' \
   'Python.*default|default.*Python' 'approved.*backend|backend.*approved'
 require slow-commands SKILL.md 'run every (test|check).{0,60}(normally|usually)' \
@@ -454,7 +497,7 @@ require figure-naming-and-assembly "$FIGURE"/SKILL.md 'main_figure_<n>' 'extende
   'supplementary_figure_<n>' 'mf1_\{short_descriptive_name\}' 'edf1_\{short_descriptive_name\}' \
   'sf1_\{short_descriptive_name\}' '<figure_id>/<format>/' 'same atomic stem' 'after all atomic panel' \
   'never redraws' 'figure identifier as stem' 'panel letters are applied only at assembly'
-# The repository reference keeps the paths, the exploratory name and the code location.
+# The repository reference keeps the paths, the name of a figure without a slot and the code location.
 require figure-repository-paths references/figures.md 'fig_<short_descriptive_name>' 'slot.*rename' \
   'results/figures/<figure_id>/<format>/' 'results/figure_data/<figure_id>/' 'docs/FIGURE_CONTRACT.md' \
   'thin orchestration' 'src/<package_name>/figures/<figure_id>/'
@@ -498,7 +541,7 @@ owned figure-representations-owner "$FIGURE"/SKILL.md \
 
 # The figure skill: identity, what it owns, the style reference and the layout check.
 require figure-skill "$FIGURE"/SKILL.md 'name: multipanel-figure' 'description:' \
-  'not for a quick exploratory plot' 'references/figures\.md.{0,10} owns paths' \
+  'not for a quick scratch plot.{0,10}`scratch-analysis`' 'references/figures\.md.{0,10} owns paths' \
   'read \[references/style\.md\]\(references/style\.md\) in full' \
   'size table' 'encoding table' 'final-size mock-up' 'scripts/layout_check\.py' \
   'before polishing any panel' 'unproofed' \
@@ -651,12 +694,11 @@ require viva-numbers "$VIVA"/SKILL.md \
   'headline number.{0,120}from memory.{0,40}exact.{0,80}interval.{0,40}number analysed' \
   'secondary or supplementary number.{0,80}direction.{0,40}rough size.{0,40}file that holds it'
 owned viva-numbers-owner "$VIVA"/SKILL.md 'headline number.{0,120}from memory.{0,40}exact'
-require viva-problems "$VIVA"/SKILL.md 'fault in the repository' 'never mark the user down' \
+require viva-problems "$VIVA"/SKILL.md 'fault in the repository' 'hides[^.]{0,40}post hoc' 'never mark the user down' \
   'trick question' '(either|any) of two conflicting sources.{0,30}not wrong' \
   'void a claim in scope.{0,40}as soon as you find it' \
   '(hold back|withhold).{0,30}value.{0,30}under test' \
-  'fix is never part of the viva' 'invoke `paper-pipeline:research-standard`' \
-  '`paper-pipeline:research-promote`'
+  'fix is never part of the viva' 'invoke `paper-pipeline:reproducible-analysis`.{0,120}scratch result'
 require viva-state "$VIVA"/SKILL.md 'save state.{0,120}block in your reply' 'the commit' \
   'read again what changed' 'test again every topic the changes touch'
 # Catches an instruction at the start of a sentence, list item or clause only; viva-limits and

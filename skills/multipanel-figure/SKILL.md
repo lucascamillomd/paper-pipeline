@@ -4,7 +4,8 @@ description:
   Use when making, revising or reviewing a numbered figure for a paper, preprint or grant, such as
   "make figure 2" or an Extended Data figure, usually with several panels. Covers the figure
   contract, panel sizing and layout, visual style, figure data, assembly, exports and final-size
-  checks. Not for a quick exploratory plot, or for a schematic alone (use `nature-schematic`).
+  checks. Not for a quick scratch plot (use `scratch-analysis`), or for a schematic alone (use
+  `nature-schematic`).
 ---
 
 # Multi-panel figures
@@ -13,16 +14,19 @@ Plan, draw, assemble and check a publication figure. This skill owns the figure 
 naming, figure data, assembly, publication exports and rendered-output QA.
 [references/style.md](references/style.md) owns visual style.
 
-In a repository that follows `research-standard`, its `references/figures.md` owns paths, code
-location and records, and its gates govern scientific choices. Elsewhere follow the project's
-layout. Where it has none, write exports to `figures/<figure_id>/<format>/`, figure data to
-`figure_data/<figure_id>/` and the contract to `docs/FIGURE_CONTRACT.md`.
+In a repository that follows the paper-pipeline standard, `reproducible-analysis` governs scientific
+choices through its gates, and its `references/figures.md` owns paths, code location and records. A
+result under `results/exploratory/` is promoted through that skill before a numbered figure uses it.
+Elsewhere follow the project's layout. Where it has none, write exports to
+`figures/<figure_id>/<format>/`, figure data to `figure_data/<figure_id>/` and the contract to
+`docs/FIGURE_CONTRACT.md`.
 
 ## Before plotting
 
 Resolve `nature-figure` and `nature-schematic` by exact name when their step comes. If one is
 missing, say so and continue with every other step, the exemplars and the style reference included.
-In a repository that follows `research-standard`, follow its `references/prerequisites.md` instead.
+In a repository that follows the standard, follow the `references/prerequisites.md` of
+`reproducible-analysis` instead.
 
 Invoke `nature-figure` for figure strategy, backend and technical checks. After invoking
 `nature-figure`, view all [bundled exemplars](assets/figure-exemplars/) and infer their visual style

@@ -3,20 +3,20 @@
 
 PYTHON ?= python3
 PRETTIER = npx --yes prettier@3.9.6
-SKILL_DIR = skills/research-standard
+SKILL_DIR = skills/reproducible-analysis
 SCHEMATIC_DIR = skills/nature-schematic
 COWRITE_DIR = skills/cowrite-manuscript
 REVISE_DIR = skills/revise-manuscript
 COUNCIL_DIR = skills/council
 FIGURE_DIR = skills/multipanel-figure
 VIVA_DIR = skills/viva-me
-ENTRY_SKILLS = skills/research-setup/SKILL.md skills/research-explore/SKILL.md \
-	skills/research-promote/SKILL.md
+SETUP_DIR = skills/research-setup
+SCRATCH_DIR = skills/scratch-analysis
 MARKDOWN = AGENTS.md README.md $(SKILL_DIR)/SKILL.md $(SKILL_DIR)/references/*.md \
 	$(SCHEMATIC_DIR)/SKILL.md $(SCHEMATIC_DIR)/references/*.md $(COWRITE_DIR)/SKILL.md \
 	$(COWRITE_DIR)/references/*.md $(REVISE_DIR)/SKILL.md $(COUNCIL_DIR)/SKILL.md \
-	$(FIGURE_DIR)/SKILL.md $(FIGURE_DIR)/references/*.md $(VIVA_DIR)/SKILL.md $(ENTRY_SKILLS) \
-	agents/*.md \
+	$(FIGURE_DIR)/SKILL.md $(FIGURE_DIR)/references/*.md $(VIVA_DIR)/SKILL.md \
+	$(SETUP_DIR)/SKILL.md $(SCRATCH_DIR)/SKILL.md agents/*.md \
 	tests/*.md
 
 help: ## Show this help

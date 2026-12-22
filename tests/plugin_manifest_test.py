@@ -13,7 +13,7 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
 NAME = "paper-pipeline"
-SKILL = "research-standard"
+SKILL = "reproducible-analysis"
 
 
 def load(relative_path):
@@ -48,12 +48,17 @@ class PluginManifests(unittest.TestCase):
         self.assertFalse((SOURCE / "SKILL.md").exists())
         self.assertFalse((SOURCE / "references").exists())
 
-    def test_entry_skills_ship_in_the_same_plugin(self):
-        for name in ("research-setup", "research-explore", "research-promote"):
+    def test_setup_and_scratch_skills_ship_in_the_same_plugin(self):
+        for name in ("research-setup", "scratch-analysis"):
             skill = (SOURCE / "skills" / name / "SKILL.md").read_text()
             self.assertTrue(skill.startswith(f"---\nname: {name}\n"))
-            # An entry skill bundles nothing: research-standard owns the references.
+            # These bundle nothing: reproducible-analysis owns the references.
             self.assertEqual([path.name for path in (SOURCE / "skills" / name).iterdir()], ["SKILL.md"])
+
+    def test_retired_skills_do_not_ship(self):
+        # A folder left behind would still load as a second skill for the same work.
+        for name in ("research-standard", "research-explore", "research-promote"):
+            self.assertFalse((SOURCE / "skills" / name).exists(), name)
 
     def test_schematic_skill_ships_in_the_same_plugin(self):
         directory = SOURCE / "skills" / "nature-schematic"

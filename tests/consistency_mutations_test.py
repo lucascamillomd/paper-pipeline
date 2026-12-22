@@ -17,7 +17,7 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
 CHECKER = SOURCE / "tests" / "consistency_test.sh"
-SKILL = "skills/research-standard/"
+SKILL = "skills/reproducible-analysis/"
 SCHEMATIC = "skills/nature-schematic/SKILL.md"
 COWRITE = "skills/cowrite-manuscript/SKILL.md"
 WRITING = "skills/cowrite-manuscript/references/writing.md"
@@ -26,8 +26,7 @@ COUNCIL = "skills/council/SKILL.md"
 FIGURE = "skills/multipanel-figure/SKILL.md"
 FIGURE_STYLE = "skills/multipanel-figure/references/style.md"
 SETUP = "skills/research-setup/SKILL.md"
-EXPLORE = "skills/research-explore/SKILL.md"
-PROMOTE = "skills/research-promote/SKILL.md"
+SCRATCH = "skills/scratch-analysis/SKILL.md"
 VIVA = "skills/viva-me/SKILL.md"
 
 
@@ -86,7 +85,8 @@ class ConsistencyMutations(unittest.TestCase):
         # The schematic reviewer briefs are addressed by section name, so their headings stay.
         skills = [SKILL, SKILL + "references", "skills/nature-schematic", "skills/revise-manuscript"]
         skills += ["skills/cowrite-manuscript", "skills/cowrite-manuscript/references", "skills/council"]
-        skills += ["skills/viva-me"]
+        skills += ["skills/viva-me", "skills/scratch-analysis", "skills/research-setup"]
+        skills += ["skills/multipanel-figure"]
         for directory in (*skills, "agents", "tests"):
             paths.extend((self.snapshot / directory).glob("*.md"))
         for path in paths:
@@ -168,8 +168,11 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("figure-polish")
 
     def test_broad_discovery_is_not_hidden_by_body_scope(self):
-        self.remove_phrase(SKILL + "SKILL.md", r" in repositories that already follow it")
-        self.assert_rejected_by("selective-discovery")
+        limit = r"\s+in\s+a\s+repository\s+that\s+follows\s+the\s+paper-pipeline\s+standard"
+        self.remove_phrase(SKILL + "SKILL.md", limit)
+        self.assert_rejected_by("strict-discovery")
+        self.remove_phrase(SCRATCH, limit)
+        self.assert_rejected_by("scratch-discovery")
 
     def test_readme_broken_relative_link_is_rejected(self):
         self.replace_phrase(
@@ -240,25 +243,150 @@ class ConsistencyMutations(unittest.TestCase):
         )
         self.assert_rejected_by("scoped-figures")
 
-    def test_exploratory_figure_data_removal(self):
+    def test_scratch_figure_data_removal(self):
         self.remove_phrase(
-            EXPLORE, r"and\s+the\s+data\s+behind\s+every\s+quantitative\s+mark"
+            SCRATCH, r"and\s+the\s+data\s+behind\s+every\s+quantitative\s+mark"
         )
-        self.assert_rejected_by("explore-plots")
+        self.assert_rejected_by("scratch-plots")
 
-    def test_explore_limit_removal(self):
-        self.remove_phrase(EXPLORE, r"Never\s+skip,\s+disable\s+or\s+loosen\s+a\s+check[^.]*\.")
-        self.assert_rejected_by("explore-limits")
+    def test_scratch_limit_removal(self):
+        self.remove_phrase(SCRATCH, r"Never\s+skip,\s+disable\s+or\s+loosen\s+a\s+check[^.]*\.")
+        self.assert_rejected_by("scratch-limits")
 
-    def test_explore_handover_removal(self):
+    def test_scratch_handover_removal(self):
         self.remove_phrase(
-            EXPLORE, r"invoke\s+`paper-pipeline:research-standard`\s+before"
+            SCRATCH, r"invoke\s+`paper-pipeline:reproducible-analysis`\s+before"
         )
-        self.assert_rejected_by("explore-handover")
+        self.assert_rejected_by("scratch-handover")
 
-    def test_stage_route_to_explore_removal(self):
-        self.remove_phrase(SKILL + "SKILL.md", r"Resolve\s+and\s+invoke\s+`research-explore`")
+    def test_stage_route_to_scratch_removal(self):
+        self.remove_phrase(SKILL + "SKILL.md", r"Resolve\s+and\s+invoke\s+`scratch-analysis`")
         self.assert_rejected_by("stage")
+
+    def test_reported_exploratory_analysis_rule_reversal(self):
+        for path, name in ((SKILL + "SKILL.md", "SKILL.md"), (SCRATCH, SCRATCH)):
+            with self.subTest(name):
+                self.replace_phrase(path, r"(will\s+be\s+reported\s+is)\s+strict", r"\1 not strict")
+                self.assert_rejected_by(f"reported-is-strict: {name}")
+
+    def test_description_reversals_are_rejected(self):
+        strict, scratch = (SKILL + "SKILL.md", "strict-discovery"), (SCRATCH, "scratch-discovery")
+        # The two contracts fail independently, so one checker run can test a change to each.
+        for changes in (
+            (
+                (strict, r"that\s+a\s+paper", "that no paper"),
+                (scratch, r"Not\s+for\s+an\s+analysis", "Also for an analysis"),
+            ),
+            (
+                (strict, r"This\s+includes\s+exploratory", "This excludes exploratory"),
+                (scratch, r"\s+in\s+a\s+paper,\s+reported\s+result\s+or\s+declared\s+output", ""),
+            ),
+            (
+                (strict, r"and\s+using\s+a\s+scratch", "and not using a scratch"),
+                (scratch, r",\s+reported\s+result\s+or\s+declared\s+pipeline\s+output\s+relies", " relies"),
+            ),
+            ((strict, r",\s+reported\s+result\s+or\s+declared\s+pipeline\s+output\s+relies", " relies"),),
+            ((strict, r",\s+including\s+its\s+code,[^.]*?\s+CI,", ","),),
+        ):
+            originals = {path: (self.snapshot / path).read_text() for (path, _), _, _ in changes}
+            for (path, _), pattern, new_text in changes:
+                self.replace_phrase(path, pattern, new_text)
+            result = self.run_checker()
+            for (path, contract), pattern, _ in changes:
+                with self.subTest(pattern):
+                    self.assertIn(f"FAIL: {contract}\n", result.stdout)
+                (self.snapshot / path).write_text(originals[path])
+
+    def test_division_paraphrase_is_accepted(self):
+        self.replace_phrase(
+            SKILL + "SKILL.md",
+            r"An\s+exploratory\s+or\s+post\s+hoc\s+analysis\s+that\s+will\s+be\s+reported\s+is\s+strict:[^.]*\.",
+            "Reported exploratory and post hoc analyses are strict. Those labels do not set the stage.",
+        )
+        self.replace_phrase(
+            SKILL + "SKILL.md",
+            r"This\s+includes\s+exploratory\s+and\s+post\s+hoc\s+analyses\s+that\s+will\s+be\s+reported,",
+            "Including any post hoc or exploratory analysis to be reported,",
+        )
+        self.replace_phrase(SKILL + "SKILL.md", r"and\s+keep\s+their\s+exploratory", "and retain their exploratory")
+        self.replace_phrase(
+            SKILL + "SKILL.md",
+            r"Showing\s+it\s+in\s+a\s+lab\s+meeting,\s+talk\s+or\s+poster\s+does\s+not\s+make\s+it\s+strict;",
+            "A plot on a poster or in a talk is still scratch;",
+        )
+        reported = "- an analysis that will be reported\n"
+        self.replace_phrase(SCRATCH, rf"{reported}(- a change to code.*?results\n)", rf"\1{reported}")
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_scratch_handover_of_a_new_reported_analysis_removal(self):
+        self.remove_phrase(SCRATCH, r"(?m)^- an\s+analysis\s+that\s+will\s+be\s+reported\n")
+        self.assert_rejected_by("scratch-handover")
+
+    def test_promotion_relocated_instructions_removal(self):
+        promotion = SKILL + "references/promotion.md"
+        self.replace_phrase(promotion, r"Stop,\s+say\s+so,\s+and\s+offer", "Continue, and offer")
+        self.assert_rejected_by("promotion-ungoverned")
+        self.remove_phrase(promotion, r"Then\s+resume\s+the\s+figure[^.]*\.")
+        self.assert_rejected_by("promotion")
+
+    def test_division_reversals_are_rejected(self):
+        for path, pattern, reversed_text in (
+            (SKILL + "SKILL.md", r"sweep\s+that\s+no\s+declared", "sweep that any declared"),
+            (SCRATCH, r"sweep\s+that\s+no\s+declared", "sweep that any declared"),
+            (FIGURE, r"is\s+promoted\s+through\s+that\s+skill\s+before", "is not promoted before"),
+            ("README.md", r"(\*\*No:\*\*\s+use\s+`)scratch-analysis", r"\1reproducible-analysis"),
+        ):
+            self.replace_phrase(path, pattern, reversed_text)
+        result = self.run_checker()
+        for contract in ("stage", "scratch-skill", "stage-publication-figure", "entry-readme"):
+            self.assertIn(f"FAIL: {contract}\n", result.stdout)
+        for pattern, reversed_text in (
+            (r"even\s+for\s+an\s+analysis\s+you", "but not for an analysis you"),
+            (r"will\s+a\s+paper,[^?]*\?", "is this a look that nothing relies on?"),
+        ):
+            shutil.copy(SOURCE / "README.md", self.snapshot / "README.md")
+            self.replace_phrase("README.md", pattern, reversed_text)
+            self.assert_rejected_by("entry-readme")
+
+    def test_talk_and_poster_reversals_are_rejected(self):
+        shown = r"poster\s+does\s+not\s+make\s+it\s+strict"
+        for path, pattern, reversed_text in (
+            (SKILL + "SKILL.md", shown, "poster makes it strict"),
+            (SCRATCH, shown, "poster makes it strict"),
+            (SCRATCH, r"This\s+includes\s+work\s+shown", "This excludes work shown"),
+            ("README.md", r"poster\s+counts\s+as\s+scratch", "poster counts as strict"),
+        ):
+            self.replace_phrase(path, pattern, reversed_text)
+        result = self.run_checker()
+        for contract in ("stage", "scratch-skill", "scratch-discovery", "entry-readme"):
+            with self.subTest(contract):
+                self.assertIn(f"FAIL: {contract}\n", result.stdout)
+
+    def test_manuscript_promotion_reversals_are_rejected(self):
+        for path in (COWRITE, REVISE):
+            self.replace_phrase(path, r"is\s+promoted", "need not be promoted")
+        result = self.run_checker()
+        for contract in ("stage-manuscript", "stage-revision"):
+            with self.subTest(contract):
+                self.assertIn(f"FAIL: {contract}\n", result.stdout)
+        shutil.copy(SOURCE / COWRITE, self.snapshot / COWRITE)
+        self.remove_phrase(COWRITE, r"That\s+skill's\s+Stage\s+section[^.]*\.")
+        self.assert_rejected_by("stage-manuscript")
+
+    def test_description_reported_exploratory_removal(self):
+        for path, contract in ((SKILL + "SKILL.md", "strict-discovery"), (SCRATCH, "scratch-discovery")):
+            with self.subTest(contract):
+                front, separator, body = (self.snapshot / path).read_text().partition("\n---\n")
+                (self.snapshot / path).write_text(
+                    re.sub(r"exploratory|post\s+hoc", "other", front) + separator + body
+                )
+                self.assert_rejected_by(contract)
+
+    def test_retired_skill_name_is_rejected(self):
+        path = self.snapshot / COWRITE
+        path.write_text(path.read_text() + "\nTo rely on the result, invoke `research-promote`.\n")
+        self.assert_rejected_by("retired-skill-names")
 
     def test_light_setup_authorization_removal(self):
         self.remove_phrase(
@@ -274,20 +402,32 @@ class ConsistencyMutations(unittest.TestCase):
     def test_stage_relabel_guard_removal(self):
         self.remove_phrase(
             SKILL + "SKILL.md",
-            r"Calling\s+work\s+exploring\s+never\s+moves\s+it\s+out\s+of\s+a\s+gate[^.]*\.",
+            r"Calling\s+work\s+scratch\s+or\s+exploratory\s+never\s+moves\s+it\s+out\s+of\s+a\s+gate[^.]*\.",
         )
         self.assert_rejected_by("stage")
 
     def test_stage_reliance_removal(self):
         self.remove_phrase(
-            SKILL + "SKILL.md", r"Complete\s+promotion\s+before\s+relying\s+on\s+them\s+as\s+findings,"
+            SKILL + "SKILL.md", r"Complete\s+promotion\s+of\s+scratch\s+results\s+before\s+relying\s+on\s+them\s+as\s+findings\."
         )
         self.assert_rejected_by("stage")
+
+    def test_reported_exploratory_status_removal(self):
+        self.replace_phrase(SKILL + "SKILL.md", r"when\s+they\s+are\s+reported\s+or\s+promoted", "when they are promoted")
+        self.assert_rejected_by("stage")
+
+    def test_exploratory_plan_requirement_reversal(self):
+        self.replace_phrase(
+            SKILL + "references/analysis.md",
+            r",\s+or\s+an\s+exploratory\s+one\s+at\s+the\s+full\s+gate,",
+            " (not an exploratory one at the full gate),",
+        )
+        self.assert_rejected_by("analysis-plan")
 
     def test_stage_strict_import_ban_removal(self):
         self.remove_phrase(
             SKILL + "SKILL.md",
-            r"Strict\s+code,[^.]*never\s+import\s+or\s+read\s+anything\s+under\s+an\s+exploratory\s+path\.",
+            r"Strict\s+code,[^.]*never\s+import\s+or\s+read\s+anything\s+under\s+an\s+exploratory\s+path[^.]*\.",
         )
         self.assert_rejected_by("stage-code-location")
 
@@ -316,13 +456,13 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("deferred-pipeline")
 
     def test_entry_invocation_removal(self):
-        self.remove_phrase(SETUP, r"Resolve\s+and\s+invoke\s+`paper-pipeline:research-standard`")
-        self.assert_rejected_by("entry-research-setup")
+        self.remove_phrase(SETUP, r"Resolve\s+and\s+invoke\s+`paper-pipeline:reproducible-analysis`")
+        self.assert_rejected_by("entry-setup")
 
     def test_entry_rule_copied_into_entry(self):
         path = self.snapshot / SETUP
         path.write_text(path.read_text() + "\nWrite artifacts under `results/exploratory/<name>/`.\n")
-        self.assert_rejected_by("entry-research-setup-no-rules")
+        self.assert_rejected_by("entry-setup-no-rules")
 
     def test_viva_write_ban_removal(self):
         self.remove_phrase(VIVA, r"Write\s+no\s+file,\s+and\s+")
@@ -395,22 +535,25 @@ class ConsistencyMutations(unittest.TestCase):
         self.remove_phrase(VIVA, r"Create\s+no\s+standard\s+file,\s+start\s+no\s+adoption,\s+and\s+")
         self.assert_rejected_by("viva-ungoverned")
 
-    def test_viva_routed_from_research_standard_is_rejected(self):
+    def test_viva_routed_from_reproducible_analysis_is_rejected(self):
         path = self.snapshot / (SKILL + "SKILL.md")
         path.write_text(path.read_text() + "\nBefore writing, invoke `viva-me`.\n")
-        self.assert_rejected_by("viva-stand-alone: skills/research-standard/SKILL.md")
+        self.assert_rejected_by("viva-stand-alone: skills/reproducible-analysis/SKILL.md")
 
-    def test_explore_ungoverned_removal(self):
-        self.remove_phrase(EXPLORE, r"create\s+no\s+standard\s+folders\s+or\s+notebook,")
-        self.assert_rejected_by("explore-ungoverned")
+    def test_scratch_ungoverned_removal(self):
+        self.remove_phrase(SCRATCH, r"create\s+no\s+standard\s+folders\s+or\s+notebook,")
+        self.assert_rejected_by("scratch-ungoverned")
 
-    def test_entry_promote_ungoverned_removal(self):
-        self.remove_phrase(PROMOTE, r"there\s+is\s+no\s+strict\s+work\s+to\s+promote\s+into")
-        self.assert_rejected_by("entry-promote-owner")
+    def test_promotion_ungoverned_removal(self):
+        self.remove_phrase(
+            SKILL + "references/promotion.md",
+            r"there\s+is\s+no\s+strict\s+work\s+to\s+promote\s+into",
+        )
+        self.assert_rejected_by("promotion-ungoverned")
 
-    def test_entry_routing_back_from_research_standard(self):
+    def test_entry_routing_back_from_reproducible_analysis(self):
         path = self.snapshot / (SKILL + "SKILL.md")
-        path.write_text(path.read_text() + "\nTo promote a result, invoke `research-promote`.\n")
+        path.write_text(path.read_text() + "\nFor a new repository, invoke `research-setup`.\n")
         self.assert_rejected_by("entry-routing-one-way")
 
     def test_promotion_copy_ban_removal(self):
@@ -558,9 +701,9 @@ class ConsistencyMutations(unittest.TestCase):
         self.assert_rejected_by("coherent-review")
 
     def test_scripts_folder_mention_is_rejected(self):
-        path = self.snapshot / EXPLORE
-        path.write_text(path.read_text() + "\nPut exploring scripts under `scripts/exploratory/`.\n")
-        self.assert_rejected_by(f"no-scripts-folder: {EXPLORE}")
+        path = self.snapshot / SCRATCH
+        path.write_text(path.read_text() + "\nPut scratch scripts under `scripts/exploratory/`.\n")
+        self.assert_rejected_by(f"no-scripts-folder: {SCRATCH}")
 
     def test_plugin_supplied_profile_removal(self):
         self.remove_phrase(
