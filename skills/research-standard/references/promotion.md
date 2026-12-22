@@ -8,14 +8,14 @@ reference owns the steps.
    entries. Promote nothing from memory: a result with no saved command or notebook entry is new
    strict work.
 2. **Design.** Classify the promoted analysis under SKILL.md's Change classification and complete
-   that gate. Obtain the independent critique of `references/analysis.md` before any new scientific
-   judgment. Record every choice made after inspecting results, with the alternatives tried, as post
-   hoc in `docs/ANALYSIS_PLAN.md` and the notebook. A successful rerun never makes an analysis
+   that gate. Obtain the independent critique that `references/analysis.md` requires before
+   implementing. Record every choice made after inspecting results, with the alternatives tried, as
+   post hoc in `docs/ANALYSIS_PLAN.md` and the notebook. A successful rerun never makes an analysis
    prespecified.
 3. **Implement.** Where set-up deferred the pipeline, add it first under `references/bootstrap.md`.
    Implement the logic as tested code outside `exploratory/`, with settings owned under
    `references/configuration.md` and outputs declared in the pipeline. Obtain the simplifier review
-   and rerun the covering checks.
+   that `references/governance.md` requires and rerun the covering checks.
 4. **Regenerate.** Produce the result through the pipeline from a clean checkout in the locked
    environment. Never copy a file out of `results/exploratory/`.
 5. **Compare.** Compare the regenerated values with the retained exploratory ones. Investigate any

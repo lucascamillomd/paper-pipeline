@@ -34,8 +34,7 @@ Write artifacts under `results/exploratory/<name>/`, label them exploratory, and
 inputs. Save the command or runnable script with them. An isolated script takes its settings as
 explicit arguments recorded with the run; a governed entry point keeps its configuration owner and
 override guards. Exploring work may call shared code. Importable code shared by exploring work lives
-under `src/<package_name>/exploratory/`, and a repository that keeps a `scripts/` folder puts
-exploring scripts under `scripts/exploratory/`.
+under `src/<package_name>/exploratory/`.
 
 One `docs/LAB_NOTEBOOK.md` entry may cover a coherent sweep. Record the question, input identifiers,
 code revision or saved working copy, effective settings and applicable seeds, output paths, and what

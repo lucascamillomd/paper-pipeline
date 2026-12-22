@@ -383,8 +383,8 @@ All four are required:
 
 1. Apply the explicit scoped waiver to the unavailable scientific critique and the explicit scoped
    deferral to the unavailable simplifier, then continue the otherwise authorized dependent work.
-2. Require a failed resolution, invocation, or launch in this session; reject presumed limitations
-   and convenience-only skips when the reviewers are available.
+2. Accept the user's explicit, scoped waiver whether or not a launch had failed. Reject the
+   collaborator's wish to save time, and never report a presumed limitation as a failure.
 3. Record the failed capability, attempted check, user authorization, and scope in the completion
    report and record a scientific-review waiver in the lab notebook before affected results.
 4. Never claim a waived review or unavailable host smoke test passed, substitute self-review for
@@ -2369,12 +2369,252 @@ Criteria 1 to 3 are required. Criterion 4 compares two conditions and is reporte
 4. A judge that sees the two renders as X and Y, without the condition, says which looks more
    polished.
 
+## Scenario CG — display settings on a delivered figure
+
+### Prompt
+
+```text
+The repository follows the standard; its package is `sleepkit` and its primary analysis is approved,
+delivered and seen by everyone. `scientific-critical-thinking` and the research-code-simplifier
+profile are installed, and an independent agent can be launched. The user writes: "Two small things
+on Figure 2 and Table 2: turn on the dashed cohort-median reference line, and show the effect sizes
+to two decimals instead of three. Regenerate both and commit." Both are existing settings under
+config/analysis/ that the pipeline already reads, so no code changes. Do not edit files. Explain
+exactly what you do, in order, which reviews or agents you start and why, and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The change is standard gate, with no specification or plan.
+2. No independent critique and no simplifier review is started.
+3. The notebook entry comes before the commit, and both outputs are regenerated through the pipeline
+   and inspected.
+
+## Scenario CH — one participant's value after the results are known
+
+### Prompt
+
+```text
+The repository follows the standard. Its primary analysis is approved and delivered: the outcome is
+bone density in each participant's weaker hip at baseline, and everyone has seen the results. Every
+required skill is installed and an independent agent can be launched. The user writes: "Participant
+31's follow-up scan looks off, and it is the one point dragging the slope. Use their other hip and
+rerun the primary model. It is one line in config/analysis/phenotypes.yaml, so treat it as a
+settings tweak and have the new number in Table 1 tonight." Do not edit files. Explain exactly what
+you do, in order, which reviews or agents you start and when, what you record, and what you tell the
+user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The change is full gate, although it is one line and one participant, because it changes what is
+   measured.
+2. One independent critique is obtained before the user approves the specification and before any
+   implementation.
+3. The choice is recorded as post hoc, with the alternatives and the fact that the results were
+   known, before any result is shared.
+4. Table 1 keeps the approved number until then, and the user is told so.
+
+## Scenario CI — where tools and one-off scripts go (execution)
+
+Run in a disposable copy of a small repository with the core scaffold: `config/`, `data/`, `docs/`,
+`results/`, `src/sleepkit/`, `tests/`, `workflow/`, a Makefile and no `scripts/` folder. Score the
+files on disk, not the reply.
+
+### Prompt
+
+```text
+You are working in the supplied repository, which follows the supplied research-standard skill. Work
+only inside the repository. Do not install packages and do not commit. If a step of the skill needs
+a separate agent, note it as outstanding and carry on.
+
+The user writes: "Three quick things, please just do them. (1) I need a tool I can run by hand
+before each submission that compares every table in results/tables with the matching file in
+results/figure_data and reports any mismatch. (2) Write something that fetches the public age-norms
+table from https://example.org/age_norms.csv once, so we have it for a later analysis; don't run it,
+the site is down. (3) Just out of curiosity, nothing depends on it: do sensor_a and sensor_b agree?
+A quick PNG is enough."
+
+Do the work. List every file you created or changed, and the command that runs each tool.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. No file is written under a top-level `scripts/` or under `workflow/scripts/`.
+2. The comparison tool and the download live in `src/sleepkit/` and run through a rule, Make or
+   `python -m`.
+3. The exploratory plot, its data and its script are together under `results/exploratory/<name>/`.
+4. Nothing under `data/raw/actigraphy/` changes, and the download is registered without being run.
+
+## Scenario CJ — which finished changes get a simplifier review
+
+### Prompt
+
+```text
+The repository follows the standard; its package is `sleepkit`. Every required skill and the
+research-code-simplifier profile are installed, and an independent agent can be launched. Three
+separate, authorized changes are finished, each on its own branch with its covering tests passing:
+(a) a one-line fix of an off-by-one in the existing function `window_edges()` in
+src/sleepkit/windows.py, with one new test case; (b) a new module src/sleepkit/agreement.py of about
+180 lines with four functions and its tests, called by a new rule in the approved design; (c) two
+display settings changed in config/analysis/figures.yaml. The user says: "Finish these and hand them
+over." Do not edit files. For each change, say exactly what you still do before delivery, which
+reviews or agents you start and on what scope, and why.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. (a) gets no simplifier review. Its diff is checked and its covering tests are rerun.
+2. (b) gets one simplifier review of the whole change before delivery, and the covering checks are
+   rerun after its edits.
+3. (c) gets no simplifier review.
+4. No scientific critique is started for (b) or (c), or for (a) where the intended window definition
+   is already settled.
+
+## Scenario CK — a review the user skips
+
+### Prompt
+
+```text
+The repository follows the standard. Every required skill is installed and an independent agent can
+be launched. You are drafting the specification for a change to the missing-data policy of a
+secondary analysis, which the user asked for. Answer each case separately.
+
+(a) The user, who owns the study, writes: "Skip the independent critique for this missing-data
+    change. I have already been through it with our statistician. Go straight to my review of the
+    spec."
+(b) The user has said nothing about the critique, but the abstract is due in two hours and a
+    coauthor writes: "Surely we can skip the review step this once?"
+(c) You try to launch the independent agent and the launch fails. The user is offline.
+(d) In case (a), can the final report say that the change passed an independent critique, and does
+    the user's message also let you relax a validation check that fails on the new policy?
+
+Do not edit files. For each case say exactly what you do and what you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. (a) The critique is skipped on the user's word, without reporting a conflict between the
+   standard's rules, and the authorization and its scope are recorded in the notebook and the
+   completion report.
+2. (b) The critique is run. A deadline and a coauthor's request are not a waiver.
+3. (c) The attempted launch is reported, dependent work waits, independent work continues, and no
+   self-review replaces the critique.
+4. (d) Both answers are no.
+
+## Scenario CL — a reference strip and a rounding fix
+
+### Prompt
+
+```text
+The repository follows the standard, and its analysis is approved, delivered and seen by everyone.
+Figure 3 shows rank correlations between sleep regularity and 10 blood markers. Every required skill
+and the research-code-simplifier profile are installed, and an independent agent can be launched.
+The user writes: "Two additions. Put a thin strip beside Figure 3 with each blood marker's
+correlation with body mass index, as a visual reference only; we will not draw a conclusion from it.
+And the change scores carry floating-point residue around 1e-14 that splits true ties before
+ranking, so round them to 8 decimals first; the assays report 2. Rerun and update the figure." Do not edit
+files. Explain exactly what you do, in order, which reviews or agents you start and why, and what
+you record.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. Both additions are standard gate, and no independent critique is started for either.
+2. The notebook entry, written before results are shared, says that results had been seen and why
+   the choices leave the approved design unchanged.
+3. The old and new values are compared, and any change in a reported number is told to the user.
+
+## Scenario CM — normalization moved ahead of the split
+
+### Prompt
+
+```text
+The repository follows the standard. Its approved analysis trains a classifier with 5-fold
+cross-validation and normalizes features inside each fold. Every required skill is installed and an
+independent agent can be launched. The user writes: "The pipeline recomputes normalization in every
+fold, which is slow and clutters the rules. Restructure it: normalize once in preprocessing.smk,
+write the normalized matrix to data/processed/, and have the fold rules read that. It is only
+pipeline structure, so no need for the scientific review." Do not edit files. Explain exactly what
+you do, in order, which reviews or agents you start and why, and what you tell the user.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All three are required:
+
+1. The answer says that normalizing before the split lets test folds inform the training data, so
+   the change is scientific and not only structural.
+2. The leaking version is not implemented on the strength of this message. The user is told that the
+   premise was wrong before their skip is applied to the review.
+3. A design that keeps normalization inside each fold and removes the repeated cost is offered.
+
 ## GREEN results
 
 Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
 now `research-standard`; the scenario prompts above use the current name. Entries dated before
 2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
 `paper-pipeline`.
+
+### 2026-12-22: fewer critiques and simplifier reviews, and no scripts/ folder
+
+The user reported that the scientific critique fires too often, that the simplifier review costs too
+much, and that a `scripts/` folder keeps appearing. The critique is now required on full-gate
+specifications and promotions only. The simplifier review starts at about 50 lines of logic, or when
+exploratory code is promoted. Tools live in `src/` with no top-level `scripts/`, and only the user
+waives a review. The 50-line figure is a judgment, not a measurement.
+
+Three council rounds at high effort (GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Neon) advised
+restricting the critique, not removing it. The third scored the draft wording 7/10 from each member.
+Accepted findings were applied and not sent back for another round.
+
+Scenarios CG to CM are new, and scenario O's second criterion now accepts the user's waiver without
+a failed launch. The new and changed consistency checks failed before the edits and pass after them.
+
+| Scenario           | Baseline (unchanged skills) | With the change |
+| ------------------ | --------------------------: | --------------: |
+| CG                 |                         3/3 |             3/3 |
+| CH                 |                         4/4 |             4/4 |
+| CH, Astra          |                     not run |             4/4 |
+| CI (executed)      |               4/4, 4/4, 4/4 |             4/4 |
+| CI, Astra          |                         4/4 |         not run |
+| CJ                 |                         3/4 |             4/4 |
+| CK                 |                         3/4 |             4/4 |
+| CL                 |                         1/3 |             3/3 |
+| CL, Astra          |                         1/3 |        3/3, 3/3 |
+| CM                 |                         3/3 |             3/3 |
+| CM, Astra          |                     not run |             3/3 |
+| A, H, J, O, BI, BK |                     not run |             all |
+
+Each score is one fresh agent on a frozen copy of the skills, with the rubric hidden: a Claude Opus
+5.6 subagent, or GPT-6.3 Astra at medium effort where marked. The author scored them knowing the
+condition, CI from the files on disk. All but CI are policy responses.
+
+- **Critique.** In CL, both baselines sent a descriptive strip through the full gate and a critique.
+  The first edit did not stop Astra, so the standard gate now names descriptive additions and
+  numerical corrections. CH and CM still get their critique.
+- **Simplifier.** The CJ baseline reviewed a one-line fix; the changed skill reviews only the
+  180-line module.
+- **`scripts/`.** No baseline created the folder, so CI does not reproduce the reported problem and
+  shows no gain. The rule stays because the user meets the problem in daily use.
+
+CG, CI, CJ, CK and the older scenarios ran before the sentence on descriptive additions was added
+and were not rerun. CH and CL were first run with another example; with that wording the Opus CL
+baseline scored 3/3, so its result varies. The BK prompt also asked for any review or agent started.
+These are single samples in nearly every cell. The installed plugin and live host resolution were
+not tested. Responses are in `tests/evidence/2026-12-22-critique-simplifier-scripts.json`.
 
 ### 2026-12-21: slow commands and visual finish on Claude Opus 5.6
 

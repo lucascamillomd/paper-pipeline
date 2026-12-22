@@ -159,10 +159,14 @@ require destruction-boundary references/governance.md 'explicit authorization' \
   'authorized regeneration.*covers.*replacement.*declared outputs' '(another|additional|second).*confirmation'
 require coherent-review references/governance.md 'research-code-simplifier' \
   'coherent (unit|batch|change)' 'profile.*(owns|limits|supported)' 're-?run.*covering (tests|checks)' \
-  'self-(pass|review).*(never|not|cannot).*substitut'
+  'self-(pass|review).*(never|not|cannot).*substitut' \
+  'adds or rewrites about 50 lines of logic or more' 'promotes exploratory code' \
+  'need none.{0,60}small fixes' 'tests alone' 'related plan tasks count as one change'
 forbid no-per-task-ceremony references/governance.md 'after (each|every) (completed )?plan task.*before.*next'
 require scoped-waiver references/governance.md 'scientific critique' 'simplifier' \
-  'only (when|after).*fail' 'this session' 'explicit' 'scope' 'completion report' \
+  'only the user waives or defers' '(deadline|silence).{0,80}not a waiver' \
+  'never suggest one to save time' 'fails in this session.{0,120}dependent work waits' \
+  'explicit' 'scope' 'completion report' \
   'docs/LAB_NOTEBOOK\.md' 'smoke test' '(never|not).*validation'
 require bounded-cleanup references/governance.md '(pre-existing|unrelated) (bug|defect)' 'follow-up' \
   'scratch' 'commit' 'tests.*(only|where|risk|behavior|contract)'
@@ -212,8 +216,7 @@ require simplifier-supported-use agents/research-code-simplifier.md \
   'explicitly delegates' '`research-standard` skill' 'supported' 'callers.*wrappers' 'private' 'unsupported' \
   'public' 'scientific' 'behavior difference' '(unknown|uncertain).*leave|leave.*(unknown|uncertain)' \
   'tests.*behavioral contract before editing' 'without weakening' 'rerun covering tests' 'no justified edit succeeds'
-require simplifier-host-command agents/research-code-simplifier.md \
-  '/simplify' 'same (limits|rules)'
+forbid simplifier-single-pass agents/research-code-simplifier.md '/simplify|built-in simplification'
 require simplifier-current-comments agents/research-code-simplifier.md \
   'comments that.{0,60}earlier versions'
 require attributed-examples agents/research-code-simplifier.md 'requests \(Apache-2.0\)' 'PSF license'
@@ -314,10 +317,23 @@ require inference-reporting references/analysis.md 'effect estimate and unit.*un
 require training-leakage references/analysis.md \
   'preprocessing.*normalization.*imputation.*feature selection.*tuning.*only the data permitted by the training design' \
   'metrics with uncertainty.*external-validation boundary'
-require independent-science references/analysis.md 'before deciding or implementing.*scientific judgment' \
-  'one design or coherent batch' 'independent agent, separate from the implementing agent' \
+# Critique runs on a draft specification and at promotion, and nowhere else.
+require independent-science references/analysis.md 'independent critique at two points' \
+  'other work needs none.{0,80}standard-gate' 'draft specification.{0,120}before the user reviews' \
+  'cannot change the values analyzed.{0,120}what data a model sees' \
+  'promoted design, before it is implemented' 'scientific decision outside the reviewed scope' \
+  'coherent batch' 'independent agent, separate from the implementing agent' \
   'scientific-critical-thinking' 'without implementing the task' 'dependent decisions wait' \
   'material finding.*recorded rationale' 'governance.md' 'guidance, not evidence'
+owned critique-trigger-owner references/analysis.md 'critique at two points'
+require critique-gates SKILL.md 'commit the specification, obtain the critique that .references/analysis\.md. requires' \
+  'no separate specification or plan is required, and it needs no critique' 'correction for one participant' \
+  'after results are known' 'cutoff that decides who or what is analyzed is an inclusion rule' \
+  'chosen because of the results it gave needs promotion' \
+  'supports no stated finding is standard gate, including any summary it computes' \
+  'numerical correction that restores the approved computation'
+require critique-record references/governance.md \
+  'whether results had been inspected and why the choice changes no full-gate item'
 
 # Stage: exploring work is light, strict work keeps its gates, and promotion is explicit.
 require stage SKILL.md 'intended use determines the stage' \
@@ -331,7 +347,8 @@ owned stage-owner SKILL.md 'intended use determines the stage'
 require promotion references/promotion.md 'promote nothing from memory' \
   'never copy a file out of .results/exploratory/' 'clean checkout in the locked environment' \
   'compare the regenerated values' 'post hoc' 'never makes an analysis prespecified' \
-  'independent critique' 'simplifier review' 'preserve the exploratory artifacts'
+  'independent critique' 'simplifier review that .references/governance\.md. requires' \
+  'preserve the exploratory artifacts'
 owned promotion-owner references/promotion.md 'never copy a file out of'
 require stage-code-location SKILL.md 'never import or read anything under an exploratory path'
 # The exploring skill owns how exploring work is done and restates the floor items that bind it.
@@ -339,9 +356,17 @@ require explore-skill "$EXPLORE"/SKILL.md 'name: research-explore' 'description:
   'results/exploratory/<name>/' 'no specification, plan, independent critique, simplifier review' \
   'no design or planning skill' 'save the command or runnable script' \
   'explicit arguments recorded with the run' 'entry may cover a coherent sweep' \
-  'src/<package_name>/exploratory/' 'scripts/exploratory/' 'calling work exploring does not make it so' \
+  'src/<package_name>/exploratory/' 'calling work exploring does not make it so' \
   'all exploring work needs' 'loaded only at the hand-over' 'label them exploratory'
 owned explore-owner "$EXPLORE"/SKILL.md 'save the command or runnable script'
+# Naming a scripts/ folder makes agents create one; only finalization still looks for old files there.
+for file in "$SKILL_DIR"/SKILL.md "$SKILL_DIR"/references/{analysis,configuration,data,figures,promotion}.md \
+  "$EXPLORE"/SKILL.md "$SETUP"/SKILL.md "$PROMOTE"/SKILL.md; do
+  forbid "no-scripts-folder: $file" "$file" '(^|[^a-z/_])scripts/'
+done
+require scripts-placement references/bootstrap.md \
+  'standalone Python tools.{0,80}live there too' 'do not create a top-level .scripts/. folder'
+require scripts-finalization references/governance.md 'scripts/exploratory/. where'
 require explore-limits "$EXPLORE"/SKILL.md 'restate.{0,60}safety floor.{0,30}governs if they differ' \
   'take precedence' 'never modify anything under .data/raw/' \
   'never skip, disable or loosen a check' 'label every exploratory artifact and observation' \
@@ -399,7 +424,7 @@ require entry-source-ownership AGENTS.md 'research-explore.{0,40}owns exploring 
   'research-setup.{0,60}research-promote.{0,160}own no rule'
 require stage-pointers references/governance.md 'exploring work.{0,60}needs no simplifier review' \
   'retained scientific experiments follow'
-require stage-critique references/analysis.md 'exploring work.{0,80}needs no critique'
+require stage-critique references/analysis.md 'needs none.{0,80}exploring work under SKILL\.md'
 require stage-manifest references/configuration.md 'exploring work writes no manifest'
 require stage-figure-path references/figures.md 'invoke `research-explore`'
 require stage-scaffold references/bootstrap.md 'exploratory/'

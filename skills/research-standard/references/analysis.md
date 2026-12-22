@@ -48,13 +48,18 @@ resampling or split strategy, metrics with uncertainty, and any external-validat
 
 ## Independent critique
 
-Obtain critique before deciding or implementing a new or changed scientific judgment, including
-estimands, exclusions, missing-data policy, covariate sets, thresholds, and model settings.
-Mechanical implementation of an already reviewed decision does not require a new critique unless new
-evidence or changed scope affects that judgment. One critique covers one design or coherent batch of
-decisions, not one critique per field of the same design. During bootstrap, the design-stage
-critique is one such batch. Exploring work under SKILL.md's Stage needs no critique; the critique
-comes at promotion.
+Obtain an independent critique at two points. Other work needs none, including standard-gate work
+and exploring work under SKILL.md's Stage.
+
+- **Draft specification.** Full-gate work under SKILL.md's Change classification, before the user
+  reviews the draft, so that they read the findings with it. A change to data contracts, pipeline
+  structure or this standard's rules needs none when it cannot change the values analyzed, who or
+  what is analyzed, what data a model sees, or the interpretation.
+- **Promotion.** The promoted design, before it is implemented. A promotion that writes a
+  specification gets its one critique there.
+
+One critique covers the coherent batch. Edits that answer its findings need no second one unless
+they bring in a scientific decision outside the reviewed scope.
 
 An independent agent, separate from the implementing agent, invokes exact
 `scientific-critical-thinking`, reads the relevant repository context, and returns findings without

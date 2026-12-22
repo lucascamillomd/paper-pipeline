@@ -39,8 +39,8 @@ the host profile (`codex`, `claude-code`, or none) and license or unlicensed sta
 supplied. A project without a journal target need not invent one.
 
 Follow SKILL.md's full gate for design. Resolve each capability through
-`references/prerequisites.md` when its work becomes necessary. Obtain independent scientific
-critique under `references/analysis.md` before dependent judgments. Plan figures under
+`references/prerequisites.md` when its work becomes necessary. Obtain the independent scientific
+critique that `references/analysis.md` requires on the draft specification. Plan figures under
 `references/figures.md` only when figures are in scope; otherwise record the no-figure decision
 without loading or resolving the figure skill.
 
@@ -123,8 +123,9 @@ Name rule modules under `workflow/rules/` after the approved workflow. `workflow
 the `configfile` entries and `rule all`, includes the rule modules, and owns orchestration. Each
 rule declares `input:`, `output:`, `log:`, and `params:`; its body is a single call into
 `src/<package_name>/`. Rules hold no scientific logic. Importable, testable logic lives under
-`src/<package_name>/`. Generate no R or other runtime support unless the approved design requires
-it.
+`src/<package_name>/`. Standalone Python tools such as audits and downloads live there too, run
+through a rule, Make or `python -m`. Do not create a top-level `scripts/` folder. Generate no R or
+other runtime support unless the approved design requires it.
 
 Scaffold one test that fails when code under `src/<package_name>/` outside `exploratory/`, or
 anything under `workflow/`, imports `<package_name>.exploratory` or names a path under
