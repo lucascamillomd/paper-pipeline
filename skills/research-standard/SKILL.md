@@ -60,15 +60,21 @@ again for work the user already authorized.
 - **Full gate:** new or changed estimands, study design, statistical methodology, inclusion or
   exclusion rules, missing-data policy, causal interpretation, data contracts, pipeline structure,
   claim scope, or this standard's rules. Resolve and invoke `superpowers:brainstorming`, settle the
-  design, write and commit the specification, and obtain user review and approval. Then invoke
-  `superpowers:writing-plans` and write the implementation plan before implementing. Reuse completed
-  gates for the same scope in direct or delegated work. Scientific judgments also require the
-  critique in `references/analysis.md` before dependent decisions or implementation.
+  design, write and commit the specification, obtain the critique that `references/analysis.md`
+  requires, and obtain user review and approval. Then invoke `superpowers:writing-plans` and write
+  the implementation plan before implementing. Reuse completed gates for the same scope in direct or
+  delegated work.
 - **Standard gate:** result-affecting work within the approved design, including analysis settings,
-  figures, and features. The request can supply authorization. Record the change using
+  figures, and software features. The request can supply authorization. Record the change using
   `references/governance.md` before presenting results and add checks appropriate to what can
-  change. No separate specification or plan is required. New scientific judgments still require
-  critique.
+  change. No separate specification or plan is required, and it needs no critique. A descriptive
+  addition to a figure or table that supports no stated finding is standard gate, including any
+  summary it computes. So is a numerical correction that restores the approved computation. A choice
+  that would change a full-gate item takes the full gate, even as a correction for one participant
+  or after results are known. A cutoff that decides who or what is analyzed is an inclusion rule.
+  The covariates, cut-points and multiplicity rule of any model behind a stated finding are
+  statistical methodology. A setting chosen because of the results it gave needs promotion under
+  Stage.
 - **Light path:** requested mechanical changes to documentation, comments, formatting, names, or
   tested cleanup within the simplifier profile's supported-use limits. Proceed without another
   confirmation or design artifacts. Escalate if results, public interfaces, or declared contracts

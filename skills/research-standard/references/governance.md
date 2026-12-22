@@ -33,8 +33,9 @@ source, affected work, and any superseded entry to `docs/LAB_NOTEBOOK.md` before
 Before results affected by a changed analysis decision, amend `docs/ANALYSIS_PLAN.md` as
 `references/analysis.md` prescribes and label post hoc status. Results are presented when their
 artifacts are committed, pushed, or shared. Records must support resumption from the repository:
-exact values, accepted and rejected decisions, and remaining questions. Mechanical prose edits need
-no scientific notebook entry.
+exact values, accepted and rejected decisions, and remaining questions. For a standard-gate analysis
+choice, the entry also states whether results had been inspected and why the choice changes no
+full-gate item. Mechanical prose edits need no scientific notebook entry.
 
 ## Implementation choices
 
@@ -66,20 +67,22 @@ unrelated files, and broader cleanup. Apply SKILL.md's transactional-output inva
 
 Finalization prepares the repository for publication or release, and only the user starts it. List
 every item under `results/exploratory/`, `src/<package_name>/exploratory/` and
-`scripts/exploratory/`, with whether a promotion or a recorded post hoc choice cites it, and report
-any strict code that depends on one. Confirm that no finding relies on an unpromoted result. Advise
-keeping the cited items. Remove only the items the user names, under Destruction above, after the
-notebook records the commit that last holds them. Add no in-tree archive, because git keeps removed
-code. Then run the pipeline and verification from a clean checkout, and record what was removed and
-kept in the notebook.
+`scripts/exploratory/` where one exists, with whether a promotion or a recorded post hoc choice
+cites it, and report any strict code that depends on one. Confirm that no finding relies on an
+unpromoted result. Advise keeping the cited items. Remove only the items the user names, under
+Destruction above, after the notebook records the commit that last holds them. Add no in-tree
+archive, because git keeps removed code. Then run the pipeline and verification from a clean
+checkout, and record what was removed and kept in the notebook.
 
 ## Simplifier review
 
-After code or test changes, obtain one independent `research-code-simplifier` review per coherent
-change before delivery. Related plan tasks may share a review; task numbering alone does not set the
-cadence. Review earlier when later work depends on a material interface or high-risk change, or when
-the approved plan explicitly requires that boundary. A prose-only change needs no simplifier review.
-Exploring work under SKILL.md's Stage needs no simplifier review until it is promoted.
+Obtain one independent `research-code-simplifier` review per coherent change, before delivery, when
+the change adds or rewrites about 50 lines of logic or more, not counting tests, or promotes
+exploratory code. Other changes need none, such as small fixes, settings or tests alone, and prose:
+check the diff and rerun the covering tests. Exploring work under SKILL.md's Stage needs no
+simplifier review until it is promoted. Related plan tasks count as one change and share a review.
+Review earlier when later work depends on a material interface or high-risk change, or when the
+approved plan explicitly requires that boundary.
 
 Launch the exact profile through the host using `references/prerequisites.md`. The canonical profile
 owns cleanup scope, supported-use boundaries, and verification. Review the resulting diff and rerun
@@ -88,11 +91,13 @@ final required pass because work was batched.
 
 ## Review waivers
 
-Only when resolution, invocation, or independent-agent launch fails in this session may the user
-explicitly waive or defer a scientific critique or simplifier pass. Otherwise dependent work waits.
-Record the failed capability, attempted check, user authorization, and scope in the completion
-report. For a scientific-review waiver, also record these in `docs/LAB_NOTEBOOK.md` before affected
-results. Continue authorized work within that scope; a waiver does not cover later tasks or other
-reviews. A self-pass never substitutes for independent review. Never use a review waiver to bypass
-scientific authorization, data safety, or validation, or to claim a review or host smoke test
-passed. A capability blocker requires an actual failed attempt, not an assumed limit.
+Only the user waives or defers a scientific critique or simplifier pass, explicitly and for a named
+scope. A deadline, a collaborator's request or silence is not a waiver, and never suggest one to
+save time. When resolution, invocation, or independent-agent launch fails in this session, report
+the attempted check; dependent work waits for recovery or a waiver. Record the user's authorization,
+the scope, and any failed capability with its attempted check in the completion report. For a
+scientific-review waiver, also record these in `docs/LAB_NOTEBOOK.md` before affected results.
+Continue authorized work within that scope; a waiver does not cover later tasks or other reviews. A
+self-pass never substitutes for independent review. Never use a review waiver to bypass scientific
+authorization, data safety, or validation, or to claim a review or host smoke test passed. A
+capability blocker requires an actual failed attempt, not an assumed limit.

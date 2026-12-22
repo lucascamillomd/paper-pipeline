@@ -526,12 +526,41 @@ class ConsistencyMutations(unittest.TestCase):
         )
         self.assert_rejected_by("canonical-installation")
 
-    def test_failure_only_review_waiver_removal(self):
+    def test_user_only_review_waiver_removal(self):
         self.remove_phrase(
             SKILL + "references/governance.md",
-            r"Only when resolution, invocation, or independent-agent launch fails in this session may the user\s+explicitly waive or defer a scientific critique or simplifier pass\.",
+            r"Only the user waives or defers[^.]*\.",
         )
         self.assert_rejected_by("scoped-waiver")
+
+    def test_critique_exemption_boundary_removal(self):
+        self.remove_phrase(
+            SKILL + "references/analysis.md",
+            r"\s+when\s+it\s+cannot\s+change\s+the\s+values\s+analyzed[^.]*",
+        )
+        self.assert_rejected_by("independent-science")
+
+    def test_results_chosen_setting_boundary_removal(self):
+        self.remove_phrase(
+            SKILL + "SKILL.md", r"A setting\s+chosen\s+because of the results[^.]*\."
+        )
+        self.assert_rejected_by("critique-gates")
+
+    def test_descriptive_addition_boundary_removal(self):
+        self.remove_phrase(SKILL + "SKILL.md", r"that\s+supports\s+no\s+stated\s+finding")
+        self.assert_rejected_by("critique-gates")
+
+    def test_simplifier_size_threshold_removal(self):
+        self.remove_phrase(
+            SKILL + "references/governance.md",
+            r"adds\s+or\s+rewrites\s+about\s+50\s+lines\s+of\s+logic\s+or\s+more",
+        )
+        self.assert_rejected_by("coherent-review")
+
+    def test_scripts_folder_mention_is_rejected(self):
+        path = self.snapshot / EXPLORE
+        path.write_text(path.read_text() + "\nPut exploring scripts under `scripts/exploratory/`.\n")
+        self.assert_rejected_by(f"no-scripts-folder: {EXPLORE}")
 
     def test_plugin_supplied_profile_removal(self):
         self.remove_phrase(
