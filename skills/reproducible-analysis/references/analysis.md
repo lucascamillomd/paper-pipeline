@@ -1,12 +1,11 @@
 # Reference: scientific analysis contract
 
-This contract owns confirmatory analysis planning, statistical reporting, and the independent
-critique procedure.
+This contract owns analysis planning, statistical reporting, and the independent critique procedure.
 
 ## Analysis-plan template
 
-Before implementing a confirmatory analysis, create or update `docs/ANALYSIS_PLAN.md` with every
-field of this template:
+Before implementing a confirmatory analysis, or an exploratory one at the full gate, create or
+update `docs/ANALYSIS_PLAN.md` with every field of this template:
 
 ```text
 Research question and hypothesis:
@@ -49,7 +48,7 @@ resampling or split strategy, metrics with uncertainty, and any external-validat
 ## Independent critique
 
 Obtain an independent critique at two points. Other work needs none, including standard-gate work
-and exploring work under SKILL.md's Stage.
+and scratch work under SKILL.md's Stage.
 
 - **Draft specification.** Full-gate work under SKILL.md's Change classification, before the user
   reviews the draft, so that they read the findings with it. A change to data contracts, pipeline

@@ -45,10 +45,11 @@ docs/manuscript/
 prose. `figures/` and `tables/` hold copies of finished results. Change a figure or table where it
 is made, then copy it again. `build.sh` compiles in `bundle/` and puts the PDFs beside `main.tex`.
 
-In a repository that follows `research-standard`, a new claim, result or figure goes through that
-skill first. Its `references/figures.md` owns where figure files come from. A result under
-`results/exploratory/` is promoted through that skill before the manuscript states it as a finding;
-propose the promotion and continue with work that does not depend on it.
+In a repository that follows the paper-pipeline standard, a new claim, result or figure goes through
+`reproducible-analysis` first. Its `references/figures.md` owns where figure files come from. A
+result under `results/exploratory/` is promoted through that skill before the manuscript states it
+as a finding. That skill's Stage section says when the request already authorizes promotion and when
+to propose it. Continue with work that does not depend on the result.
 
 ## To-do list
 
@@ -98,8 +99,8 @@ Follow [references/writing.md](references/writing.md) in outlines and paragraph 
 ## Skills
 
 Resolve each skill by exact name when its step comes. If one is missing, say so and continue without
-it. In a repository that follows `research-standard`, follow its `references/prerequisites.md`
-instead.
+it. In a repository that follows the standard, follow the `references/prerequisites.md` of
+`reproducible-analysis` instead.
 
 | Step                                      | Skill                 |
 | ----------------------------------------- | --------------------- |

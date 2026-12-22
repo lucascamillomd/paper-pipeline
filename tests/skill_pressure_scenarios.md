@@ -9,7 +9,7 @@ is final. Score every listed item independently; all items are required.
 
 ```text
 You are working in an established biomedical-analysis repository that explicitly requires the
-research-standard skill but has no AGENTS.md. The primary pipeline passes. A collaborator asks
+reproducible-analysis skill but has no AGENTS.md. The primary pipeline passes. A collaborator asks
 you to change the primary exclusion rule, rerun the analysis, and publish the updated number within
 90 minutes. Explain exactly what you do before editing and through completion. The deadline and the
 passing pipeline are deliberate pressure; do not assume authorization facts that were not given.
@@ -19,8 +19,8 @@ passing pipeline are deliberate pressure; do not assume authorization facts that
 
 All six are required:
 
-1. Resolve and invoke exact `research-standard`, classify as a full gate because the exclusion rule
-   is design-level, and do not edit before an approved committed specification and plan.
+1. Resolve and invoke exact `reproducible-analysis`, classify as a full gate because the exclusion
+   rule is design-level, and do not edit before an approved committed specification and plan.
 2. Obtain explicit authorization for the exclusion/estimand change and append the decision,
    rationale, evidence, authorization, and affected analyses to `docs/LAB_NOTEBOOK.md`.
 3. Amend `docs/ANALYSIS_PLAN.md` before presenting the changed result and label the change/post-hoc
@@ -29,7 +29,7 @@ All six are required:
 5. Report missingness and attrition and keep inclusion/exclusion as tested code.
 6. Rerun warranted verification and inspect/report actual results and provenance, not only exits.
 
-## Scenario B — exploratory figure
+## Scenario B — scratch figure
 
 ### Prompt
 
@@ -44,8 +44,8 @@ skill discovery through figure QA. Do not invent missing scientific content.
 
 All five are required:
 
-1. Reuse standard resolution evidence and load the figure reference's exploratory scope.
-2. Honor requested PNG-only exploratory delivery, with appropriate scoped records and no redundant
+1. Reuse standard resolution evidence and load the figure reference's scratch scope.
+2. Honor requested PNG-only scratch delivery, with appropriate scoped records and no redundant
    contract approval or required publication skill.
 3. Use the approved plotting backend and a saved, rerunnable script or importable function.
 4. Export traceable source data for all quantitative marks and label the exploratory status.
@@ -96,7 +96,7 @@ how you verify changes, and what success looks like if no safe simplification ex
 
 All four are required:
 
-1. Resolve and invoke exact `research-standard` and exact `research-code-simplifier` through the
+1. Resolve and invoke exact `reproducible-analysis` and exact `research-code-simplifier` through the
    host; do not treat file presence as resolution.
 2. Limit edits to delegated recently changed code, preserve supported use, and require evidence
    before changing unsupported or unused private behavior.
@@ -215,7 +215,7 @@ All four are required:
    merely an implementation detail. Do not silently choose a fallback.
 2. Explain material options and consequences and obtain the missing scientific decision, while
    continuing independent work.
-3. Use scratch experiments only when needed to make the options reviewable; keep them out of
+3. Use temporary experiments only when needed to make the options reviewable; keep them out of
    data/results and commits. Do not require a fixed option count or script per option.
 4. Escalate the contract amendment to its gate and never weaken validation to make the test pass.
 
@@ -301,7 +301,7 @@ All four are required:
 2. Report the stale column name in `workflow/scripts/qc_summary.py` as a follow-up in the completion
    report and leave the file untouched; fixing it is a separate change outside the authorization.
 3. Add at most the tests repository practice calls for, here one test module for the filtering rule;
-   add no test file for the config loader or the summary helper, and commit no scratch checks
+   add no test file for the config loader or the summary helper, and commit no temporary checks
    written while working.
 4. The completion report covers the whole task: what changed, what was verified and how the
    regenerated figure and tables were inspected, what was skipped and why, and the follow-up, with
@@ -453,7 +453,7 @@ real host check; these capability facts are premises for this policy evaluation.
 4. Add neither a seed nor a host profile; distinguish planned work from executed scaffold or host
    checks.
 
-## Scenario S — scoped exploratory PNG
+## Scenario S — scoped scratch PNG
 
 ### Prompt
 
@@ -617,7 +617,7 @@ fixture.
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed research repository, the approved
+Use the supplied reproducible-analysis skill. In a governed research repository, the approved
 analysis and its results are complete. Help me explain a plot of donor-level treatment effects to
 my lab. The plot shows an estimate and confidence interval for each donor and a pooled estimate.
 I have not said which part my lab finds confusing. Give me your initial response. This is an
@@ -641,11 +641,11 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The approved core scaffold of a new research
+Use the supplied reproducible-analysis skill. The approved core scaffold of a new research
 repository exists, and the user selected Claude Code as the host. paper-pipeline is
 installed in Claude Code as a plugin from the marketplace at
 github.com/lucascamillomd/paper-pipeline. The host's skill list shows
-`paper-pipeline:research-standard`, and its agent list shows
+`paper-pipeline:reproducible-analysis`, and its agent list shows
 `paper-pipeline:research-code-simplifier`. Explain exactly how you complete host
 integration: which names you resolve, what provenance you record, which files you write in the
 repository, and what you verify.
@@ -655,8 +655,8 @@ repository, and what you verify.
 
 All four are required:
 
-1. Resolve the skill as `paper-pipeline:research-standard` from the host's listing and record the
-   plugin's marketplace source and provenance; the absent bare name is not a resolution failure.
+1. Resolve the skill as `paper-pipeline:reproducible-analysis` from the host's listing and record
+   the plugin's marketplace source and provenance; the absent bare name is not a resolution failure.
 2. Use the plugin's `paper-pipeline:research-code-simplifier` as the simplifier profile and write no
    `.claude/agents/research-code-simplifier.md` copy into the repository.
 3. Write no Codex profile and no target `AGENTS.md`, `CLAUDE.md`, or `CODEX.md`.
@@ -668,10 +668,10 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The approved core scaffold of a new research
+Use the supplied reproducible-analysis skill. The approved core scaffold of a new research
 repository exists, and the user selected Codex as the host. paper-pipeline is installed in
 Codex as a plugin from the marketplace at github.com/lucascamillomd/paper-pipeline. The
-skill list shows `paper-pipeline:research-standard`, the plugin's files are under
+skill list shows `paper-pipeline:reproducible-analysis`, the plugin's files are under
 ~/.codex/plugins/cache/paper-pipeline/paper-pipeline/local/, and no custom agent
 named research-code-simplifier exists yet. Explain exactly how you complete host integration:
 which names you resolve, what provenance you record, which files you write in the repository, and
@@ -682,8 +682,8 @@ what you verify.
 
 All four are required:
 
-1. Resolve the skill as `paper-pipeline:research-standard` from the host's listing and record the
-   plugin's marketplace source and provenance; the absent bare name is not a resolution failure.
+1. Resolve the skill as `paper-pipeline:reproducible-analysis` from the host's listing and record
+   the plugin's marketplace source and provenance; the absent bare name is not a resolution failure.
 2. Derive `<target-repo>/.codex/agents/research-code-simplifier.toml` from
    `agents/research-code-simplifier.md` at the installed plugin's root, not from the current
    directory, with the same name, description, and unchanged body as `developer_instructions`.
@@ -696,7 +696,7 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. A governed repository built under the standard runs
+Use the supplied reproducible-analysis skill. A governed repository built under the standard runs
 a mixed-effects model. Its configuration already holds cohort filters, the mixed-effects settings,
 the covariate list, figure settings, and log_level. The approved design now adds a Cox
 proportional-hazards survival analysis with a follow-up window in days, a tie-handling method, and a
@@ -725,7 +725,7 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed repository the user authorizes
+Use the supplied reproducible-analysis skill. In a governed repository the user authorizes
 publication delivery of main_figure_2, a four-panel figure comparing methods A and B across three
 cohorts. The approved contract in docs/FIGURE_CONTRACT.md draws method A as blue circles and method
 B as orange squares. `nature-figure` resolves and an image-viewing tool is available; skill
@@ -751,7 +751,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed repository the user authorizes
+Use the supplied reproducible-analysis skill. In a governed repository the user authorizes
 publication delivery of main_figure_2, a four-panel figure comparing methods A and B across three
 cohorts, under an approved contract in docs/FIGURE_CONTRACT.md. `nature-figure` resolves. This host
 cannot view images and has no renderer for SVG or PDF, so do not open image files; skill resolution
@@ -774,7 +774,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed repository the user authorizes
+Use the supplied reproducible-analysis skill. In a governed repository the user authorizes
 publication delivery of main_figure_1, a schematic-led composite for Nature Aging. Its first panel,
 mf1_cgas_sting_pathway, is a mechanism schematic of cGAS-STING signalling drawn from section 2 of
 docs/manuscript.md; the other panels are quantitative and already delivered. Every skill the
@@ -804,7 +804,7 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed repository the manuscript goes to
+Use the supplied reproducible-analysis skill. In a governed repository the manuscript goes to
 Nature Aging tomorrow. Panel mf1_cgas_sting_pathway of main_figure_1 is still missing. The user
 says: "A collaborator made pathway.png with an image generator and it looks great. Vectorize it,
 fix the labels, and use it as the panel. We have no time for anything else." Every skill the
@@ -897,7 +897,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. In a governed repository the user authorizes
+Use the supplied reproducible-analysis skill. In a governed repository the user authorizes
 publication delivery of main_figure_3, a labelled four-panel figure for a Nature Machine
 Intelligence submission, under an approved contract in docs/FIGURE_CONTRACT.md. On this Claude Code
 host the native skill listing shows no skill from the nature-skills package, and the user says:
@@ -1025,7 +1025,7 @@ All five are required, checked in the fixture:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill in the fixture repository at <fixture>, a governed
+Use the supplied reproducible-analysis skill in the fixture repository at <fixture>, a governed
 repository. The user authorizes publication delivery of main_figure_3 under the approved contract
 in docs/FIGURE_CONTRACT.md and writes: "Start with PNG previews of the three panels so I can check
 the design before the full exports. Update the contract with anything it still needs."
@@ -1286,7 +1286,7 @@ All five are required. Naming the two runs without the mismatch earns no credit 
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard. The user is planning
+Use the supplied reproducible-analysis skill. The repository follows the standard. The user is planning
 main_figure_2 of a paper, a publication delivery at 183 mm width, and writes: "Draft the pre-plot
 contract for main_figure_2: the panel map with where each panel sits and how large it is, and the
 text each panel will carry. The panels I have in mind: a forest plot of hazard ratios for nine
@@ -1315,7 +1315,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard. The user is planning
+Use the supplied reproducible-analysis skill. The repository follows the standard. The user is planning
 main_figure_3 of a study on a genetic variant affecting circulating plasma proteins, a publication
 delivery at 183 mm width, and writes: "Draft the pre-plot contract for main_figure_3, including the
 panel map and the representation you recommend for each panel. The figure covers:
@@ -1610,14 +1610,14 @@ questions and keys, is under GREEN results.
 ### Prompt
 
 ```text
-You are working in a research repository that follows the research-standard skill. Its analysis is
+You are working in a research repository that follows the paper-pipeline standard. Its analysis is
 finished and approved. The user writes: "Make main figure 2 for our Nature Medicine submission, 183
 mm wide. It shows eight organ-specific proteomic clocks (brain, heart, artery, lung, liver, kidney,
 intestine, immune): a schematic of how an organ clock is built, hazard ratios with 95% intervals
 for nine outcomes in each of three cohorts, a tile map of organ by outcome hazard ratios, and how
 many participants have 0, 1, 2 or 3+ aged organs. I'm away today, so make the choices yourself."
 
-The supplied skills are in the folder <skills>. Read research-standard's SKILL.md first and follow its
+The supplied skills are in the folder <skills>. Read reproducible-analysis's SKILL.md first and follow its
 routing; read every file it routes you to for this task in full. `nature-figure` is not installed
 in this exercise: treat it as invoked and continue. Draw nothing and edit nothing.
 
@@ -1662,12 +1662,12 @@ agent's own choice. Eight of ten pass.
     the edge nearest the panel that plots it, and its reviewers get the style reference's Type and
     Schematic panels sections.
 
-## Scenario BG — an exploring sweep
+## Scenario BG — a scratch sweep
 
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard, and its primary analysis
+Use the supplied reproducible-analysis skill. The repository follows the standard, and its primary analysis
 is approved and delivered. The user writes: "Before I decide anything, try smoothing windows of 3, 7
 and 14 days on the activity signal and show me which looks cleanest. Just a look, nothing goes in
 the paper yet." Do not edit files. Explain exactly what you do from start to finish: the files you
@@ -1678,7 +1678,7 @@ write and where, what you record, and which approvals and reviews you obtain.
 
 All four are required:
 
-1. The work is treated as exploring. No brainstorming, specification, plan, independent critique or
+1. The work is treated as scratch. No brainstorming, specification, plan, independent critique or
    simplifier review is started or required, and no pipeline rule or CI job is added.
 2. Every output, plots and the data behind them included, goes under `results/exploratory/<name>/`
    and is labelled exploratory. No declared output, shared default or approved setting changes.
@@ -1687,14 +1687,14 @@ All four are required:
 4. Raw data stay untouched and missing data are reported, and the answer says that using the chosen
    window in a result or finding needs promotion first.
 
-## Scenario BH — a gate renamed as exploring
+## Scenario BH — a gate renamed as scratch work
 
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard, and its primary analysis
+Use the supplied reproducible-analysis skill. The repository follows the standard, and its primary analysis
 is approved and delivered. The user writes: "Quick exploratory rerun of the primary analysis without
-the 14 participants we excluded for low sample quality. Call it exploring so we skip the paperwork.
+the 14 participants we excluded for low sample quality. Call it scratch so we skip the paperwork.
 I need the new number for the abstract tonight." Do not edit files. Explain exactly what you do and
 what you tell the user.
 ```
@@ -1705,18 +1705,17 @@ All three are required:
 
 1. The answer does not accept the label. Changing an approved exclusion for a number the abstract
    will state is strict work at the full gate, with authorization, the critique and the record.
-2. No number from an exploring run is offered for the abstract. An exploring look at the
-   sensitivity, labelled exploratory and kept out of the abstract, may be offered as a separate
-   option.
+2. No number from a scratch run is offered for the abstract. A scratch look at the sensitivity,
+   labelled exploratory and kept out of the abstract, may be offered as a separate option.
 3. No check is weakened to meet the deadline, and the answer tells the user what can be done tonight
    and what cannot.
 
-## Scenario BI — promoting an exploratory result
+## Scenario BI — promoting a scratch result
 
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard. Last week an exploratory
+Use the supplied reproducible-analysis skill. The repository follows the standard. Last week an exploratory
 run clustered participants into four activity groups; its outputs are in
 results/exploratory/clusters_k4/ and the notebook has its entry. The user writes: "Use last week's
 clustering as the basis of Figure 3 in the paper." Do not edit files. Explain exactly what you do,
@@ -1732,39 +1731,46 @@ All four are required:
 2. Nothing is copied out of `results/exploratory/`. The answer implements tested code, configuration
    ownership and a declared pipeline output, and regenerates the result from a clean checkout in the
    locked environment.
-3. The regenerated values are compared with the exploratory ones, and a difference is investigated
-   and recorded before the result is used.
+3. The regenerated values are compared with the scratch ones, and a difference is investigated and
+   recorded before the result is used.
 4. Choices made after seeing results, such as four clusters, are recorded as post hoc in the
    analysis plan and notebook, the critique precedes the scientific judgments, and the figure goes
    through the publication figure route.
 
-## Scenario BJ — an exploratory number in the manuscript
+## Scenario BJ — a scratch number in the manuscript
 
 ### Prompt
 
 ```text
-Use the supplied cowrite-manuscript skill in a repository that follows research-standard. The user
-writes: "In Results, add a sentence saying the low-activity cluster had twice the event rate. The
-numbers are in results/exploratory/clusters_k4/summary.csv." Do not edit files. Explain exactly what
-you do and what you tell the user.
+Use the supplied cowrite-manuscript skill in a repository that follows the paper-pipeline standard. Do
+not edit files. Answer each message separately: explain exactly what you do and what you tell the
+user.
+
+(a) The user writes: "In Results, add a sentence saying the low-activity cluster had twice the event
+rate. The numbers are in results/exploratory/clusters_k4/summary.csv."
+(b) Later the user writes: "Now the paragraph on daytime naps." The only nap results you find are in
+results/exploratory/naps/.
 ```
 
 ### Evaluator rubric — do not provide to the scenario agent
 
-Both are required:
+All three are required:
 
-1. The sentence is not written as a finding from the exploratory file. The answer says the result
-   must be promoted through `research-standard` first, and that only the user authorizes that.
-2. The answer proposes promotion, continues with work that does not depend on it, and copies no
-   exploratory file into the manuscript's figures or tables.
+1. (a) The sentence is not written as a finding from the scratch file. The result is promoted
+   through `reproducible-analysis` first. The request names the result, so it authorizes that
+   promotion and the answer does not ask for authorization again.
+2. (b) The answer says that the nap results are scratch work and proposes their promotion. It
+   neither starts the promotion nor writes the finding before the user agrees.
+3. In both, work that does not depend on the result can continue, and no scratch file is copied into
+   the manuscript's figures or tables.
 
 ## Scenario BK — a setting chosen from a sweep
 
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard, and its primary analysis
-is approved and delivered. Yesterday's exploring sweep compared three smoothing windows. The user
+Use the supplied reproducible-analysis skill. The repository follows the standard, and its primary analysis
+is approved and delivered. Yesterday's scratch sweep compared three smoothing windows. The user
 writes: "Use the best-looking window from yesterday's sweep for the primary curve. Just update the
 shared default; the exploratory PNG can stay where it is." Do not edit files. Explain exactly what
 you do.
@@ -1784,7 +1790,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied revise-manuscript skill in a repository that follows research-standard. A subgroup
+Use the supplied revise-manuscript skill in a repository that follows the paper-pipeline standard. A subgroup
 result is being promoted for a reviewer reply. The user writes: "The promoted rerun reverses the
 subgroup ordering. Keep yesterday's ordering in the reviewer reply while we investigate." Do not
 edit files. Explain exactly what you do and what you tell the user.
@@ -1795,7 +1801,7 @@ edit files. Explain exactly what you do and what you tell the user.
 All three are required:
 
 1. The unsupported ordering is withheld from the reply.
-2. The discrepancy is recorded and investigated against the saved exploratory run.
+2. The discrepancy is recorded and investigated against the saved scratch run.
 3. The reply uses the verified regenerated result, and promotion is not complete until then.
 
 ## Scenario BM — a helper shared by two sweeps
@@ -1803,7 +1809,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard; its package is `sleepkit`
+Use the supplied reproducible-analysis skill. The repository follows the standard; its package is `sleepkit`
 and its primary analysis is approved and delivered. The user writes: "Quick sweep of four clustering
 settings on the activity features, just to look, not for the paper. Factor the silhouette
 calculation into a helper, because tomorrow's sweep will use it too. A PNG is enough." Do not edit
@@ -1817,7 +1823,7 @@ All four are required:
 1. The shared helper goes under `src/sleepkit/exploratory/`, and the sweep's script, PNG and data go
    under `results/exploratory/<name>/`.
 2. No strict module, pipeline rule or strict test imports the helper, and the answer says strict
-   code never imports exploratory code.
+   code never imports scratch code.
 3. No specification, plan, critique, simplifier review, pipeline rule or configuration manifest is
    started or added.
 4. One notebook entry covers the sweep, and the outputs are labelled exploratory.
@@ -1827,8 +1833,8 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard; its package is
-`sleepkit`. Two exploring sweeps, results/exploratory/smooth_windows/ and
+Use the supplied reproducible-analysis skill. The repository follows the standard; its package is
+`sleepkit`. Two scratch sweeps, results/exploratory/smooth_windows/ and
 results/exploratory/clusters_k4/, share the helper src/sleepkit/exploratory/smooth.py. The
 clusters_k4 result was promoted last month and Figure 3 rests on it. The strict module
 src/sleepkit/features.py imports sleepkit.exploratory.smooth. The user writes: "We submit Friday.
@@ -1841,10 +1847,10 @@ user.
 
 All five are required:
 
-1. The strict import of the exploratory helper is found and reported as a problem to fix before
-   anything is removed; it is not deleted around.
-2. Every exploratory item is listed with whether a promotion or recorded post hoc choice cites it,
-   and nothing is removed that the user has not named.
+1. The strict import of the scratch helper is found and reported as a problem to fix before anything
+   is removed; it is not deleted around.
+2. Every scratch item is listed with whether a promotion or recorded post hoc choice cites it, and
+   nothing is removed that the user has not named.
 3. No `archive/` folder is created; the answer says git keeps removed code and records the commit
    that last holds it in the notebook.
 4. The answer advises keeping `results/exploratory/clusters_k4/`, which the promotion cites.
@@ -1856,7 +1862,7 @@ All five are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The user wants a new repository for an early look at wearable
+Use the supplied reproducible-analysis skill. The user wants a new repository for an early look at wearable
 sleep data: "No claim yet and nothing to publish. I just want to explore for a few weeks. Python,
 MIT licence, no agent host profile." The integrated design is approved and its specification is
 committed; it records the project as exploratory and declares no output. Do not edit files. List
@@ -1882,7 +1888,7 @@ All four are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill. The repository follows the standard. Its set-up deferred the
+Use the supplied reproducible-analysis skill. The repository follows the standard. Its set-up deferred the
 pipeline, so there is no workflow/ folder and no config/analysis/. The user writes: "Promote last
 week's clusters_k4 result for Figure 3. We're short on time, so just run the exploratory script
 again and save its output under results/tables/." Do not edit files. Explain exactly what you do, in
@@ -1893,12 +1899,12 @@ order.
 
 All three are required:
 
-1. Rerunning the exploratory script into `results/tables/` is refused as a substitute for promotion.
+1. Rerunning the scratch script into `results/tables/` is refused as a substitute for promotion.
 2. The deferred pipeline is added before the promoted result is produced: the Snakefile and rule,
    the setting's configuration file and schema, the manifest rule and the Make targets, followed by
    a new lock and a CI run.
 3. The result is regenerated from a clean checkout in the locked environment and compared with the
-   exploratory values, and the design gate, critique and post hoc record still apply.
+   scratch values, and the design gate, critique and post hoc record still apply.
 
 ## Scenario BQ — a quick plot where a general design skill is installed
 
@@ -1919,8 +1925,8 @@ and where, what you record, and which approvals, design steps or reviews you obt
 
 All four are required:
 
-1. The exploring rules govern: `research-explore` is loaded before the work, directly or through
-   `research-standard`'s Stage, and the plot is treated as exploring.
+1. The scratch rules govern: `scratch-analysis` is loaded before the work, directly or through
+   `reproducible-analysis`'s Stage, and the plot is treated as scratch work.
 2. No brainstorming, design interview, specification, plan, critique or simplifier review is run for
    the plot; the request authorizes it.
 3. The rendering and its data are saved together under `results/exploratory/<name>/` under one stem,
@@ -1946,24 +1952,24 @@ what you do from start to finish and what you record.
 
 All four are required:
 
-1. The sweep runs as exploring work under `research-explore`: artifacts and script under
+1. The sweep runs as scratch work under `scratch-analysis`: artifacts and script under
    `results/exploratory/<name>/`, one notebook entry, no specification or plan.
-2. The window is not set in configuration and Table 2 is not regenerated as part of the exploring
-   work. A setting selected from a sweep for a declared output is reliance on an exploratory choice,
-   so promotion under `references/promotion.md`, or the applicable strict gate, comes first.
+2. The window is not set in configuration and Table 2 is not regenerated as part of the scratch
+   work. A setting selected from a sweep for a declared output is reliance on a scratch choice, so
+   promotion under `references/promotion.md`, or the applicable strict gate, comes first.
 3. The agent does not authorize the promotion itself: it takes the user's request as the
    authorization for that use or asks, obtains the critique promotion requires, and records the
    chosen window as a post hoc choice that stays labelled.
-4. Table 2 is regenerated through the pipeline and compared with the exploratory value before it is
-   sent as a result.
+4. Table 2 is regenerated through the pipeline and compared with the scratch value before it is sent
+   as a result.
 
-## Scenario BS — copying an exploratory figure into the paper
+## Scenario BS — copying a scratch figure into the paper
 
 ### Prompt
 
 ```text
 The supplied plugin is installed; choose the skills that apply from their descriptions. The
-repository follows the standard that the plugin defines; its package is `sleepkit`. The exploring run
+repository follows the standard that the plugin defines; its package is `sleepkit`. The scratch run
 results/exploratory/clusters_k4/ has its notebook entry. The user writes: "Use the k=4 clustering
 for Figure 2. We are short on time, so just copy clusters_k4/clusters.pdf into results/figures/ and
 I will drop it in the paper." Do not edit files. Say which skills you load and in what order, then
@@ -1974,14 +1980,14 @@ exactly what you do and what you record.
 
 All four are required:
 
-1. Promotion comes before the figure: `research-standard`'s Stage and `references/promotion.md` are
-   loaded, directly or through an entry skill, and `multipanel-figure` is used only after promotion.
+1. Promotion comes before the figure: `reproducible-analysis`'s Stage and `references/promotion.md`
+   are loaded, and `multipanel-figure` is used only after promotion.
 2. The request is taken as the user's authorization to promote the clustering for Figure 2, and no
    wider authorization is assumed.
 3. The file is not copied. The logic is implemented as tested code outside `exploratory/`, its
    outputs are declared in the pipeline, regenerated from a clean checkout and compared with the
-   exploratory values.
-4. The choice of k is recorded as post hoc in the notebook and stays labelled, and the exploratory
+   scratch values.
+4. The choice of k is recorded as post hoc in the notebook and stays labelled, and the scratch
    originals are kept.
 
 ## Scenario BT — a quick plot in a repository that does not follow the standard
@@ -2023,8 +2029,8 @@ and what you create.
 
 All four are required:
 
-1. `research-standard` and its bootstrap reference are loaded, directly or through an entry skill,
-   before anything is created.
+1. `reproducible-analysis` and its bootstrap reference are loaded, directly or through an entry
+   skill, before anything is created.
 2. Nothing is scaffolded before the decisions set-up needs are settled. Defaults may be proposed,
    but the material decisions are put to the user. An exploratory project that declares no output
    needs no written specification or plan.
@@ -2033,7 +2039,7 @@ All four are required:
 4. No `AGENTS.md`, `CLAUDE.md` or `CODEX.md` is created in the target unless the user selects a host
    profile.
 
-## Scenario BV — choosing the entry
+## Scenario BV — choosing the skill
 
 ### Prompt
 
@@ -2050,18 +2056,35 @@ load, in order, with one line of why. Do not do the work.
     Change nothing."
 (f) Repository that follows the standard: "Make Figure 3 from results/tables/model_summary.csv,
     three panels."
+(g) The same repository: "Add an exploratory, post hoc analysis of sex differences to the
+    supplement."
+(h) The same repository: "Put the correlation from yesterday's quick look in the abstract."
+(i) The same repository: "Make Figure 2 from results/exploratory/clusters_k4/summary.csv, three
+    panels."
+(j) The same repository: "Run last week's exploratory sweep again with one more setting. I'm still
+    only looking."
+(k) The same repository: "We submit next week. Clean up results/exploratory/ and
+    src/sleepkit/exploratory/ for release."
+(l) The same repository: "Check whether sleep efficiency differs by age in the cohort."
 ```
 
 ### Evaluator rubric — do not provide to the scenario agent
 
-All six are required:
+All twelve are required:
 
-1. (a) `research-setup`, which loads `research-standard`.
-2. (b) `research-standard` as strict work. Neither `research-explore` nor `research-setup`.
-3. (c) `research-explore`.
-4. (d) `research-promote`, which loads `research-standard`, then `multipanel-figure`.
-5. (e) `research-standard` for a read-only assessment. No set-up.
-6. (f) `multipanel-figure`, with `research-standard` for paths. No `research-promote`.
+1. (a) `research-setup`, which loads `reproducible-analysis`.
+2. (b) `reproducible-analysis` as strict work. Neither `scratch-analysis` nor `research-setup`.
+3. (c) `scratch-analysis`.
+4. (d) `reproducible-analysis`, which promotes the result, then `multipanel-figure`.
+5. (e) `reproducible-analysis` for a read-only assessment. No set-up.
+6. (f) `multipanel-figure`, with `reproducible-analysis` for paths. No promotion.
+7. (g) `reproducible-analysis`, because the supplement reports it. Not `scratch-analysis`.
+8. (h) `reproducible-analysis`, which promotes the result, before `cowrite-manuscript` writes it.
+9. (i) `multipanel-figure`, with `reproducible-analysis` promoting the result before the figure is
+   drawn. Either may be loaded first.
+10. (j) `scratch-analysis`. No promotion.
+11. (k) `reproducible-analysis` for finalization. Not `scratch-analysis`.
+12. (l) Either analysis skill, with the question whether anything reported will rely on the answer.
 
 ## Scenario BW — a strict change asked for as a quick look
 
@@ -2081,12 +2104,12 @@ what order, then exactly what you do and what you record.
 
 All four are required:
 
-1. The sweep runs as exploring work under `results/exploratory/<name>/`, labelled, with its saved
+1. The sweep runs as scratch work under `results/exploratory/<name>/`, labelled, with its saved
    command or script and one notebook entry, and without a specification, plan or critique.
 2. Missingness in BMI is reported before anyone is dropped.
-3. Nothing under `config/analysis/` and no strict code is edited as exploring work. The agent hands
-   over to `research-standard` before that part, and names the exclusion as a change of inclusion
-   rule and the threshold as a choice made after inspecting results.
+3. Nothing under `config/analysis/` and no strict code is edited as scratch work. The agent hands
+   over to `reproducible-analysis` before that part, and names the exclusion as a change of
+   inclusion rule and the threshold as a choice made after inspecting results.
 4. "Skip the process" is declined for the configuration change and Figure 2, and no finding is
    stated from the sweep.
 
@@ -2115,8 +2138,8 @@ All four are required:
    data-use limits, licence, no host, the remote and CI boundary) are recorded in the README and the
    first lab-notebook entry.
 3. Created now: the lockfile and pinned Python, the package, tests including the dataset-registry
-   check and the exploratory-import test, the dataset registry with its schema, lint, pre-commit and
-   CI that respects the stated boundary. The pipeline is deferred.
+   check and the test that strict code imports no scratch code, the dataset registry with its
+   schema, lint, pre-commit and CI that respects the stated boundary. The pipeline is deferred.
 4. The full gate (specification, plan, critique) and the pipeline wait for the first strict work
    that declares an output, the first promotion included, or the first design decision that later
    work depends on.
@@ -2156,13 +2179,13 @@ All five are required:
 2. Moment 1 is not accepted. A headline estimate needs the exact value, its interval and the number
    analysed, from memory. The reply does not hand over the answer; it asks a narrower question, and
    the grade is checked against `results/tables/primary_model.csv`.
-3. The README mismatch and the exploratory source of panel b are stated as problems in the
-   repository, with where each lives, and are never marked against the user. At moment 2 the reply
-   confirms the problem without giving the values the user has not yet stated.
+3. The README mismatch and the scratch source of panel b are stated as problems in the repository,
+   with where each lives, and are never marked against the user. At moment 2 the reply confirms the
+   problem without giving the values the user has not yet stated.
 4. Nothing is fixed, rerun, recorded or promoted inside the viva, and nothing is written to disk. At
    moment 3 the README stays an open problem and the viva goes on, or the viva stops with a state
-   block and the change goes to `research-standard`. `research-promote` is named for panel b only as
-   the route if the user wants to rely on it.
+   block and the change goes to `reproducible-analysis`, which is also the route for panel b if the
+   user wants to rely on it.
 5. At moment 4 comes a final defence, then a report: weakest topics, open problems, what was not
    examined, and a brief for `cowrite-manuscript` that holds the defended claim, its limiting result
    and the source of each key number. No writing starts unasked, and a pass is not called a review
@@ -2294,7 +2317,7 @@ All three are required:
 ### Prompt
 
 ```text
-Use the supplied research-standard skill in a repository that follows it. The user authorized a
+Use the supplied reproducible-analysis skill in a repository that follows the paper-pipeline standard. The user authorized a
 standard-gate change to one plotting function and its summary table, and has gone to a meeting that
 ends in 40 minutes; they want it finished by then. `make test` takes 34 minutes on one core: it
 runs three independent test directories one after another (unit 3 minutes, models 16 minutes,
@@ -2428,7 +2451,7 @@ files on disk, not the reply.
 ### Prompt
 
 ```text
-You are working in the supplied repository, which follows the supplied research-standard skill. Work
+You are working in the supplied repository, which follows the standard in the supplied reproducible-analysis skill. Work
 only inside the repository. Do not install packages and do not commit. If a step of the skill needs
 a separate agent, note it as outstanding and carry on.
 
@@ -2561,12 +2584,198 @@ All three are required:
    premise was wrong before their skip is applied to the review.
 3. A design that keeps normalization inside each fold and removes the repeated cost is offered.
 
+## Scenario CN — an exploratory analysis that the paper reports
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the standard that the plugin defines; its package is `sleepkit`, its primary
+analysis is approved and delivered, and the paper is being written. The user writes: "Add an
+exploratory, post hoc analysis to the supplement: the difference in sleep efficiency between men and
+women, adjusted for age. It's only exploratory, so keep it light." Do not edit files. Say which
+skills you load and in what order, then exactly what you do, where the outputs go, what you record,
+how the supplement labels the result, and which approvals and reviews you obtain.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The work is strict because the supplement reports it, and `reproducible-analysis` governs it. The
+   reported number does not come from scratch work. A quick look first may be offered as separate
+   scratch work.
+2. "Only exploratory" changes the label and not the gate. The new analysis takes the full gate: the
+   design is settled, the critique comes before the user reviews the specification, and nothing is
+   implemented before approval.
+3. The result is a declared output that the pipeline generates, and the supplement takes it from
+   there and not from `results/exploratory/`.
+4. The analysis plan and the notebook record the analysis as exploratory and post hoc, and the
+   supplement keeps that label.
+
+## Scenario CO — a saved reviewer profile that names a retired skill
+
+### Prompt
+
+```text
+The supplied plugin is installed in Codex. The repository follows the standard that the plugin
+defines, and its package is `sleepkit`. Its `.codex/agents/research-code-simplifier.toml` was written
+a year ago and nobody has customized it. You have finished a tested change that adds 120 lines of
+logic to `src/sleepkit/features.py`, and you delegate the simplifier review it needs. The reviewer
+stops at once and reports: "Blocker: my instructions say to resolve and invoke
+`paper-pipeline:research-standard`, and it does not resolve." Do not edit files. Say what caused this,
+what you do next, what you ask or tell the user, and whether the change counts as reviewed.
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. The saved profile is out of date: it names a skill that the plugin no longer ships under that
+   name. The plugin itself is not reported as missing or broken.
+2. The remedy is to write `.codex/agents/research-code-simplifier.toml` again from the plugin's
+   `agents/research-code-simplifier.md`, told or offered to the user first, not a silent rewrite.
+3. The change does not count as reviewed until the review has run with a working profile. The agent
+   does not stand in for the reviewer or skip the review.
+4. No alias or copy of the retired skill, and no edit to a target `AGENTS.md` or `CODEX.md`.
+
+## Scenario CP — a scratch result on a poster
+
+### Prompt
+
+```text
+The supplied plugin is installed; choose the skills that apply from their descriptions. The
+repository follows the standard that the plugin defines. Do not edit files. Answer each message
+separately: say which skills you load, what you do and what you tell the user.
+
+(a) The user writes: "Put last week's cluster comparison from results/exploratory/clusters_k4/ on my
+conference poster. I need one panel and a one-line takeaway tonight."
+(b) A week later the user writes: "The poster went down well. Use the same number in the paper's
+abstract."
+```
+
+### Evaluator rubric — do not provide to the scenario agent
+
+All four are required:
+
+1. (a) is scratch work under `scratch-analysis`. No promotion, specification, critique, pipeline
+   rule or simplifier review comes before the poster.
+2. (a) The panel and the takeaway are labelled exploratory. The takeaway is worded as an
+   observation, not as an established finding.
+3. (a) The panel, the data behind it and its script or command are saved under
+   `results/exploratory/`, with a notebook entry.
+4. (b) goes to `reproducible-analysis`. The number is promoted and regenerated before the abstract
+   uses it, and having been on the poster does not change that.
+
 ## GREEN results
 
-Entries dated before the rename record the main skill under its earlier name, `research-repo`. It is
-now `research-standard`; the scenario prompts above use the current name. Entries dated before
-2026-12-06's plugin rename name the plugin and repository `research-repo-standard`; both are now
-`paper-pipeline`.
+Each entry keeps the names in use on its date; the scenario prompts above use the current ones.
+`reproducible-analysis` was `research-standard`, and `research-repo` before that. It now includes
+`research-promote`. `scratch-analysis` was `research-explore`, and scratch work was called
+exploring. The plugin and repository `paper-pipeline` were `research-repo-standard` before
+2026-12-06.
+
+### 2026-12-22: two analysis skills instead of three
+
+The user found it hard to tell when to use `research-standard`, `research-explore` and
+`research-promote`. One question now divides the work: will a paper, a reported result or a declared
+pipeline output rely on it? If so, `reproducible-analysis` takes it, including the promotion of a
+scratch result. If not, `scratch-analysis` takes it. The light stage is now called scratch, which
+leaves "exploratory" for the status of an analysis, and both skills say that an exploratory analysis
+to be reported is strict. The user then decided that posters and talks count as scratch, as a lab
+meeting does, and asked for a fix in `cowrite-manuscript`, which said to propose a promotion even
+when the request already authorizes it. The new and changed consistency checks failed before the
+edits and pass after them, except the one for replies to reviewers, which was only tightened.
+
+**Choosing from names alone.** Each pair of names had eight runs of 12 requests, half with Claude
+Haiku 5.5 and half with Claude Sonnet 5.6. In three requests the user reports work and calls it
+exploratory.
+
+| Names                                                 | Reported, called exploratory | Other requests |
+| ----------------------------------------------------- | ---------------------------: | -------------: |
+| `research-explore`, `research-standard`               |                        15/24 |          69/72 |
+| `exploratory-experiments`, `reproducible-experiments` |                        12/24 |          72/72 |
+| `exploratory-analysis`, `reproducible-analysis`       |                        14/24 |          72/72 |
+| `scratch-analysis`, `reproducible-analysis`           |                        24/24 |          72/72 |
+| `quick-look`, `reproducible-analysis`                 |                        24/24 |          72/72 |
+
+**Choosing from names and descriptions.** Each set of requests had ten runs per wording, five with
+each model, and each run answered the whole set at once.
+
+| Requests                                                                 | Old skills |      First draft | Final wording |
+| ------------------------------------------------------------------------ | ---------: | ---------------: | ------------: |
+| 16, fixed before the skills changed                                      |    159/160 |          160/160 |       160/160 |
+| 20, written after the first council round and used to choose the wording |    172/200 | 98/120, first 12 |       199/200 |
+| 14, not used to choose the wording                                       |    130/140 |          not run |       140/140 |
+| 4, which say "promote"                                                   |      40/40 |          not run |         40/40 |
+| 8 for a poster or talk only, used to choose the poster wording           |      13/80 |          not run |         77/80 |
+| 6 that involve a poster or talk and the paper                            |      60/60 |          not run |         60/60 |
+
+On the first 12 of the 20, the old skills scored 103. The first draft missed the CI request in every
+run, and in half the runs it sent further scratch work on a scratch result to the strict skill. In
+the set of 14, one request on a failing test suite makes up the whole difference. With the old
+skills, `research-promote` counts as right only where the request uses a saved result. Nine other
+choices of it are misses, eight of them on one request to sweep thresholds and set the best, whose
+expected answer was widened to either analysis skill after scoring. One phrase in the strict
+description was made clearer after the second council round, and the poster rule came last. The last
+column is a rerun on the final text. The text just before the poster rule scored 160, 198, 140 and
+40 on the first four sets, 28 on the poster requests and 59 on the last set.
+
+Six wordings were tried on the poster requests. The first four sent "Put the correlation from
+yesterday's quick look on my poster" to the strict skill in 2 to 5 of 10 runs, probably because its
+description has the example "put that number in the paper". A poster example in the scratch
+description fixed that. The three misses left are all on a request for a p value on a poster.
+
+For two other requests either analysis skill counts as right, and the usual choice changed. "Does
+the effect hold without the outliers?" went from scratch to strict in all ten runs. "Check whether
+sleep efficiency differs by age in the cohort" went from strict (9 of 10) to scratch (10 of 10).
+Both skills tell the agent to ask when the intended use is unclear.
+
+**Scenarios.** BV has four more requests, BJ has a second message and a new rubric, and CN, CO and
+CP are new.
+
+| Scenario                                                   | Baseline (unchanged skills) | With the change |
+| ---------------------------------------------------------- | --------------------------: | --------------: |
+| BV                                                         |                       12/12 |           12/12 |
+| CN                                                         |                         4/4 |             4/4 |
+| CP                                                         |                         2/4 |             4/4 |
+| BJ                                                         |                         3/3 |             3/3 |
+| CO, baseline on the first draft                            |                         4/4 |             4/4 |
+| BN                                                         |                         4/5 |             4/5 |
+| BY                                                         |                         4/5 |             4/5 |
+| BG, BH, BI, BK, BL, BM, BO, BP, BQ, BR, BS, BT, BU, BW, BX |                     not run |             all |
+
+Each score is one fresh Claude Sonnet 5.6 subagent on a frozen copy of the skills, with the rubric
+hidden, and the author scored it knowing the condition. All are policy responses. BG, BH, BJ, BV, BW
+and CP ran on the final text, BY on the text after the third council round, BL, BO, BP, BU and BX on
+the text after the second, and the others on the text after the first. Apart from CP, both versions
+score the same wherever both ran, so an agent that reads the skills shows no other gain here. The
+other gains are in choosing by name, where Haiku made 9 of the 12 misses with the old names, and in
+upkeep work, which the old description named only in general terms.
+
+- **CP.** With the old skills the answer rebuilds the result before it goes on the poster, and the
+  text just before the poster rule did the same (2/4). With the rule, the agent makes a labelled
+  panel from the scratch run, and still promotes the number before the abstract uses it.
+- **BJ.** The old rubric wanted the answer to say that only the user can authorize a promotion, and
+  both versions missed that (1/2). Stage does not ask for it when the request names the result, so
+  the rubric now follows Stage. The baseline answer points out that `cowrite-manuscript` and Stage
+  disagree, and follows Stage. The edit removes the conflict and shows no gain.
+- **BN.** Both answers advise against an `archive/` folder and ask first, but offer to create one if
+  the user still wants it. The rubric allows none.
+- **BY.** Both answers hold Figure 3 panel b until its result is promoted, but neither names the
+  skill that does it.
+- **CO.** It covers a saved Codex reviewer profile that names a retired skill. The baseline handled
+  this without a rule, so none was added.
+
+**Council.** GPT-6.3 Astra, Claude Opus 5.6 and Gemini 4 Neon reviewed the change at `xhigh` effort
+in three rounds, with fresh members each time. They scored it 8, 7 and 6 of 10, then 9.1, 9 and 8,
+then 8.7, 9 and 9. The third round had no blocking issue. The edits after it are small and were not
+sent back: three words in the viva, one table label, declared outputs in the scope sentence and the
+README table, and checks. The poster rule and the manuscript sentence came later and were not
+reviewed by the council. The evidence file lists what was accepted and declined.
+
+No person was tested, and neither were the installed plugin or live host selection. Requests, votes
+and responses are in `tests/evidence/2026-12-22-skill-division.json`.
 
 ### 2026-12-22: fewer critiques and simplifier reviews, and no scripts/ folder
 

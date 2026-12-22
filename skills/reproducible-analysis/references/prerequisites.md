@@ -18,7 +18,7 @@ package's unrelated capabilities.
 | `scientific-critical-thinking`      | independent scientific critique                  | <https://github.com/k-dense-ai/scientific-agent-skills> |
 | `nature-figure`                     | the strategy and checks `multipanel-figure` uses | <https://github.com/Yuan1z0825/nature-skills>           |
 | `nature-shared`                     | reference files `nature-figure` loads            | <https://github.com/Yuan1z0825/nature-skills>           |
-| `paper-pipeline:research-explore`   | exploring work and exploratory plots             | this plugin                                             |
+| `paper-pipeline:scratch-analysis`   | scratch work and its plots                       | this plugin                                             |
 | `paper-pipeline:multipanel-figure`  | publication figure contract, style and delivery  | this plugin                                             |
 | `paper-pipeline:nature-schematic`   | publication schematic panels                     | this plugin                                             |
 | `paper-pipeline:cowrite-manuscript` | manuscript writing                               | this plugin                                             |
@@ -40,10 +40,10 @@ The manuscript skills are `nature-writing`, `nature-polishing`, `nature-statisti
 `nature-citation`, `nature-ref-verifier`, `nature-data` and `nature-reviewer`.
 
 Resolve this skill the same way. It installs as a plugin from the `paper-pipeline` marketplace at
-`github.com/lucascamillomd/paper-pipeline`, so its exact name is `paper-pipeline:research-standard`.
-Check that its reported provenance, the marketplace source and installed commit, matches the
-provenance the project README records under the checklist in `references/bootstrap.md`. When the
-README has no entry yet, match the source the user approved.
+`github.com/lucascamillomd/paper-pipeline`, so its exact name is
+`paper-pipeline:reproducible-analysis`. Check that its reported provenance, the marketplace source
+and installed commit, matches the provenance the project README records under the checklist in
+`references/bootstrap.md`. When the README has no entry yet, match the source the user approved.
 
 Record the host, resolver, resolved source, and invocation evidence at first use. Reuse that record
 while the session and provenance are unchanged; report again if resolution fails or the source,
@@ -146,12 +146,12 @@ profile without explicit authorization. Then run the selected-host smoke test be
 After the core scaffold and the selected host integration are complete, run a real smoke test
 through that host. Writing the profile does not establish any skill's resolution. The result must:
 
-1. resolve the skill by its exact name, `paper-pipeline:research-standard`, and report its
+1. resolve the skill by its exact name, `paper-pipeline:reproducible-analysis`, and report its
    provenance;
 2. resolve the simplifier profile through the host, `paper-pipeline:research-code-simplifier` on
    Claude Code or `research-code-simplifier` on Codex, and report the installed profile path; and
 3. launch the profile far enough that the delegated reviewer reports it resolved and invoked
-   `research-standard` from the expected provenance, without requesting an implementation.
+   `reproducible-analysis` from the expected provenance, without requesting an implementation.
 
 An unavailable host or resolver is a manual verification boundary, not a simulated success. Report
 the unavailable check and run the authorized recovery procedure before claiming the host integration

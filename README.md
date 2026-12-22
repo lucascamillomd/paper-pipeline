@@ -1,8 +1,8 @@
 # paper-pipeline
 
 Could a colleague reproduce Figure 1 from your repository? Open the project in **Claude Code** or
-**Codex** and ask for a read-only assessment. The `research-standard` skill traces the evidence in
-your files and identifies gaps you can address before sharing the study.
+**Codex** and ask for a read-only assessment. The `reproducible-analysis` skill traces the evidence
+in your files and identifies gaps you can address before sharing the study.
 
 The plugin also helps you start a new study, draw an editable schematic, write a LaTeX paper and
 respond to reviewers. Start with the task at hand.
@@ -58,7 +58,7 @@ In the Claude Code prompt, type the command, press **Tab** to complete the highl
 add your question.
 
 ```text
-/paper-pipeline:research-standard Assess this repo. Can a colleague reproduce Figure 1?
+/paper-pipeline:reproducible-analysis Assess this repo. Can a colleague reproduce Figure 1?
 ```
 
 </details>
@@ -77,18 +77,29 @@ $paper-pipeline:nature-schematic Draw the cohort selection workflow from the Met
 
 ## Choose a skill
 
-| When you want to…                                                         | Use                                                        |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Assess a study repository, or maintain one that follows the standard      | [`research-standard`](skills/research-standard/SKILL.md)   |
-| Start a new study repository                                              | [`research-setup`](skills/research-setup/SKILL.md)         |
-| Take a quick look or run a sweep that no finding relies on yet            | [`research-explore`](skills/research-explore/SKILL.md)     |
-| Turn an exploratory result into reproducible work a finding can rely on   | [`research-promote`](skills/research-promote/SKILL.md)     |
-| Make a multi-panel figure for a paper, from contract to final-size checks | [`multipanel-figure`](skills/multipanel-figure/SKILL.md)   |
-| Draw a pathway, mechanism or study workflow as editable vector art        | [`nature-schematic`](skills/nature-schematic/SKILL.md)     |
-| Be examined on your own study until you can defend every detail of it     | [`viva-me`](skills/viva-me/SKILL.md)                       |
-| Turn figures and results into a LaTeX manuscript, one paragraph at a time | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md) |
-| Address reviewer comments and prepare a response letter and marked copy   | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)   |
-| Get independent reviews or a debated consensus from three models          | [`council`](skills/council/SKILL.md)                       |
+For analysis, one question picks the skill: **will a paper, a reported result or a declared pipeline
+output rely on this work?**
+
+- **No:** use `scratch-analysis`. A plot for a lab meeting, talk or poster counts as scratch.
+- **Yes:** use `reproducible-analysis`, even for an analysis you call exploratory or post hoc. It
+  also promotes a scratch result, which means rebuilding it before a paper, reported result or
+  declared output relies on it.
+
+If you are unsure, start with `reproducible-analysis`. It passes a quick look on to
+`scratch-analysis`.
+
+| When you want to…                                                                                   | Use                                                              |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Take a quick look or run a sweep that no reported result or declared output relies on               | [`scratch-analysis`](skills/scratch-analysis/SKILL.md)           |
+| Run or change an analysis, or use a scratch result, for a paper, reported result or declared output | [`reproducible-analysis`](skills/reproducible-analysis/SKILL.md) |
+| Assess any study repository, adopt the standard, or maintain one that follows it                    | [`reproducible-analysis`](skills/reproducible-analysis/SKILL.md) |
+| Start a new study repository                                                                        | [`research-setup`](skills/research-setup/SKILL.md)               |
+| Make a multi-panel figure for a paper, from contract to final-size checks                           | [`multipanel-figure`](skills/multipanel-figure/SKILL.md)         |
+| Draw a pathway, mechanism or study workflow as editable vector art                                  | [`nature-schematic`](skills/nature-schematic/SKILL.md)           |
+| Be examined on your own study until you can defend every detail of it                               | [`viva-me`](skills/viva-me/SKILL.md)                             |
+| Turn figures and results into a LaTeX manuscript, one paragraph at a time                           | [`cowrite-manuscript`](skills/cowrite-manuscript/SKILL.md)       |
+| Address reviewer comments and prepare a response letter and marked copy                             | [`revise-manuscript`](skills/revise-manuscript/SKILL.md)         |
+| Get independent reviews or a debated consensus from three models                                    | [`council`](skills/council/SKILL.md)                             |
 
 <details>
 <summary><strong>Example prompts</strong> · From study design to peer review</summary>
@@ -119,29 +130,29 @@ revision skill helps prepare `response.tex` and a marked copy against the submit
 
 Each skill bundles its own reference guides and visual examples. Open any file directly:
 
-**`research-standard`**
+**`reproducible-analysis`**
 
-- [Bootstrap](skills/research-standard/references/bootstrap.md) — light set-up, project scaffold,
-  Python/`uv`, Snakemake, Make, CI, logging, generated README and the deferred pipeline
-- [Governance](skills/research-standard/references/governance.md) — adoption assessments, lab
+- [Bootstrap](skills/reproducible-analysis/references/bootstrap.md) — light set-up, project
+  scaffold, Python/`uv`, Snakemake, Make, CI, logging, generated README and the deferred pipeline
+- [Governance](skills/reproducible-analysis/references/governance.md) — adoption assessments, lab
   notebook records, authorization, output replacement, finalization and code review
-- [Prerequisites](skills/research-standard/references/prerequisites.md) — companion skills, host
+- [Prerequisites](skills/reproducible-analysis/references/prerequisites.md) — companion skills, host
   profile setup, legacy-artifact checks and smoke tests
-- [Configuration](skills/research-standard/references/configuration.md) — concern-split YAML, strict
-  schemas, override guards and provenance manifests
-- [Data](skills/research-standard/references/data.md) — dataset registry, validation boundaries and
-  machine-readable data dictionaries
-- [Analysis](skills/research-standard/references/analysis.md) — confirmatory plans, inference
+- [Configuration](skills/reproducible-analysis/references/configuration.md) — concern-split YAML,
+  strict schemas, override guards and provenance manifests
+- [Data](skills/reproducible-analysis/references/data.md) — dataset registry, validation boundaries
+  and machine-readable data dictionaries
+- [Analysis](skills/reproducible-analysis/references/analysis.md) — analysis plans, inference
   reporting, leakage prevention and independent scientific critique
-- [Promotion](skills/research-standard/references/promotion.md) — turning an exploratory result into
-  a declared, regenerated one before a finding relies on it.
-- [Figures](skills/research-standard/references/figures.md) — exploratory vs. publication scope,
+- [Promotion](skills/reproducible-analysis/references/promotion.md) — turning a scratch result into
+  a declared, regenerated one before a finding relies on it
+- [Figures](skills/reproducible-analysis/references/figures.md) — scratch vs. publication scope,
   paths and schematic records
 
-**`research-explore`**
+**`scratch-analysis`**
 
-- [Skill](skills/research-explore/SKILL.md) — quick looks and sweeps: where artifacts go, the safety
-  limits that still apply, exploratory plots, and when to hand over to `research-standard`
+- [Skill](skills/scratch-analysis/SKILL.md) — quick looks and sweeps: where artifacts go, the safety
+  limits that still apply, scratch plots, and when to hand over to `reproducible-analysis`
 
 **`multipanel-figure`**
 
@@ -187,8 +198,8 @@ Each skill bundles its own reference guides and visual examples. Open any file d
 <summary><strong>Host integration and prerequisites</strong> · Companion skills and the code simplifier</summary>
 
 Some tasks call for companion skills, such as statistical review or citation checking. The
-[prerequisites guide](skills/research-standard/references/prerequisites.md) lists them by task and
-explains how to check that the host can find and invoke the expected skill.
+[prerequisites guide](skills/reproducible-analysis/references/prerequisites.md) lists them by task
+and explains how to check that the host can find and invoke the expected skill.
 
 Claude Code supplies the `paper-pipeline:research-code-simplifier` agent through the plugin. For
 Codex, the host agent derives `.codex/agents/research-code-simplifier.toml` in the governed

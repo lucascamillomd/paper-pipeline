@@ -15,8 +15,9 @@ The user is the author. Take one comment at a time with them.
 for numbers, references and author details, and the
 [writing rules](../cowrite-manuscript/references/writing.md). Apply its rules for facts to every
 scientific statement in a reply, and the writing rules to manuscript prose. In a repository that
-follows `research-standard`, a new analysis, claim or figure goes through that skill first, and a
-result under `results/exploratory/` is promoted there before a reply or the manuscript relies on it.
+follows the paper-pipeline standard, a new analysis, claim or figure goes through
+`reproducible-analysis` first, and a result under `results/exploratory/` is promoted there before a
+reply or the manuscript relies on it.
 
 ## Start
 

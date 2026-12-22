@@ -7,12 +7,12 @@ such as `pyproject.toml` and the Makefile are their repository's source of truth
 
 ## Light set-up
 
-When the project is exploratory and declares no output, set-up is not a full gate. Before the first
-file, settle the project and package name, a one-sentence purpose, the datasets with their access
-and data-use limits, the licence or unlicensed status, the host profile or none, and what may go to
-a remote or to public CI. Use answers already supplied, ask only for what is missing, and choose
-none of these silently. The request and these answers authorize the scaffold. Record them in the
-README and the first `docs/LAB_NOTEBOOK.md` entry.
+When the project starts with scratch work and declares no output, set-up is not a full gate. Before
+the first file, settle the project and package name, a one-sentence purpose, the datasets with their
+access and data-use limits, the licence or unlicensed status, the host profile or none, and what may
+go to a remote or to public CI. Use answers already supplied, ask only for what is missing, and
+choose none of these silently. The request and these answers authorize the scaffold. Record them in
+the README and the first `docs/LAB_NOTEBOOK.md` entry.
 
 Light set-up needs no specification, implementation plan, design skill or scientific critique. It
 creates the scaffold that Deferred pipeline describes, without `docs/ANALYSIS_PLAN.md` and
@@ -93,7 +93,7 @@ import-package names use lowercase underscores.
 │   └── manuscript/                 # made by cowrite-manuscript when writing starts
 ├── logs/
 ├── results/
-│   ├── exploratory/                # exploring work, one folder per look
+│   ├── exploratory/                # scratch work, one folder per look
 │   ├── figures/
 │   ├── figure_data/
 │   └── tables/
@@ -110,7 +110,7 @@ import-package names use lowercase underscores.
 │       └── analysis/<concern>.schema.yaml
 ├── src/<package_name>/
 │   ├── paths.py
-│   ├── exploratory/                # code shared by exploring work, made when first needed
+│   ├── exploratory/                # code shared by scratch work, made when first needed
 │   └── figures/
 │       └── common/
 │           ├── export.py
@@ -133,7 +133,7 @@ anything under `workflow/`, imports `<package_name>.exploratory` or names a path
 
 ## Deferred pipeline
 
-When the project is exploratory and declares no output, defer the pipeline. Leave out
+When the project starts with scratch work and declares no output, defer the pipeline. Leave out
 `workflow/Snakefile`, `workflow/rules/`, `config/analysis/` and its schemas, the configuration
 manifest rule, rule logging, the `snakemake` and `loguru` dependencies, and the `pipeline` and
 `verify-results` Make targets. The lock, the package, `tests/`, `config/datasets.yaml` and its
@@ -335,9 +335,9 @@ The project README records:
 - a compact repository map and links to `docs/`;
 - prerequisites: the pinned Python minor, uv, Make, and any approved external runtime;
 - the `paper-pipeline` plugin as an agent prerequisite: its exact skill name
-  `paper-pipeline:research-standard`, its expected marketplace source and provenance, and recovery
-  steps when resolution fails, linked to `references/prerequisites.md` in the approved standard
-  source;
+  `paper-pipeline:reproducible-analysis`, its expected marketplace source and provenance, and
+  recovery steps when resolution fails, linked to `references/prerequisites.md` in the approved
+  standard source;
 - required skills, separated from the packages `make setup` installs;
 - the shortest reproduction path, including setup and the canonical `make pipeline` command;
 - expected tables, figures, and provenance artifacts; and

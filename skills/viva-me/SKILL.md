@@ -5,7 +5,7 @@ description:
   they can defend it, such as "viva me", "quiz me on this study" or "make sure I can defend this
   before we write it up", or to resume a paused viva from its state block. Asks one question at a
   time and checks each answer against the files. Not for a one-off question about the repository,
-  for assessing it (use `research-standard`), or for writing the manuscript (use
+  for assessing it (use `reproducible-analysis`), or for writing the manuscript (use
   `cowrite-manuscript`).
 ---
 
@@ -35,11 +35,11 @@ the file that holds it, the run, code and settings that made it, the data, the e
 missing-data handling, the source of the raw data, and the decision behind each step. In a large
 repository take one claim at a time and tell the user what you left out.
 
-In a repository that follows `research-standard`, read that skill's SKILL.md, and the reference it
-routes to for a location it does not name, and use its locations and its terms for exploring,
-strict, promoted and post hoc. Elsewhere, find the project's equivalents and take history from git
-and whatever notes exist. Create no standard file, start no adoption, and do not say what the
-standard would require.
+In a repository that follows the paper-pipeline standard, read the SKILL.md of
+`reproducible-analysis`, and the reference it routes to for a location it does not name, and use its
+locations and its terms for scratch, strict, exploratory, promoted and post hoc. Elsewhere, find the
+project's equivalents and take history from git and whatever notes exist. Create no standard file,
+start no adoption, and do not say what the standard would require.
 
 What was done is the run that produced the result: its inputs, code revision and effective settings,
 with any recorded deviation from the plan. Where today's code or the plan differs from that run,
@@ -57,7 +57,8 @@ results by claim.
 - Who is analysed: inclusion, exclusion, missingness and the count at each step
 - Methods: the model or test, its assumptions, diagnostics, multiplicity and leakage
 - Settings and seeds that change a result, and how a run is reproduced
-- Each result, figure and table, and whether it is exploratory, promoted or post hoc
+- Each result, figure and table, whether it is scratch work or was promoted, and whether it is
+  exploratory or post hoc
 - Limitations, and what each claim does not show
 - The decisions taken, those made after seeing results, the alternatives rejected and why
 
@@ -122,8 +123,8 @@ claim in scope.
 
 A problem is a fault in the repository, not in an answer: a stated number that differs from its
 results file, a run that differs from the plan with no recorded deviation, a choice that a claim in
-scope depends on with no recorded reason, a claim that rests on a result the project marks
-exploratory, a result you cannot tie to its run, or a suspected bug.
+scope depends on with no recorded reason, a claim that rests on a scratch result or hides that its
+analysis is exploratory or post hoc, a result you cannot tie to its run, or a suspected bug.
 
 Never mark the user down for one, and never use one as a trick question. An answer that matches
 either of two conflicting sources is not wrong. State a problem that could change a headline number
@@ -134,10 +135,9 @@ An explanation that is recorded nowhere leaves the problem open.
 
 A fix is never part of the viva, even when the user asks to fix it and carry on. Keep the problem
 open and go on. If the user wants it fixed now, give the state block and stop; the fix is separate
-work. In a repository that follows `research-standard`, resolve and invoke
-`paper-pipeline:research-standard` for the change and its record, or
-`paper-pipeline:research-promote` to rely on an exploratory result. Elsewhere, follow the
-repository's conventions. Afterward, resume from the block.
+work. In a repository that follows the paper-pipeline standard, resolve and invoke
+`paper-pipeline:reproducible-analysis` for the change and its record, or to rely on a scratch
+result. Elsewhere, follow the repository's conventions. Afterward, resume from the block.
 
 ## Pause and resume
 

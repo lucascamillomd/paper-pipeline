@@ -19,8 +19,8 @@ Read applicable local instructions and the affected project's documentation, con
 nearby tests. Identify the scientific claim, stage, inputs, outputs, and contracts relevant to the
 change. Report assumptions that materially affect scientific meaning, interfaces, data safety, or
 scope. Do not fix an unrelated defect unless the requested behavior cannot work without it; report
-it as follow-up. Size tests to the behavior and repository practice, and keep scratch checks out of
-commits.
+it as follow-up. Size tests to the behavior and repository practice, and keep temporary checks out
+of commits.
 
 ## Authorization and records
 
@@ -46,7 +46,7 @@ by the requested change without a new permission round.
 Consult before dependent work when a choice changes scientific meaning, declared contracts, scope,
 external commitments, or destructive targets. A missing data-contract column is such a fork;
 ordinary implementation freedom is not. Explain the material options and their consequences, ask
-only for the decision needed, and continue independent work. Use small scratch experiments when
+only for the decision needed, and continue independent work. Use small temporary experiments when
 needed to make options reviewable; keep them outside data and results, and remove them afterward.
 Retained scientific experiments follow SKILL.md's Stage. Never relax validation to make a failed
 approach pass. Escalate design-level changes to the full gate. Record the chosen scientific decision
@@ -77,12 +77,12 @@ checkout, and record what was removed and kept in the notebook.
 ## Simplifier review
 
 Obtain one independent `research-code-simplifier` review per coherent change, before delivery, when
-the change adds or rewrites about 50 lines of logic or more, not counting tests, or promotes
-exploratory code. Other changes need none, such as small fixes, settings or tests alone, and prose:
-check the diff and rerun the covering tests. Exploring work under SKILL.md's Stage needs no
-simplifier review until it is promoted. Related plan tasks count as one change and share a review.
-Review earlier when later work depends on a material interface or high-risk change, or when the
-approved plan explicitly requires that boundary.
+the change adds or rewrites about 50 lines of logic or more, not counting tests, or promotes scratch
+code. Other changes need none, such as small fixes, settings or tests alone, and prose: check the
+diff and rerun the covering tests. Scratch work under SKILL.md's Stage needs no simplifier review
+until it is promoted. Related plan tasks count as one change and share a review. Review earlier when
+later work depends on a material interface or high-risk change, or when the approved plan explicitly
+requires that boundary.
 
 Launch the exact profile through the host using `references/prerequisites.md`. The canonical profile
 owns cleanup scope, supported-use boundaries, and verification. Review the resulting diff and rerun

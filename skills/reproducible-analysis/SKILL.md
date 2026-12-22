@@ -1,19 +1,27 @@
 ---
-name: research-standard
+name: reproducible-analysis
 description:
-  Bootstrap reproducible research repositories, assess adoption of this standard, and maintain
-  scientific and reproducibility contracts in repositories that already follow it.
+  Use in a repository that follows the paper-pipeline standard for analysis, data, configuration or
+  pipeline work that a paper, reported result or declared pipeline output relies on, such as "add a
+  sensitivity analysis" or "change the exclusion rule". This includes exploratory and post hoc
+  analyses that will be reported, and using a scratch result or a choice made from one in a paper,
+  reported result or declared output, such as "use last week's clustering for figure 2" or "put that
+  number in the paper". Also use to maintain that repository, including its code, dependencies,
+  tests and CI, to clean it up for release, to assess whether any study repository is reproducible,
+  or to adopt the standard. Not for a look that nothing relies on (use `scratch-analysis`), or for
+  drawing a numbered figure (use `multipanel-figure`).
 ---
 
-# Research repository standard
+# Reproducible analysis
 
 ## Scope
 
-Use this standard when creating a repository that supports a scientific analysis, study, paper, or
-claim; when the user requests adoption or a compliance assessment; or when maintaining a repository
-that already follows it. An ordinary task in an ungoverned scientific repository does not initiate
-adoption. General-purpose software, teaching repositories, and scratch work that will never support
-a claim are outside scope.
+This skill holds the paper-pipeline standard. Use it when creating a repository that supports a
+scientific analysis, study, paper, or claim; when the user requests adoption or a compliance
+assessment; or when maintaining a repository that already follows it. An ordinary task in an
+ungoverned scientific repository does not initiate adoption. General-purpose software, teaching
+repositories, and one-off projects that will never support a claim or declared output are outside
+scope.
 
 Explicit user instructions and legal, institutional, journal, and data-use requirements take
 precedence. Report material conflicts and follow the higher-precedence instruction. Project choices
@@ -26,29 +34,31 @@ Ask proactively even if you can proceed without it.
 
 ## Stage
 
-Work is **exploring** or **strict**. Intended use determines the stage, and the stage belongs to a
+Work is **scratch** or **strict**. Intended use determines the stage, and the stage belongs to a
 piece of work, never to the repository.
 
-**Exploring** is a look, experiment or sweep that no declared output, stated finding or manuscript
-relies on. Resolve and invoke `research-explore` for it, using `references/prerequisites.md`; that
-skill owns how exploring work is done. Safety floor items 1, 2, 4, 5 and 6 bind exploring work, and
-`research-explore` restates them.
+**Scratch** is a look, experiment or sweep that no declared output, stated finding or manuscript
+relies on. Showing it in a lab meeting, talk or poster does not make it strict; label it exploratory
+there. Resolve and invoke `scratch-analysis` for it, using `references/prerequisites.md`; that skill
+owns how scratch work is done. Safety floor items 1, 2, 4, 5 and 6 bind scratch work, and
+`scratch-analysis` restates them.
 
-**Strict** is all other work, and the gates below apply to it unchanged.
+**Strict** is all other work, and the gates below apply to it unchanged. An exploratory or post hoc
+analysis that will be reported is strict: those words describe its analysis status, not its stage.
 
 Changing code, defaults or inputs consumed by strict work takes the applicable strict gate, even
 when the immediate output goes under `results/exploratory/`. Strict code, pipeline rules and their
-tests never import or read anything under an exploratory path.
+tests never import or read anything under an exploratory path, which holds scratch work only.
 
-Calling work exploring never moves it out of a gate its intended use requires. When the intended use
-is unclear, ask; when the user is unavailable, treat the work as strict.
+Calling work scratch or exploratory never moves it out of a gate its intended use requires. When the
+intended use is unclear, ask; when the user is unavailable, treat the work as strict.
 
-Before a declared output or stated finding relies on an exploratory value, artifact, or choice made
-after inspecting results, promote the work. This includes qualitative conclusions, settings selected
-from a sweep, supplements and reviewer replies, even when no file is copied. Only the user
-authorizes promotion. An explicit request to use a named exploratory result for a stated finding or
-publication figure authorizes promotion for that use. Propose promotion when reliance begins, and
-follow [references/promotion.md](references/promotion.md).
+Before a declared output or stated finding relies on a scratch value, artifact, or choice made after
+inspecting results, promote the work. This includes qualitative conclusions, settings selected from
+a sweep, supplements and reviewer replies, even when no file is copied. Only the user authorizes
+promotion. An explicit request to use a named scratch result for a stated finding or publication
+figure authorizes promotion for that use. Propose promotion when reliance begins, and follow
+[references/promotion.md](references/promotion.md).
 
 ## Change classification
 
@@ -97,9 +107,9 @@ Stop and report a blocker rather than weakening these requirements.
 3. **Estimands, inclusion rules, and data contracts change only with authorization.** Record the
    authorized change before presenting results built on it.
 4. **Exploratory never silently becomes confirmatory.** Label exploratory observations whenever
-   shared. Complete promotion before relying on them as findings, and retain their post hoc status
-   afterward. Record post hoc changes and their rationale in `docs/LAB_NOTEBOOK.md` before
-   presenting the result as if it were planned.
+   shared, and keep their exploratory or post hoc status when they are reported or promoted.
+   Complete promotion of scratch results before relying on them as findings. Record post hoc changes
+   and their rationale in `docs/LAB_NOTEBOOK.md` before presenting the result as if it were planned.
 5. **No silent complete-case filtering.** Report missingness before exclusions or imputation.
    Inclusion and exclusion criteria are code, not prose.
 6. **Randomness is declared, never invented.** When randomness is unavoidable, the seed is explicit
@@ -133,19 +143,19 @@ crosses a contract boundary. Required capabilities resolve by exact name through
 | Work                                                                                                       | Reference and relevant sections                                                                              |
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | New repository                                                                                             | [bootstrap](references/bootstrap.md): light set-up or design and interview, then the scaffold sections       |
-| Adoption assessment                                                                                        | [governance](references/governance.md): adoption; inspect each applicable contract with evidence             |
+| Adoption or reproducibility assessment                                                                     | [governance](references/governance.md): adoption; inspect each applicable contract with evidence             |
 | Scientific/result-affecting changes, implementation choices, output replacement, code review, finalization | [governance](references/governance.md): records, consultation, destruction, review and waivers as applicable |
 | Capability first use, installation, changed provenance, or host integration                                | [prerequisites](references/prerequisites.md)                                                                 |
 | Structure, dependencies, lockfile, tool configuration, logging, CI, workflow, external runtimes            | [bootstrap](references/bootstrap.md): the affected contract only                                             |
 | Initial project documentation or README reproduction instructions                                          | [bootstrap](references/bootstrap.md): generated README checklist; a spelling fix needs no scaffold review    |
 | Settings, paths, loading, overrides, or provenance                                                         | [configuration](references/configuration.md)                                                                 |
 | Data acquisition, registration, preprocessing, validation, or schemas                                      | [data](references/data.md)                                                                                   |
-| Exploring work                                                                                             | invoke `research-explore`, resolved through [prerequisites](references/prerequisites.md)                     |
-| Relying on an exploratory result                                                                           | Stage above; [promotion](references/promotion.md) before a finding relies on it                              |
+| Scratch work                                                                                               | invoke `scratch-analysis`, resolved through [prerequisites](references/prerequisites.md)                     |
+| Relying on a scratch result                                                                                | Stage above; [promotion](references/promotion.md) before a finding relies on it                              |
 | Scientific planning, estimands, inclusion, missingness, modeling, interpretation, reporting                | [analysis](references/analysis.md)                                                                           |
 | Writing, continuing, or restructuring a manuscript                                                         | invoke `cowrite-manuscript`, resolved through [prerequisites](references/prerequisites.md)                   |
 | Working through reviewer or coauthor comments on a manuscript                                              | invoke `revise-manuscript`, resolved through [prerequisites](references/prerequisites.md)                    |
-| Figures, plotting, or schematics                                                                           | [figures](references/figures.md): scope and paths, then `research-explore` or `multipanel-figure`            |
+| Figures, plotting, or schematics                                                                           | [figures](references/figures.md): scope and paths, then `scratch-analysis` or `multipanel-figure`            |
 
 ## Completion
 
